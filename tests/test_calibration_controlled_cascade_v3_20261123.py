@@ -9,6 +9,7 @@ import numpy as np
 from openpyxl import load_workbook
 
 from tools.audit_common import ROOT, read_json, sha256
+from tools.test_assets import requires_research_assets
 from tools.evaluate_calibration_controlled_cascade_v3_20261123 import (
     CONFIG_PATH,
     apply_controlled_online_cascade,
@@ -25,6 +26,13 @@ class TestCalibrationControlledProtocol20(unittest.TestCase):
         self.assertTrue(cfg["posthoc_after_protocol18_test_access"])
         self.assertFalse(cfg["raw_text_export_allowed"])
         self.assertTrue((ROOT / cfg["protocol_path"]).is_file())
+        self.assertTrue(cfg["datasets"])
+        for entry in cfg["datasets"].values():
+            self.assertRegex(entry["sha256"], r"^[A-Fa-f0-9]{64}$")
+
+    @requires_research_assets
+    def test_research_dataset_hashes(self):
+        cfg = read_json(CONFIG_PATH)
         for name, entry in cfg["datasets"].items():
             path = ROOT / entry["path"]
             self.assertTrue(path.is_file(), f"Missing dataset for {name}")

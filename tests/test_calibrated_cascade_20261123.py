@@ -8,6 +8,7 @@ import numpy as np
 from openpyxl import load_workbook
 
 from tools.audit_common import ROOT, read_json, sha256
+from tools.test_assets import requires_research_assets
 from tools.evaluate_calibrated_cascade_20261123 import (
     CONFIG_PATH,
     build_cascade_probabilities,
@@ -27,6 +28,13 @@ class TestCalibratedCascadeProtocol18(unittest.TestCase):
         self.assertEqual(cfg["primary_budgets"], [0.10, 0.20])
         self.assertEqual(cfg["canonical_stage2_temperature"], 2.0)
         self.assertTrue((ROOT / cfg["protocol_path"]).is_file())
+        self.assertTrue(cfg["datasets"])
+        for entry in cfg["datasets"].values():
+            self.assertRegex(entry["sha256"], r"^[A-Fa-f0-9]{64}$")
+
+    @requires_research_assets
+    def test_research_dataset_hashes(self):
+        cfg = read_json(CONFIG_PATH)
         for name, entry in cfg["datasets"].items():
             path = ROOT / entry["path"]
             self.assertTrue(path.is_file(), f"Missing dataset file for {name}")

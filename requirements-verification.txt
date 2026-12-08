@@ -1,0 +1,11 @@
+# Python 3.11. Install PyTorch separately for the intended CPU/GPU platform.
+-r requirements-figures.txt
+-r requirements-pilot.txt
+transformers==5.8.1
+openpyxl==3.1.5
+scikit-learn==1.8.0
+scipy==1.17.1
+pandas==2.3.3
+sentencepiece==0.2.1
+coral-pytorch==1.4.0
+psutil==5.9.6

@@ -11,9 +11,11 @@ from torch.utils.data import TensorDataset
 from src.train import read_views
 from src.train_full import atomic_save, capture_rng, epoch_batches, restore_rng
 from tools.audit_common import ROOT, read_json
+from tools.test_assets import requires_research_assets
 
 
 class FullDevelopmentTests(unittest.TestCase):
+    @requires_research_assets
     def test_full_views_are_not_subsampled_and_do_not_overlap(self):
         config = read_json(ROOT / "configs/full_dev_v1.json")
         manifest = read_json(ROOT / config["data_dir"] / "manifest.json")

@@ -1,128 +1,60 @@
-# Evaluating Vietnamese Hate and Offensive Speech Detection: Cross-Corpus Overlap, Label Transfer, and Two-Stage Inference
+# Evaluating Vietnamese Hate and Offensive Speech Detection
+**Cross-Corpus Overlap, Label Transfer, and Two-Stage Inference**
 
-Official code, evaluation protocols, reproducible unit tests, aggregate audit results, and manuscript source accompanying our journal submission to *Language Resources and Evaluation* (Springer Nature).
+Hoan Bui ([ORCID](https://orcid.org/0009-0006-4501-6470)) and Nhat-Tung Le ([ORCID](https://orcid.org/0000-0002-7210-3426)), FPT University, Ho Chi Minh City, Vietnam.
 
-**Authors:** Hoan Bui ([ORCID: 0009-0006-4501-6470](https://orcid.org/0009-0006-4501-6470)) and Nhat-Tung Le\* ([ORCID: 0000-0002-7210-3426](https://orcid.org/0000-0002-7210-3426)), FPT University, Ho Chi Minh City, Vietnam.  
-*Builds upon and extends* **PAC-HateDet** (ETECOM 2026, [DOI: 10.1109/ETECOM71863.2026.11811247](https://doi.org/10.1109/ETECOM71863.2026.11811247)).
+Research code and aggregate evidence accompanying the journal manuscript. Start with the [manuscript PDF](paper/journal.pdf), [architecture diagram](paper/figures/Fig1.pdf), or [supplementary tables](paper/supplement). The preceding [PAC-HateDet conference paper](https://doi.org/10.1109/ETECOM71863.2026.11811247) describes a single-encoder classifier; the journal study evaluates dataset overlap, label transfer, and conditional two-encoder inference.
 
----
+## What the results establish
 
-## Overview
+| Question | Finding and scope | Evidence |
+| --- | --- | --- |
+| Are the corpus splits independent? | ViHOS and ViTHSD already document reusing ViHSD comments. We quantify directional overlap, not a newly discovered origin: 1,546 of 1,800 ViTHSD test rows match ViHSD train (85.9%); 970 ViTHSD train rows match ViHSD test. These are query-row counts, not unique comments or measured F1 inflation. | [Overlap audit](audits/vithsd_integrity_report.md), [directional counts](paper/supplement/exact_overlap.csv) |
+| Do labels transfer? | For ViHSD-trained PAC on the workplace test set, binary harmfulness Macro-F1 is 0.7100, but OFFENSIVE class F1 is 0.1849. The reverse direction is reported separately. Target/span controls do not establish a benefit on neutral identity mentions. | [Transfer](paper/supplement/cross_corpus_ontology.csv), [matched functional controls](paper/supplement/matched_aux_shc_22_funcs.csv) |
+| When is a second encoder useful? | On 2,122 workplace test reviews, the fully calibrated soft cascade routes 19.9% to XLM-R-large. Three-seed Macro-F1 is 0.7766 ± 0.0065 (sample SD). Against hard replacement at the same budget, ΔMacro-F1 is −0.0026 (paired 95% interval −0.0091 to +0.0037); ECE-15, Brier and NLL improve. Neither a Macro-F1 win over hard replacement nor superiority over adapted PAC is established. | [Protocol 20 operating points](paper/supplement/cal_controlled_arms.csv), [paired contrasts](paper/supplement/cal_controlled_contrasts.csv) |
+| What does routing cost? | **Separate measurement:** Protocol 19 timed the **partially calibrated** implementation on an RTX 5060 Ti. At a nominal 20% budget, 17.8% of 500 single requests were escalated. Mean latency was 22.92 ms (49.12 ms for the full ensemble); p95 was 50.52 ms (39.06 ms for XLM-R alone). These are **not** timings for Protocol 20's fully calibrated system or its 30% budget. | [Latency measurements](paper/supplement/latency_profile.json), [Figure 3](paper/figures/Fig3.pdf) |
 
-This repository provides the full auditing, modeling, calibration, latency-benchmarking, and verification pipeline used to investigate three core evaluation questions for Vietnamese hate and offensive speech detection:
+Protocols [19](protocols/19_cascade_online_e2e_and_aux_functional_v2_20261123.md) and [20](protocols/20_calibration_controlled_cascade_v3_20261123.md) reused splits already scored in [Protocol 18](protocols/18_calibrated_cascade_and_multicorpus_v1_20261123.md). These are post-hoc comparisons, not prospective holdout tests. Escalation runs a second model; abstention withholds a prediction. The [per-seed mask audit](paper/supplement/mask_overlap_by_seed.csv) distinguishes the two.
 
-1. **Directional Cross-Split Text Overlap (`ViHSD`, `ViTHSD`, `ViHOS`):**  
-   Quantifies exact normalized-text overlap across official splits (`1,546 / 1,800 = 85.9%` of `ViTHSD TEST` matches `ViHSD TRAIN`; `970` rows of `ViTHSD TRAIN` match `ViHSD TEST`; plus `137 / 62 / 97` internal cross-split matches inside `ViTHSD`) and constructs guarded training views (`16,913` guarded `ViCorpReviews` training rows with `53` deterministic exclusions).
-2. **Cross-Corpus Label Transfer & Matched Auxiliary Controls:**  
-   Evaluates bidirectional transfer between social-media comments (`ViHSD`) and workplace reviews (`ViCorpReviews`), showing that binary harmfulness transfers moderately (`0.7100` Macro-F1) while the `OFFENSIVE` class collapses (`0.1849` F1). Evaluates 18 matched checkpoints (`Main`, `+Target`, `+Span`, `+Both`, `Permuted targets`, `Randomized spans`) on `SEAHateCheck-vi` (`3,165` quality-filtered functional cases across 22 functions).
-3. **Calibrated Two-Stage Selective Cascades & Hardware Latency:**  
-   Compares online fixed-threshold entropy routing (`PhoBERT-base + Linear` $\rightarrow$ `XLM-R-large`) against single-encoder baselines (`PhoBERT-linear`, `Adapted PAC`, `Distilled student`, `XLM-R-large`) and full ensembling under matched development-fitted temperature scaling ($T_1, T_2$), paired cluster bootstrap 95% CIs (`5,000` replicates across 3 paired seeds `42, 2024, 3407`), measured end-to-end latency on RTX 5060 Ti (batched & streaming `batch_size=1`), and selective abstention (`AURC` and per-seed mask overlap).
+## Verify the public release
 
----
+Run from the repository root. **No downloads, GPU, model weights, datasets, or Python packages** are needed for this first command (tested with Python 3.11):
 
-## Key Verified Results Summary
-
-### 1. Directional Cross-Split Overlap (`Table 2`)
-| ViTHSD Query | ViHSD Train | ViHSD Dev | ViHSD Test | ViHOS Train | ViHOS Dev | ViHOS Test |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Train** ($n = 7{,}000$) | 5,929 | 445 | **970** | 4,486 | 537 | 559 |
-| **Test** ($n = 1{,}800$) | **1,546** (85.9%) | 98 | 246 | **1,177** (65.4%) | 137 | 125 |
-
-### 2. Calibration-Controlled Workplace Comparison (`ViCorpReviews TEST`, 2,122 rows, 3 Paired Seeds — `Table 5`)
-All systems use development-fitted scalar temperatures ($T_1, T_2$).
-
-| System | Stage-2 Calls (%) | Macro-F1 (Mean $\pm$ SD) | OFF F1 | ECE-15 | Brier | NLL |
-| :--- | ---: | :---: | ---: | ---: | ---: | ---: |
-| PhoBERT linear | 0.0 | $0.7614 \pm 0.0036$ | 0.5794 | 0.0451 | 0.2255 | 0.3972 |
-| Adapted PAC | 0.0 | $0.7692 \pm 0.0019$ | 0.6025 | **0.0249** | 0.2232 | 0.3880 |
-| Distilled student | 0.0 | $0.7619 \pm 0.0033$ | 0.5770 | 0.0437 | 0.2243 | 0.3962 |
-| XLM-R-large | 100.0 | $0.7773 \pm 0.0074$ | 0.6093 | 0.0461 | 0.2238 | 0.4066 |
-| Random soft 20 | 19.9 | $0.7664 \pm 0.0044$ | 0.5874 | 0.0417 | 0.2224 | 0.3930 |
-| Entropy hard 20 | 19.9 | $0.7792 \pm 0.0104$ | 0.6067 | 0.0499 | 0.2220 | 0.3973 |
-| Entropy soft 10 | 9.7 | $0.7726 \pm 0.0082$ | 0.5957 | 0.0422 | 0.2209 | 0.3905 |
-| **Entropy soft 20** | **19.9** | **$0.7766 \pm 0.0065$** | **0.6025** | **0.0394** | **0.2153** | **0.3831** |
-| **Entropy soft 30** | **30.0** | **$0.7794 \pm 0.0023$** | **0.6083** | **0.0331** | **0.2111** | **0.3765** |
-| Full average | 100.0 | $0.7789 \pm 0.0021$ | 0.6064 | 0.0391 | **0.2086** | **0.3746** |
-
-- **Soft Fusion vs. Hard Replacement (`20%` identical routed rows & temperatures):** `dMacro-F1 = -0.0026` (`95% CI [-0.0091, +0.0037]`, unresolved), while Soft Fusion consistently improves probability scores: `dECE-15 = -0.0105` (`[-0.0144, -0.0018]`), `dBrier = -0.0066` (`[-0.0104, -0.0028]`), `dNLL = -0.0143` (`[-0.0211, -0.0075]`).
-- **End-to-End Hardware Latency (`RTX 5060 Ti`):** Batched throughput (`2,122` rows) improves from `12.82 ms/row` (Full Ensemble) to **`5.54 ms/row`** (Cascade `20%`, `2.31x` speedup). Streaming (`batch_size=1`, `500` rows): mean `22.92 ms` (vs. `31.23 ms` XLM-R, `49.12 ms` Ensemble), median `17.50 ms`, tail **`p95 = 50.52 ms`** (higher than standalone XLM-R `39.06 ms` due to sequential two-stage execution on escalated requests).
-
----
-
-## Repository Structure
-
-```text
-.
-├── src/                                  # Core modeling, preprocessing, training, calibration & cascade modules
-├── tools/                                # Reproducible audit, training, latency & evaluation scripts
-├── configs/                              # Frozen JSON experiment and evaluation configurations
-├── tests/                                # 286 CPU unit tests covering alignment, audits, calibration & cascades
-├── protocols/                            # Pre-specified and post-hoc experimental protocols (Protocols 01–20)
-├── audits/                               # Locked aggregate evaluation exports (NO raw comment text)
-│   ├── vithsd_integrity_report.md        # Cross-split overlap & integrity report (ViHSD/ViTHSD/ViHOS)
-│   ├── exact_overlap.csv                 # Directional exact normalized overlap counts
-│   ├── dataset_audit.json                # Aggregate corpus integrity metadata
-│   ├── source_manifest.json              # Source file SHA-256 manifest
-│   ├── calibrated_cascade_analysis_20261123/       # Protocol 18 multi-corpus confirmation
-│   ├── cascade_online_e2e_v2_20261123/             # Protocol 19 V2 online routing, latency & 18-ckpt aux controls
-│   ├── calibration_controlled_cascade_v3_20261123/ # Protocol 20 V3 2x2 calibration-controlled factorial & abstention
-│   └── escalation_abstention_mask_overlap_20261124/# Per-seed escalation vs. abstention mask overlap audit
-├── docs/research/                        # Detailed verification reports for Protocols 18, 19 V2, and 20 V3
-├── paper/                                # Manuscript source (Springer Nature sn-jnl), compiled PDF & Online Resource 1
-│   ├── journal.pdf                       # Compiled 20-page manuscript PDF (LRE format)
-│   ├── main.tex                          # LaTeX source (sn-jnl, sn-apa)
-│   ├── journal_references.bib            # Verified 30-entry BibTeX bibliography
-│   ├── figures/                          # Vector figures (Fig1.pdf, Fig1.drawio, Fig2.pdf, Fig3.pdf)
-│   ├── make_result_figures.py            # Reproduces Fig2.pdf and Fig3.pdf directly from aggregate CSV/JSON files
-│   ├── supplement/                       # Online Resource 1 aggregate CSVs/JSONs (no raw text)
-│   └── LRE_Cover_Letter.txt              # Draft cover letter for LRE editorial submission
-├── requirements-audit.txt
-└── requirements-pilot.txt
+```sh
+python tests/test_release_evidence.py -v
 ```
 
----
+This checks that shared audit and supplement tables agree, verifies the query-side overlap counts and calibrated operating point, and traces the latency figures to Protocol 19. It does **not** retrain a model or independently rescore individual comments.
 
-## Quick Verification
+To regenerate Figures 2 and 3, activate a fresh Python 3.11 environment, then run:
 
-### 1. Run the Full Unit Test Suite (286 tests)
-```bash
-python -m unittest discover -s tests -q
-```
-
-### 2. Regenerate Result Figures (`Fig2.pdf` & `Fig3.pdf`) from Aggregate Audits
-Requires `numpy` and `matplotlib`:
-```bash
+```sh
+python -m pip install -r requirements-figures.txt
 python paper/make_result_figures.py
 ```
 
----
+Outputs: [Fig2.pdf](paper/figures/Fig2.pdf) and [Fig3.pdf](paper/figures/Fig3.pdf). Figure 1 is an [editable diagrams.net drawing](paper/figures/Fig1.drawio).
 
-## Data Access, Licensing, and Privacy Notice
+## Model tests and private-input verification
 
-**No raw text from any third-party dataset and no trained model checkpoints are redistributed in this repository.** All CSV, JSON, and Excel files under `audits/` and `paper/supplement/` contain strictly aggregate counts, metrics, SHA-256 hashes, and anonymized summaries.
+For the wider algorithm/test suite, install [PyTorch](https://pytorch.org/get-started/locally/) for your platform in a separate Python 3.11 environment (CPU suffices for the public tests), then:
 
-To reproduce end-to-end training from scratch, please obtain each dataset directly from its official maintainers under their respective access terms:
-- **ViHSD:** [uitnlp/vihsd](https://huggingface.co/datasets/uitnlp/vihsd) (Luu et al., 2021)
-- **ViHOS:** [phusroyal/ViHOS](https://huggingface.co/datasets/phusroyal/ViHOS) (Hoang et al., 2023)
-- **ViTHSD:** [sonlam1102/vithsd](https://huggingface.co/datasets/sonlam1102/vithsd) (Vo et al., 2025)
-- **ViCorpReviews:** [khanhlonguit/ViCorpReviews](https://github.com/khanhlonguit/ViCorpReviews) (Ho-Vuong et al., 2026 — restricted access; request directly from maintainers)
-- **ViCTSD:** [tarudesu/ViCTSD](https://github.com/tarudesu/ViCTSD) (Nguyen et al., 2021)
-- **SEAHateCheck:** [Social-AI-Studio/SEAHateCheck](https://github.com/Social-AI-Studio/SEAHateCheck) (Ng et al., 2026)
-
----
-
-## Citation
-
-If you use the audit methodology or evaluation suite in your research, please cite the preceding conference paper and this evaluation study once published:
-
-```bibtex
-@inproceedings{bui2026pachatedet,
-  author    = {Bui, Hoan and Le, Nhat-Tung},
-  title     = {{PAC-HateDet}: A Hybrid {PhoBERT-Attention} Pooling-{CNN} Architecture for {Vietnamese} Hate Speech Detection},
-  booktitle = {2026 International Conference on Emerging Trends in Engineering and Computing (ETECOM)},
-  pages     = {944--949},
-  year      = {2026},
-  publisher = {IEEE},
-  doi       = {10.1109/ETECOM71863.2026.11811247}
-}
+```sh
+python -m pip install -r requirements-verification.txt
+python -m unittest discover -s tests -q
 ```
+
+The default suite explicitly skips integration checks requiring the original corpora or a cached tokenizer; it still verifies the protocol metadata, synthetic algorithm tests and released aggregates. To **require** those integration checks on a prepared workstation, run in PowerShell:
+
+```powershell
+$env:LRE_RESEARCH_ASSETS = "1"
+python -m unittest discover -s tests -q
+```
+
+With the flag set, missing required inputs fail verification. The research workstation used Python 3.11.9, PyTorch `2.12.0.dev20260408+cu128` and Transformers `5.8.1`. CPU verification is not a reproduction of GPU latency. For model-level replication, obtain the corpora under their access terms, recreate the guarded views, cache the pinned encoders/tokenizers, and train the specified checkpoints using the [protocols](protocols/), [configs](configs/), [model code](src/) and [runners](tools/). The three released reference recipes under `experiments/` are configuration files only. The original private directory tree is not a downloadable dependency. Frozen evaluation scripts guard against overwriting completed audits; use a separate working copy for new runs.
+
+## Data and reuse
+
+No corpus dumps, per-review predictions, or trained checkpoints are distributed. Obtain data from the maintainers: [ViHSD](https://huggingface.co/datasets/uitnlp/vihsd), [ViHOS](https://huggingface.co/datasets/phusroyal/ViHOS), [ViTHSD](https://huggingface.co/datasets/sonlam1102/vithsd), [ViCorpReviews (agreement required)](https://github.com/khanhlonguit/ViCorpReviews), [ViCTSD](https://github.com/tarudesu/ViCTSD), and [SEAHateCheck](https://github.com/Social-AI-Studio/SEAHateCheck).
+
+The authors have not designated a software reuse license for their code in this release. Dataset, pretrained-model and third-party template terms remain separate. Cite [PAC-HateDet](https://doi.org/10.1109/ETECOM71863.2026.11811247) for the conference model; that DOI is not the DOI of this journal manuscript.

@@ -7,6 +7,7 @@ from torch import nn
 from src.model import JournalPAC, joint_loss
 from src.train_vicorpreviews import model_fingerprint
 from src.vicorpreviews_metrics import prepare_projection
+from tools.test_assets import requires_research_assets
 
 
 class TinyEncoder(nn.Module):
@@ -57,6 +58,7 @@ class NativeTrainingTests(unittest.TestCase):
             model.classifier.weight[0, 0] += 1
         self.assertNotEqual(first, model_fingerprint(model))
 
+    @requires_research_assets
     def test_known_raw_gold_survives_segmentation_failure(self):
         from transformers import AutoTokenizer
         from tools.audit_common import ROOT, read_json

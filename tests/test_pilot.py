@@ -9,6 +9,7 @@ from src.alignment import encode_aligned, segmented_to_raw
 from src.model import JournalPAC, joint_loss
 from src.train import read_views
 from tools.audit_common import ROOT, read_json
+from tools.test_assets import requires_research_assets
 
 
 class TinyEncoder(nn.Module):
@@ -72,6 +73,7 @@ class PilotTests(unittest.TestCase):
         _, issue = segmented_to_raw("khong tot", "tot")
         self.assertEqual(issue, "segmentation_changed_nonspace_characters")
 
+    @requires_research_assets
     def test_real_phobert_token_parity_and_raw_span_projection(self):
         config = self.config()
         tokenizer = AutoTokenizer.from_pretrained(config["model_name"], revision=config["model_revision"],
@@ -87,6 +89,7 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(encoded["span_labels"][0], -100)
         self.assertEqual(encoded["span_labels"][-1], -100)
 
+    @requires_research_assets
     def test_verified_views_have_no_cross_task_training_overlap(self):
         views, _, _ = read_views(read_json(ROOT / "configs/pilot_v1.json"))
         train = {row["group_id"] for row in views["train"]}

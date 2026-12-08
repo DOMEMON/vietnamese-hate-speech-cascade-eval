@@ -10,7 +10,16 @@ __pycache__/
 data/
 dataset/
 dependencies/
-experiments/
+experiments/*
+!experiments/native_baselines_v1/
+!experiments/vicorpreviews_native_v1/
+experiments/*/*
+!experiments/native_baselines_v1/resolved_configs/
+!experiments/vicorpreviews_native_v1/resolved_configs/
+experiments/*/resolved_configs/*
+!experiments/native_baselines_v1/resolved_configs/phobert_linear.json
+!experiments/vicorpreviews_native_v1/resolved_configs/m0.json
+!experiments/vicorpreviews_native_v1/resolved_configs/ms.json
 reference/
 *.pt
 *.pth
@@ -28,6 +37,8 @@ AGENTS.md
 BAO_CAO_*.md
 PAC_two_stage_cascade.drawio
 tools/cleanup_pac_old.ps1
+tools/package_pac_old.py
+tests/test_package_pac_old.py
 tools/storage_review_20261105.py
 tests/test_storage_review_20261105.py
 tools/record_panel_adjudication_20261028.py
@@ -47,6 +58,8 @@ audits/*
 !audits/cascade_online_e2e_v2_20261123/
 !audits/calibration_controlled_cascade_v3_20261123/
 !audits/escalation_abstention_mask_overlap_20261124/
+# Existing reviewed files remain tracked. New exports need explicit review.
+audits/*/**
 
 # Strict allowlist for docs/ (final verified protocol reports only)
 docs/*
@@ -64,7 +77,6 @@ paper/*
 !paper/sn-jnl.cls
 !paper/sn-apacite.bst
 !paper/make_result_figures.py
-!paper/LRE_Cover_Letter.txt
 !paper/figures/
 paper/figures/*
 !paper/figures/Fig1.pdf
@@ -72,3 +84,4 @@ paper/figures/*
 !paper/figures/Fig2.pdf
 !paper/figures/Fig3.pdf
 !paper/supplement/
+paper/supplement/*
