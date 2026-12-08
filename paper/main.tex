@@ -1,0 +1,262 @@
+% Language Resources and Evaluation, full-length paper.
+\documentclass[pdflatex,sn-apa]{sn-jnl}
+\usepackage{graphicx,booktabs,tabularx,amsmath,amssymb,placeins}
+\hypersetup{bookmarksdepth=2}
+\graphicspath{{figures/}}
+\raggedbottom
+\begin{document}
+\title[Evaluating Vietnamese hate and offensive speech detection]{Evaluating Vietnamese Hate and Offensive Speech Detection: Cross-Corpus Overlap, Label Transfer, and Two-Stage Inference}
+% sn-jnl front matter: place after \title and before \abstract.
+% Submission ORCIDs: Hoan Bui 0009-0006-4501-6470; Nhat-Tung Le 0000-0002-7210-3426.
+\author[1]{\fnm{Hoan} \sur{Bui}}\email{bhoan2006@gmail.com}
+\author*[1]{\fnm{Nhat-Tung} \sur{Le}}\email{tungln4@fpt.edu.vn}
+\affil[1]{\orgname{FPT University}, \orgaddress{\city{Ho Chi Minh City}, \country{Vietnam}}%
+  \par\vspace{2pt}\noindent{\footnotesize\textbf{ORCID:} Hoan Bui (\href{https://orcid.org/0009-0006-4501-6470}{0009-0006-4501-6470}); Nhat-Tung Le (\href{https://orcid.org/0000-0002-7210-3426}{0000-0002-7210-3426})}}
+
+\abstract{A Vietnamese workplace review and a social-media comment can both be labelled offensive without satisfying the same annotation criteria. Even apparently separate evaluation sets can contain the same comments. We examine what these two problems mean for evaluating Vietnamese hate speech detection, and whether a second classifier is worth running on uncertain cases. An audit of three related resources finds that 85.9\% of test rows in the target-annotated ViTHSD release match training texts in its source dataset, ViHSD. We therefore treat target and span annotations as additional supervision over related texts, not as independent tests. Across social-media and workplace data, the offensive class transfers poorly in both directions; matched controls find no advantage from adding target and span supervision on neutral identity mentions. On workplace reviews, routing high-entropy PhoBERT predictions to XLM-R-large and averaging calibrated probabilities yields a three-seed mean Macro-F1 of 0.7766 while routing about one comment in five. At the same routing budget, averaging improves probability scores relative to replacing the first prediction, but does not establish a Macro-F1 advantage over replacement or calibrated PAC-HateDet. The measured cascade reduces mean latency relative to running both encoders on every request, but its 95th-percentile latency is higher than that of XLM-R-large alone. These findings support distinct evaluation protocols for text independence, label transfer, and inference cost.}
+\keywords{Vietnamese NLP, hate speech detection, corpus overlap, cross-corpus evaluation, probability calibration, model cascades}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Consider a negative review of a company's management. The judgment that it is unpleasant does not determine whether it is a factual complaint, an insult to an individual, or an attack on a group. The distinction affects both the label a model should learn and what an apparent error means. It also affects the value of calling a second model: additional computation may correct a mistaken prediction, but it cannot resolve a disagreement between two annotation policies. Distinguishing offensive language from hate speech has long been a central problem in abusive-language detection \citep{davidson}. Here we study it across resources rather than treating one benchmark's categories as universal.
+
+A second difficulty is that a new annotation task need not provide new test text. Vietnamese resources include sentence labels for social-media comments \citep{vihsd}, offensive and hateful spans \citep{vihos}, and target-specific judgments \citep{vithsd}. The latter resources explicitly describe their use of ViHSD material. The question for a model developer is more specific: if one release supplies training examples and another supplies the test set, how many test comments has the model already had the opportunity to read? Knowing the provenance does not by itself give the magnitude or direction of that exposure.
+
+Our starting point is the published PAC-HateDet system \citep{pac}, which combined local convolutional features and attention pooling over PhoBERT. On the official ViHSD test set, the conference study reported a mean Macro-F1 of 0.7006 over three seeds with its imbalance-aware objective. That number is neither a result on workplace reviews nor a baseline for a different split. The present work retains PAC as a comparator. Its new empirical material is the cross-split audit, matched supervision and transfer tests, and evaluation of a separately trained two-encoder system under a measured computation budget. We ask:
+\begin{itemize}
+\item Which released partitions share comments, and which uses of the resources can still test generalization to unseen text?
+\item Which distinctions transfer between social media and workplace reviews, and can target or span supervision account for the observed behavior on functional tests?
+\item At a fixed routing threshold, what does a second encoder buy in label accuracy, probability quality, and latency, and what happens if uncertain predictions are subsequently withheld?
+\end{itemize}
+These questions lead to different comparisons. A new source of text tests transfer, whereas a matched training control tests the effect of supervision. A comparison of two decision rules on the very same routed comments tests the value of fusion. We keep these comparisons separate rather than collapsing them into a single benchmark ranking.
+
+\section{Related work}\label{sec:related}
+\subsection{Vietnamese resources and annotation criteria}
+ViHSD provides sentence-level labels for Vietnamese social media. ViHOS locates offensive or hateful spans, while ViTHSD describes judgments about five possible targets \citep{vihsd,vihos,vithsd}. A highlighted span need not specify whether the entire comment is hateful; likewise, a target can be mentioned without being attacked. These differences make the annotations useful for auxiliary tasks, but not interchangeable gold labels. ViCorpReviews supplies workplace reviews and their own annotation criteria \citep{vicorp}. ViCTSD separates toxicity from constructiveness in news comments \citep{victsd}. We use the former for native three-class evaluation and the latter only for a binary diagnostic.
+
+Vietnamese modeling work includes language-specific pretraining \citep{phobert}, social-media pretraining \citep{visobert}, and text-to-text classification with ViHateT5 \citep{vihatet5}. These approaches differ in pretraining, data preparation, and supervision. We therefore use retrained systems under a common protocol for our numerical comparisons rather than interpreting published point estimates as matched experiments.
+
+The nearest workplace comparison is the native benchmark in Table~VII of \citet{vicorp}: XLM-R-large obtained 0.768 Macro-F1 and 0.614 OFFENSIVE F1, whereas ViT5-large obtained 0.762 and 0.621 respectively. Even within that study the ranking depends on which class matters. Those point estimates give useful context but are not paired with our seeds; the released training cohort, stopping procedure, and encoder configurations also differ from our guarded benchmark. We therefore do not subtract those scores from ours as an estimate of architectural improvement.
+
+\subsection{What counts as generalization?}
+Shared examples can confound comparisons intended to measure generalization \citep{leakage}. Even when texts are distinct, cross-dataset losses in abusive-language detection may reflect different annotation policies as well as different language use \citep{crossabuse}. DefVerify makes the alignment between a dataset's stated definition and learned model behavior an explicit object of evaluation \citep{defverify}. In cross-lingual work, \citet{labeltransfer} compare label modifications to handle different target and hate-speech criteria. We adopt a complementary approach: audit the text first and then state exactly how predictions are mapped to the destination task. We do not infer a causal effect of definitions from a difference in scores.
+
+Aggregate metrics also fail to distinguish two quite different mistakes: flagging a neutral identity mention and failing to recognize a hateful assertion that avoids profanity. CheckList and HateCheck evaluate such behaviors directly \citep{checklist,hatecheck}. SEAHateCheck extends functional testing to Southeast Asian languages \citep{seahatecheck}. We use its Vietnamese portion as a diagnostic rather than a prevalence-weighted estimate of performance. Target and rationale annotations, as in HateXplain \citep{hatexplain}, make a further test possible: compare correctly assigned supervision with equally structured but uninformative supervision.
+
+\subsection{Selective computation and selective prediction}
+Cascades of complete encoders are established methods for allocating computation \citep{cascadebert,nlpcascade}. Our question is not whether encoders can be cascaded, but whether the more expensive model should \emph{replace} the first prediction or \emph{contribute} to it. Without comparable calibration, an apparent advantage of averaging could simply arise because only one system received temperature scaling \citep{guocal}. We separate that effect experimentally. We also distinguish escalation, which still yields a machine prediction, from abstention, which withholds a decision. Risk--coverage evaluation is appropriate for the latter \citep{selective,aurc}; it is not a measure of the cost of the former.
+
+\section{Resources and text independence}\label{sec:resources}
+Table~\ref{tab:resources} distinguishes the units of annotation. For ViCorpReviews, the supplied train, validation, and test splits contain 16,966, 2,120, and 2,122 reviews. The guarded training view contains 16,913 eligible reviews: 10,326 CLEAN, 3,331 OFFENSIVE, and 3,256 HATE. Validation and test retain their released sizes. In its workplace context, severe personal abuse can receive HATE; a negative assessment of working conditions is not automatically OFFENSIVE \citep{vicorp}. We retain native labels, including difficult cases, and do not relabel test items to make the corpora agree.
+
+\begin{table}[htbp]\caption{Resources and their roles. Sizes refer to the views used in the specified evaluations, not always to the full published resource.}\label{tab:resources}
+\small\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Resource & Unit and use in this study\\\midrule
+ViHSD & Three labels per comment; source training and transfer evaluation. We distinguish the official 6,680-row test from its 5,702-row no-exact-overlap diagnostic.\\
+ViTHSD & Five target judgments per comment; overlap audit and auxiliary training, not independent test text. Released train/dev/test: 7,000/1,201/1,800.\\
+ViHOS & Marked spans in comments; overlap audit and auxiliary span training, not an independent sentence-classification benchmark.\\
+ViCorpReviews & Native three-way workplace benchmark; 16,913 guarded training rows, 2,120 development rows, 2,122 test rows.\\
+ViCTSD & Vietnamese news comments; 1,000 test rows for zero-shot binary toxicity evaluation.\\
+SEAHateCheck-vi & Functional cases; 3,165 retained Vietnamese cases across 22 functions. Not a natural sample of comments.\\\botrule
+\end{tabularx}\end{table}
+
+For the functional suite, we matched instantiated cases to the resource's released quality annotations by template identifier, target, and instantiation value. We retained nonempty cases with no recorded flags for unnatural wording, missing context, or nonsensical sentiment and with majority judgment agreeing with the intended label. This yields 3,165 of 10,319 instantiations. We use the resulting binary gold without treating template variants as independent, naturally occurring texts.
+
+\subsection{Directional overlap}
+We normalize comments to Unicode Normalization Form C (NFC), lowercase them, and collapse whitespace, retaining punctuation. For a query split and a reference split, we count each query row once if its normalized text occurs anywhere in the reference split. Thus a repeated query can contribute several rows, and a row can match more than one reference partition. This quantity answers an exposure question; it is neither the number of distinct strings nor an estimate of the increase in F1 caused by overlap.
+
+\begin{table}[htbp]\centering\caption{ViTHSD rows matching a reference partition after normalization. Read across from the query split at left; counts across columns are not additive.}\label{tab:overlap}
+\small\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& \multicolumn{3}{c}{ViHSD reference}&\multicolumn{3}{c}{ViHOS reference}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ViTHSD query & Train & Dev & Test & Train & Dev & Test\\\midrule
+Train ($n=7{,}000$) &5,929&445&970&4,486&537&559\\
+Test ($n=1{,}800$) &1,546&98&246&1,177&137&125\\\botrule
+\end{tabular}\end{table}
+
+Table~\ref{tab:overlap} shows why direction matters. Using ViHSD training text to predict ViTHSD test labels would expose 1,546 of 1,800 test texts (85.9\%); using ViHOS training text would expose 1,177 (65.4\%). Conversely, treating the full ViTHSD training split as auxiliary input for a ViHSD classifier would introduce 970 ViTHSD training rows whose texts occur in ViHSD test. Within ViTHSD itself, 137 train, 62 development, and 97 test rows participate in at least one cross-split exact-match group; one released test row contains no text. These are properties of the examined releases, not a newly discovered common origin.
+
+\subsection{Constructing guarded views}
+The workplace benchmark changes only training membership. We connect exact normalized texts, verified near-duplicate pairs at character five-gram Jaccard similarity of at least 0.90, and identical normalized model inputs into components. We exclude training rows in components that touch the official development or test split, training texts with conflicting labels, blank inputs, and redundant training rows beyond the first occurrence. The resulting 53 exclusions are determined without consulting development or test outcomes. The guarded split addresses the scanned text overlaps, not separation by employer or author. For XLM-R we additionally check for cross-split collisions after tokenization without using protected labels.
+
+We keep source files unchanged and use separate training views. In particular, auxiliary annotations on a text matching a protected evaluation comment are not a licence to use that text in training. The overlap guard operates on text groups, not just source row identifiers, which differ between releases. A candidate search using character five-grams additionally verified 78 near-identical pairs at Jaccard similarity of at least 0.90 among candidates from 43,132 distinct normalized texts. This approximate audit is not exhaustive and is not equivalent to deleting every suspected pair.
+
+ViTHSD also distinguishes a target that is absent from one that is present but not attacked. Pooling those states would change the task. Across its 10,001 released rows, the religion/creed column has only ten HATE and eleven OFFENSIVE annotations. Aggregate gains would consequently be a poor basis for a claim about that target. For an out-of-source test we instead use separately sourced workplace and news comments; for a controlled behavioral test we use the functional suite. None rules out exposure during general language-model pretraining.
+\FloatBarrier
+\section{Systems and evaluation protocol}\label{sec:methods}
+\subsection{Training comparisons}
+We separate two families of experiments. The first measures the effect of auxiliary supervision in the ViHSD family: a shared model and training pool with the main classification loss alone (Main), with target labels, with spans, or with both (Both). Permuted target assignments and randomized spans serve as negative controls. These variants use the same maximum input length of 128 and the same three seeds. A comparison across this family can test whether the information in the auxiliary labels matters; a comparison to an unrelated workplace encoder cannot.
+
+The second family is trained directly on ViCorpReviews. We compare masked mean pooling followed by a linear classifier over PhoBERT-base \citep{phobert}, adapted PAC, and mean pooling with a linear head over XLM-R-large \citep{xlmr}. PAC uses 128 filters per convolution width (1, 2, 3, and 5 encoder positions), a global attention-pooled branch, and raw concatenation before the classification layer \citep{pac}. It is not the first stage of the cascade. PhoBERT receives segmented Vietnamese input; XLM-R tokenizes the original text independently. A common limit of 256 encoder positions is not a guarantee that the two tokenizers preserve the same amount of text.
+
+For the nine primary workplace fits (three architectures by three seeds), we used AdamW, encoder and head learning rates of $2\times10^{-5}$ and $5\times10^{-4}$, weight decay 0.01, dropout 0.2, and a warm-up fraction of 0.1. We used regularized dropout (R-Drop; \citealp{rdrop}) with two stochastic predictions and symmetric Kullback--Leibler divergence weight 1. We compute class weights from the effective number of training examples \citep{classbalanced}, with $\beta=0.9999$, and apply them to the cross-entropy term from epoch four following deferred reweighting \citep{deferred}. Effective batch size was 16, with microbatches of two for PhoBERT and one for XLM-R, bfloat16 autocast, and five epochs without augmentation. For each seed we selected the earliest epoch attaining the highest development Macro-F1. This fixed recipe controls what is practical to control; it does not optimize each encoder separately. We also report the result of a previously trained distilled student as a lower-cost alternative.
+
+\subsection{Routing and prediction}
+Figure~\ref{fig:two-stage-cascade} shows the system whose operating points we study. Let $p_1(x)$ and $p_2(x)$ be the three-class distributions of the two frozen encoders for a comment $x$. The routing score is the \emph{uncalibrated} entropy $H(p_1)=-\sum_k p_{1k}\log p_{1k}$. For a target call fraction $q$, a separate threshold $\tau_q$ for each seed is the $(1-q)$ quantile of this score on workplace development data. A new comment triggers Stage~2 if $H(p_1)\geq\tau_q$. Its routing decision thus does not depend on what other test comments arrive. In contrast, selecting the top fifth of a complete test batch enforces a quota and does not represent this online setting.
+
+% Final-size vector artwork. The full-width float also spans two-column layouts.
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{Fig1.pdf}
+  \caption{Entropy-routed classification of Vietnamese comments. PhoBERT-base processes every comment. When the entropy $H$ of its uncalibrated prediction is below the development-set threshold $\tau$, the system uses its calibrated prediction. Otherwise, XLM-R-large tokenizes the original sentence independently, and the system averages the two calibrated probability vectors before predicting the label. Both temperatures are fitted on development data; the same Stage~1 temperature $T_1$ is used on both routes.}
+  \label{fig:two-stage-cascade}
+\end{figure*}
+
+For each model and seed a positive scalar temperature $T_i$ is fitted on the development set by minimizing negative log-likelihood \citep{guocal}. Calibration gives $c_{ik}=p_{ik}^{1/T_i}/\sum_j p_{ij}^{1/T_i}$. For the fully calibrated soft rule the output is
+\begin{equation}
+p_{\mathrm{out}}(x)=
+\begin{cases}
+c_1(x), & H(p_1(x))<\tau_q,\\
+\big(c_1(x)+c_2(x)\big)/2, & H(p_1(x))\geq\tau_q .
+\end{cases}
+\label{eq:cascade}
+\end{equation}
+We predict the class with largest output probability. Calibrated hard replacement instead returns $c_2$ on exactly the same routed rows. Other controls remove temperature scaling, calibrate only the routed branch, use $1-\max_k p_{1k}$ instead of entropy, route at random independently of the text, or always evaluate both encoders. These comparisons separate which rows merit computation from how to use the second prediction. An always-on ensemble averages both distributions on every row; standalone XLM-R never computes Stage~1.
+
+\subsection{Outcomes and chronology}
+For native labels we report unweighted Macro-F1, averaging per-class F1 within each seed before averaging over seeds 42, 2024, and 3407. Training variability is the sample standard deviation (SD), not a confidence interval \citep{variation}. For binary transfer we collapse the three-way \emph{argmax}, not the probability mass: \emph{AnyHarm} is positive for OFFENSIVE or HATE; \emph{StrictHate} is positive only for HATE. Predictions are compared to the binary gold of the destination task. On a three-way corpus, a binary harmfulness diagnostic likewise collapses the gold. These are declared mappings, not assertions that toxicity and hate have identical meanings.
+
+For probability quality we report top-label expected calibration error using 15 equal-width bins (ECE-15), the multiclass Brier score (sum over classes, averaged over examples), and negative log-likelihood (NLL). Lower is better for all three. Brier and logarithmic scores are proper scoring rules \citep{proper}; unlike binned ECE they also reward assigning high probability to the actual label. For selective prediction, risk is the fraction of errors among accepted items. We report the area under the risk--coverage curve (AURC) over the full coverage range and, separately, retained-set Macro-F1 at development-fitted abstention thresholds. These quantities need not rank systems alike.
+
+The development set was used repeatedly during exploratory experiments. In the first multi-corpus evaluation, we scored the workplace and news test sets for the first time. On workplace reviews, a batch-ranked 20\% cascade with fixed temperature reached 0.7738 Macro-F1, versus 0.7764 for an uncalibrated always-on average. We subsequently evaluated pointwise routing, ran actual conditional inference for the latency measurements, and evaluated matched auxiliary controls. A further analysis replayed frozen probabilities to compare fully calibrated decision rules without additional training. These follow-up analyses reuse the previously scored test sets; they are not independent confirmations. Routing and abstention thresholds and temperatures were derived from development data, not test labels. Earlier text-only checks for overlap did not score the test sets. Complete calibration and routing settings are in Online Resource~1.
+
+For paired workplace contrasts, we used 5,000 stratified bootstrap resamples of connected text groups, applying each resample to both systems and all three seeds. We recomputed the metric difference per seed and averaged those differences for each replicate. Percentile intervals therefore quantify variation across test groups \emph{conditional on the three fitted seeds}; they neither cover all training uncertainty nor adjust for multiple comparisons. This distinction is particularly important for small differences between systems \citep{dror}.
+
+\subsection{Use of generative AI}
+OpenAI Codex was used to organize experimental records, draft and edit the English manuscript, and prepare plotting and typesetting code. The numerical results reported here come from the recorded experiments, not from generated examples or estimates.
+
+\FloatBarrier
+\section{Results}\label{sec:results}
+\subsection{What transfers across corpora?}
+Table~\ref{tab:transfer} compares the same checkpoint family across destinations. A ViHSD-trained PAC reproduces relatively little of the workplace OFFENSIVE category (F1 0.1849), despite a binary harmfulness Macro-F1 of 0.7100. The reverse transfer exposes a different error: the workplace-trained linear classifier predicts HATE for 36.1\% of gold OFFENSIVE comments in the filtered ViHSD test set. A substantial binary score can therefore conceal a poor distinction between two practically different moderation labels.
+
+\begin{table}[htbp]\centering\caption{Three-seed transfer results. Social denotes the 5,702-row ViHSD test diagnostic; Work denotes the 2,122-row ViCorpReviews test. Binary Macro-F1 uses the AnyHarm collapse on both gold and predictions. PAC here is a journal-era fit, not the published conference checkpoint.}\label{tab:transfer}
+\small\begin{tabular}{@{}llrrrr@{}}\toprule
+Trained system & Test & Three-way & Binary & OFF F1 & HATE F1\\\midrule
+Social PAC & Social & .6383 & .7995 & .3996 & .5797\\
+Social PAC & Work & .5368 & .7100 & .1849 & .5827\\
+Work linear & Work & .7614 & .8921 & .5794 & .7846\\
+Work linear & Social & .4696 & .6167 & .1887 & .4636\\\botrule
+\end{tabular}\end{table}
+
+Within the matched ViHSD family, the main-loss-only model attained 0.6675 StrictHate Macro-F1 on SEAHateCheck-vi. The corresponding means for real targets, real spans, and both were 0.6554, 0.6562, and 0.6610. Permuted targets gave 0.6558; random spans gave 0.6571. Thus the real labels did not outperform their negative controls on this outcome. This is a narrower conclusion than saying target and span annotations have no value. On guarded ViHSD development data the main-only and joint variants scored 0.6628 and 0.6731; an in-domain gain did not imply a functional transfer gain.
+
+Figure~\ref{fig:functions} shows what an overall functional score hides. Under AnyHarm the main-only arm correctly clears 97.1\% of neutral identity mentions, but only 24.5\% of cases that quote hate to oppose it. Adding targets and spans raises the latter to 27.5\%, still far below neutral-mention accuracy. Such cases distinguish the presence of abusive words from the speaker's stance towards them. The rightmost column provides a different training context, not a controlled estimate of a corpus effect. The two training families differ in architecture, input limit, and training recipe as well as annotation policy. Individual functions with only a handful of items cannot support reliable subgroup comparisons.
+
+\begin{figure}[tbp]\centering\includegraphics[width=\linewidth]{Fig2.pdf}
+\caption{Accuracy (\%, mean over three seeds) for eight of the 22 Vietnamese functional tests under AnyHarm; counts of test cases are in parentheses. Rows illustrate counter-speech, identity mentions, negation, and explicit or implicit abuse. The four left columns share the ViHSD setup: main loss, both auxiliary losses, permuted targets, and randomized spans. After the divider is the workplace-trained linear baseline. Darker cells indicate higher accuracy, not greater predicted harmfulness.}\label{fig:functions}\end{figure}
+
+A third destination tests a different question. With the fixed 20\% workplace routing threshold and partial calibration, the news toxicity test gave 0.6211 AnyHarm Macro-F1. For context, standalone PhoBERT obtained 0.6235 on news under the same binary mapping: routing more cases did not improve that score. The same cascade on the functional suite gave 0.7271 AnyHarm and 0.7266 StrictHate Macro-F1. The near equality of these two aggregate functional scores does not make the policies interchangeable on individual examples. We report neither a pooled score across the two destinations nor an estimate of workplace accuracy based on functional cases.
+\subsection{Is it worth calling the second encoder?}
+The choice to study a second encoder followed a development screen, rather than an assumption that the single-encoder design was exhausted. Table~\ref{tab:screen} summarizes matched comparisons from those experiments. In particular, ordering the three classes by severity did not resolve the intermediate OFFENSIVE class: its development F1 fell from 0.6070 to 0.5980. Nor did a longer training horizon or the tested distilled student explain away the difference. These are results for specific recipes on a reused development split, not a general bound on what single encoders can learn.
+
+\begin{table}[tbp]\centering\caption{Why examine a second encoder? Selected exploratory comparisons on the same 2,120 workplace development rows. Numbers are mean Macro-F1; compare within rows only. Each reference is the control for its own experiment. None is a test-set result.}\label{tab:screen}
+\small\begin{tabularx}{\linewidth}{@{}Xlrr@{}}\toprule
+Change tested & Matched reference & Reference & Variant\\\midrule
+Auxiliary span loss & Main loss only & .7827 & .7842\\
+Hard-negative contrastive loss & No contrastive loss & .7821 & .7820\\
+Task-adaptive masked pretraining & No added pretraining & .7824 & .7835\\
+Up to 15 epochs, patience 3 & Five epochs & .7835 & .7782\\
+Ordinal conditional head & Flat cross-entropy head & .7763 & .7724\\
+Distillation from two encoders & Single linear model & .7822 & .7810\\\botrule
+\end{tabularx}\end{table}
+Table~\ref{tab:main} gives results for native workplace labels. At a nominal 20\% budget, the calibrated soft rule calls XLM-R on 19.9\% of comments and obtains 0.7766 Macro-F1. Its paired difference from Stage~1 alone is $+0.0151$ (95\% interval $[0.0056,0.0248]$); against random soft routing it is $+0.0102$ $[0.0018,0.0188]$. Which comments receive the second prediction matters. Using $1-\max p_1$ instead of entropy at the same nominal budget produces 0.7764; the available evidence does not establish that entropy is uniquely effective.
+
+\begin{table}[tbp]\centering\caption{ViCorpReviews test, three paired seeds. All rows use development-fitted temperatures throughout. Calls is the percentage of rows processed by XLM-R; it is not total runtime. Macro-F1 is mean $\pm$ sample SD; other columns are means. OFF denotes OFFENSIVE F1.}\label{tab:main}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+System & Calls (\%) & Macro-F1 & OFF & ECE-15 & Brier & NLL\\\midrule
+PhoBERT linear & 0.0 & $.7614\pm.0036$ & .5794 & .0451 & .2255 & .3972 \\
+Adapted PAC & 0.0 & $.7692\pm.0019$ & .6025 & .0249 & .2232 & .3880 \\
+Distilled student & 0.0 & $.7619\pm.0033$ & .5770 & .0437 & .2243 & .3962 \\
+XLM-R-large & 100.0 & $.7773\pm.0074$ & .6093 & .0461 & .2238 & .4066 \\
+Random soft 20 & 19.9 & $.7664\pm.0044$ & .5874 & .0417 & .2224 & .3930 \\
+Entropy hard 20 & 19.9 & $.7792\pm.0104$ & .6067 & .0499 & .2220 & .3973 \\
+Entropy soft 10 & 9.7 & $.7726\pm.0082$ & .5957 & .0422 & .2209 & .3905 \\
+Entropy soft 20 & 19.9 & $.7766\pm.0065$ & .6025 & .0394 & .2153 & .3831 \\
+Entropy soft 30 & 30.0 & $.7794\pm.0023$ & .6083 & .0331 & .2111 & .3765 \\
+Full average & 100.0 & $.7789\pm.0021$ & .6064 & .0391 & .2086 & .3746 \\
+\botrule\end{tabular}\end{table}
+
+The stronger comparators change the interpretation. The calibrated cascade's Macro-F1 difference from adapted PAC is $+0.0074$ $[-0.0030,0.0185]$; from standalone XLM-R it is $-0.0008$ $[-0.0116,0.0099]$. Neither establishes superiority or equivalence. In particular, the OFFENSIVE F1 of soft routing at 20\% is almost identical to adapted PAC's. By increasing routing to about 30\%, the soft system reaches 0.7794 mean Macro-F1, but the corresponding hard 20\% system already reaches 0.7792. Choosing the largest displayed mean would obscure the different costs and the uncertainty of this comparison.
+
+\subsection{What does soft fusion contribute beyond temperature scaling?}
+Hard replacement provides a useful calibration check: transforming a selected model's logits by a positive scalar temperature leaves its winning class unchanged. Indeed, on the identical routing mask, calibrated and uncalibrated hard replacement have identical Macro-F1, while ECE-15 falls from 0.1178 to 0.0499. Likewise, applying the same Stage~1 temperature to non-escalated cases changes no labels relative to partial calibration; it nevertheless reduces NLL from 0.4794 to 0.3831. Claims about the benefits of \emph{fusion} therefore require a comparator that also calibrates both branches.
+
+Holding temperatures and routing fixed, averaging the two predictions rather than replacing the first improves ECE-15 by 0.0105, Brier by 0.0066, and NLL by 0.0143. Table~\ref{tab:cal} gives the paired intervals and the direction for each contrast. Averaging can preserve useful probability mass on the correct class even when it does not change the top class, while replacement discards the first model's assessment. This interpretation is consistent with the proper scores, not evidence that fusion improves every label decision. Calibrated PAC actually has the lowest ECE-15 in the entire 20-configuration comparison, and the full calibrated ensemble has better Brier and NLL than the 20\% soft cascade.
+
+\begin{table}[tbp]\centering\caption{Effect of averaging rather than replacing on the same routed rows: fully calibrated soft minus fully calibrated hard, nominal 20\% budget. Intervals resample workplace test groups conditional on the three fitted seeds.}\label{tab:cal}
+\small\begin{tabular}{@{}lrrl@{}}\toprule
+Outcome & Difference & 95\% interval & Favored direction\\\midrule
+Macro-F1 & $-.0026$ & $[-.0091,+.0037]$ & Unresolved\\
+ECE-15 & $-.0105$ & $[-.0144,-.0018]$ & Soft\\
+Brier & $-.0066$ & $[-.0104,-.0028]$ & Soft\\
+NLL & $-.0143$ & $[-.0211,-.0075]$ & Soft\\\botrule
+\end{tabular}\end{table}
+
+\subsection{Latency, budget drift, and withholding a decision}
+Figure~\ref{fig:cost} separates the quality comparison from the timing experiment. In the streaming benchmark (one RTX 5060 Ti, batch size one, seed 42, 500 consecutive workplace test comments), the measured 20\% cascade averaged 22.92\,ms per request versus 31.23\,ms for XLM-R and 49.12\,ms for running both encoders on every request. Its median was 17.50\,ms, near Stage~1 alone at 16.93\,ms. The 95th percentile tells a different story: 50.52\,ms for the cascade and 39.06\,ms for XLM-R. An escalated request pays for two sequential forward passes. Thus an average-speed advantage would not justify choosing the cascade for a service with a strict per-request deadline.
+
+\begin{figure}[tbp]\centering\includegraphics[width=\linewidth]{Fig3.pdf}
+\caption{Two different measurements. (a) Fully calibrated soft-routing quality on all 2,122 workplace test comments, with sample SD over seeds. (b) Wall-clock latency for the conditional routing implementation under partial calibration, batch size one on a single GPU. The 20\% threshold routed 17.8\% of these 500 requests. Panel (b) does not measure latency for the fully calibrated or 30\% configurations.}\label{fig:cost}\end{figure}
+
+On all 2,122 examples, a separate batched profile used batch sizes 64 and 32 for the two stages. Summed component times, including segmentation and tokenization, gave 5.54\,ms per row for the 20\% cascade versus 12.82\,ms for both encoders. These are throughput estimates from component timings, not single-request latency percentiles. Moreover, a development-set budget was not constant across domains: the threshold that routed 19.9\% on the workplace test routed 35.0\% on news and 23.5\% on the functional suite. Estimating costs from the nominal 20\% alone would understate the number of second-stage calls on news.
+
+A second design decision is whether to withhold the final prediction. Table~\ref{tab:sel} compares entropy of the output distribution with a score that adds half the total variation distance between calibrated stages on routed rows (zero additional term elsewhere). Both abstention thresholds are fitted on workplace development data. Increasing retained-set Macro-F1 means that the accepted subset was easier for the classifier; it does not mean that the rejected predictions were corrected. Nor can a lower AURC guarantee better retained-set Macro-F1 at one particular coverage.
+
+\begin{table}[tbp]\centering\caption{Selective prediction on the workplace test, three-seed means. Cov. is the percentage retained; F1 is Macro-F1 on those rows only. The two budgets refer to nominal abstention, not second-stage calls. Dis. denotes the disagreement term.}\label{tab:sel}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+& & \multicolumn{2}{c}{Withhold 10\%} &\multicolumn{2}{c}{Withhold 20\%}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+System, ranking score & AURC & Cov. & F1 & Cov. & F1\\\midrule
+Linear, entropy & .0380 & 90.3 & .8016 & 80.2 & .8300 \\
+XLM-R, entropy & .0493 & 89.7 & .8130 & 80.1 & .8463 \\
+Hard 20, entropy & .0387 & 89.9 & .8115 & 79.9 & .8466 \\
+Soft 20, entropy & .0360 & 89.7 & .8171 & 80.3 & .8407 \\
+Soft 20, entropy + dis. & .0367 & 89.5 & .8150 & 80.2 & .8354 \\
+Soft 30, entropy + dis. & .0358 & 89.1 & .8198 & 79.9 & .8493 \\
+Full, entropy + dis. & .0367 & 89.0 & .8194 & 79.6 & .8533 \\
+\botrule\end{tabular}\end{table}
+
+We also examined the identity of the withheld items. With only the routed branch temperature-scaled, disagreement-augmented ranking at nominal 20\% escalation and 20\% abstention withheld \emph{exactly the routed rows}: all 403, 437, and 428 in the three respective seeds, with zero symmetric difference. Consequently, Stage~2 could not improve the labels of the retained cases under that policy. With calibration on both branches, complete empirical separation disappeared. Using output entropy, 71, 55, and 41 escalated rows respectively remained in the accepted sets (Jaccard overlap 0.695--0.843). With the added disagreement term only 10, 32, and 26 remained (overlap 0.884--0.923). Comparing masks per seed, rather than just reporting average coverage, reveals an interaction between two nominally separate budgets.
+\FloatBarrier
+
+\section{Discussion and limitations}\label{sec:discussion}
+\paragraph{Corpus provenance changes what a result can establish.}
+A high score on ViTHSD after training on ViHSD can reflect useful transfer to target-specific judgments; it cannot, on these releases, be read as performance on an independent sample of new comments. Conversely, simply removing duplicates does not make the workplace and social-media labels interchangeable. For future releases, stable identifiers linking reannotations to source comments would allow researchers to construct compatible splits without reconstructing lineage from text. Where comments cannot be redistributed, publishing the matching rule, split revision, directional counts, and denominators would still make an audit interpretable.
+
+\paragraph{Which system should a researcher retain?}
+For single-encoder use with an interest in confidence calibration, adapted PAC is a credible choice. Its ECE is smaller than the cascade's, and a three-seed test does not resolve their F1 difference. For a workload that permits occasional extra computation and consumes probabilities downstream, the calibrated soft cascade improves on random routing and on the proper scores of equally calibrated hard replacement. For a service concerned primarily with long-tail latency, running XLM-R once may be preferable to sometimes running both encoders in sequence. For an offline workload in which cost is secondary, the full ensemble offers a stronger proper-score reference. There is no single ranking without stating how probabilities will be used and which costs matter.
+
+\paragraph{Label policy and model capacity remain confounded across families.}
+The matched auxiliary comparisons give no evidence that real target or span labels produced the strong non-hate identity results in this setup. They do not show that the remaining cross-family differences are caused by workplace annotation policy. Context, source prevalence, input truncation, encoder architecture, and objective can all change behavior. A more informative follow-up than another pooling layer would be a blind dual annotation of the same new comments under both policies, reporting disagreements about stance, target, and severity separately. That design could distinguish an annotation disagreement from a prediction error without changing a benchmark's gold labels.
+
+\paragraph{Strength of the evidence.}
+The three seeds describe limited training variability. The paired intervals quantify test-group sampling, not the uncertainty of selecting models or datasets after repeated development analysis. Test exposure in the conference work and in the first multi-corpus evaluation cannot be undone by new seeds, a new decision rule, or a filtered subset. No independent, prospectively reserved workplace test was available for the subsequent calibration analysis. A prospective replication could freeze preprocessing, temperatures, both thresholds, and latency endpoints before collecting a new evaluation sample. We do not claim a new state of the art, a universal optimum for the escalation budget, or equivalence to an always-on ensemble. The partial-calibration timings likewise cannot substitute for benchmarking a deployed service under concurrent load.
+
+\paragraph{Scope and responsible use.}
+Functional tests contain related and sometimes sparsely represented templates; their accuracy estimates should not be interpreted as demographic error rates in the population. The experiments do not measure harm to employees or to identity groups. In particular, the persistence of counter-speech errors cautions against using an OFFENSIVE or HATE prediction to suppress a workplace complaint without context or appeal. No human-in-the-loop resolution time, accuracy, or benefit was measured. A review queue would need its own workload and error analysis; withheld examples in this study remain unanswered.
+
+\section{Conclusion}\label{sec:conclusion}
+Three decisions shape what a Vietnamese hate speech benchmark can establish. First, split by underlying comment when related resources provide different annotations: most ViTHSD test texts already occur in ViHSD training. Second, report the distinction that actually needs to transfer. OFFENSIVE transfers poorly in both directions between workplace and social-media data even when harmfulness is more recognizable. Third, test how extra computation is spent. At the same routing budget, combining two calibrated predictions improves probability scores over hard replacement, without an established F1 advantage over replacement or adapted PAC. The measured system is faster on average than evaluating both encoders, but slower in the tail than XLM-R alone. Text provenance, label policy, and the cost of an uncertain decision therefore each need a place in the evaluation.
+
+\backmatter
+\section*{Statements and Declarations}
+
+\paragraph{Funding} \textit{Pending confirmation by both authors.}
+\paragraph{Competing interests} \textit{Pending confirmation by both authors.}
+\paragraph{Author contributions} \textit{Pending confirmation by both authors.}
+\paragraph{Ethics and consent} This article reports secondary analyses of existing datasets and does not report the recruitment of new participants. The use and distribution of the source material are subject to the respective dataset access terms.
+\paragraph{Data availability} The ViHSD data described by \citet{vihsd} are distributed via \href{https://huggingface.co/datasets/uitnlp/vihsd}{the ViHSD repository} for research use. ViHOS and ViTHSD are accessible from their maintainers through \href{https://huggingface.co/datasets/phusroyal/ViHOS}{the ViHOS repository} and \href{https://huggingface.co/datasets/sonlam1102/vithsd}{the ViTHSD repository}, subject to their access terms. ViCTSD and SEAHateCheck are available from \href{https://github.com/tarudesu/ViCTSD}{the ViCTSD repository} and \href{https://github.com/Social-AI-Studio/SEAHateCheck}{the SEAHateCheck repository}, respectively. For the full ViCorpReviews dataset, apply to its maintainers using the agreement in \href{https://github.com/khanhlonguit/ViCorpReviews}{the official repository}. No review text from this restricted collection accompanies the manuscript.
+\paragraph{Code availability} The training and analysis code is maintained in the authors' project and has not been deposited in a public archive. Online Resource~1 includes the plotting script for Figures~\ref{fig:functions} and~\ref{fig:cost} and aggregate evidence for the reported comparisons; these files do not recreate the underlying model fits.
+
+\section*{Electronic supplementary material}
+\noindent\textbf{Online Resource 1.} Aggregate text-overlap counts, development settings, workplace operating points and paired contrasts, cross-corpus scores, functional results, timing summaries, abstention results, and plotting code (ZIP; no comment text).
+
+\begingroup
+\urlstyle{rm}
+\interlinepenalty=10000
+\bibliography{journal_references}
+\endgroup
+\end{document}

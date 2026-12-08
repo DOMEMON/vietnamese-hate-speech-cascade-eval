@@ -1,0 +1,7 @@
+corpus,split,rows,comparison,reference,reference_macro_f1,variant_macro_f1
+ViCorpReviews,development,2120,auxiliary span loss,main loss only,0.7827,0.7842
+ViCorpReviews,development,2120,hard-negative contrastive loss,no contrastive loss,0.7821,0.7820
+ViCorpReviews,development,2120,task-adaptive masked pretraining,no added pretraining,0.7824,0.7835
+ViCorpReviews,development,2120,up to 15 epochs with patience 3,five epochs,0.7835,0.7782
+ViCorpReviews,development,2120,ordinal conditional head,flat cross-entropy head,0.7763,0.7724
+ViCorpReviews,development,2120,two-encoder output distillation,single linear model,0.7822,0.7810

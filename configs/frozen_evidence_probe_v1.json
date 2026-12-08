@@ -1,0 +1,19 @@
+{
+  "experiment_id": "frozen_evidence_probe_v1_20261024",
+  "protocol": "protocols/11_frozen_evidence_probe_v1_20261024.md",
+  "source_dir": "experiments/linear_span_v1",
+  "output_dir": "experiments/frozen_evidence_probe_v1",
+  "smoke_output_dir": "experiments/frozen_evidence_probe_smoke_v1",
+  "model_seeds": [42, 2024, 3407],
+  "arms": ["uniform", "evidence", "shuffled"],
+  "batch_size": 4,
+  "chunk_rows": 128,
+  "smoke_chunk_rows": 8,
+  "permutation_seed": 241024,
+  "logistic": {"C": 1.0, "solver": "lbfgs", "max_iter": 500, "tol": 0.0001, "class_weight": null, "random_state": 0},
+  "max_worker_seconds": 7200,
+  "max_head_seconds": 300,
+  "min_free_gpu_gib": 4,
+  "min_free_disk_gib": 10,
+  "test_evaluation_allowed": false
+}

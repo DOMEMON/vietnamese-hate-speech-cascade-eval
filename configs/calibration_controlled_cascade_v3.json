@@ -1,0 +1,23 @@
+{
+  "protocol_id": "calibration_controlled_cascade_v3_20261123",
+  "protocol_path": "protocols/20_calibration_controlled_cascade_v3_20261123.md",
+  "output_dir": "audits/calibration_controlled_cascade_v3_20261123",
+  "seeds": [42, 2024, 3407],
+  "target_dev_budgets": [0.10, 0.20, 0.30],
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 202611233,
+  "raw_text_export_allowed": false,
+  "posthoc_after_protocol18_test_access": true,
+  "datasets": {
+    "vicorp_dev_view": {
+      "path": "data/processed/vicorpreviews_native_v1/dev.jsonl",
+      "sha256": "BE67CA73E616B6E72C300F2FEF563217B92F4717C9A16162A17D6C36C60DD1D9",
+      "rows": 2120
+    },
+    "vicorp_test_raw": {
+      "path": "data/raw/vicorpreviews_received_20261011/hsd_dataset_test.csv",
+      "sha256": "D19F7974418F2FF53E263A45CF500C5B095F1CF567E13338F35AAE96B37CE022",
+      "rows": 2122
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "audit_id": "vicorpreviews_received_audit_v1_20261011",
+  "source_dir": "D:/CODEFPT/OJT/LLM/dataset/ViCorpReviews_HSD/file_split",
+  "snapshot_dir": "data/raw/vicorpreviews_received_20261011",
+  "output_dir": "audits/vicorpreviews_20261011",
+  "files": {"train": "hsd_dataset_train.csv", "dev": "hsd_dataset_dev.csv", "test": "hsd_dataset_test.csv"},
+  "text_column": "review",
+  "label_column": "category",
+  "span_column": "toxic_spans",
+  "expected_labels": ["CLEAN", "OFFENSIVE", "HATE"],
+  "receipt": "User reports an email from Ho Vuong Khanh Long confirming receipt of the signed agreement and supplying train/validation/test splits; no paper or annotation guideline attached",
+  "license_scope": "Private authorized academic research; no redistribution of data; coauthor access must be clarified if not already covered",
+  "official_repo": "https://github.com/khanhlonguit/ViCorpReviews",
+  "official_revision": "ee0cc6e172f38909f7be2bf05465a4b6004c93ff",
+  "test_policy": "Read test text and grouping metadata solely for schema and overlap hygiene; do not use test labels/spans, inspect test examples, tokenize test or run test inference",
+  "token_audit": {"splits": ["train", "dev"], "sample_per_split": 256, "seed": 1709, "max_lengths": [128, 256, 512]},
+  "test_evaluation_allowed": false,
+  "training_approved": false
+}

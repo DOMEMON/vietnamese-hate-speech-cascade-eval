@@ -1,0 +1,72 @@
+{
+  "legacy_root": "D:/CODEFPT/dpl/final",
+  "local_date": "2026-10-09",
+  "datasets": [
+    {
+      "name": "vihos",
+      "backend": "hf",
+      "repo": "phusroyal/ViHOS",
+      "revision": "d465cb3b2a3f23fb0fb4a95687d80d2f6a0ccf2b",
+      "license_review": "HF card MIT; reconcile with paper research-use agreement before redistribution",
+      "origin": "Derived from ViHSD",
+      "text_column": "content",
+      "span_column": "index_spans",
+      "files": {
+        "train": "train_span_extraction/train.csv",
+        "dev": "train_span_extraction/dev.csv",
+        "test": "test/test.csv"
+      }
+    },
+    {
+      "name": "victsd",
+      "backend": "github",
+      "repo": "tarudesu/ViCTSD",
+      "revision": "e1ffb854ef7b7b7ae45a56d132c1f125e02e55e2",
+      "license_review": "No explicit repository license observed; no redistribution clearance",
+      "origin": "VnExpress comments; verify empirical overlap",
+      "text_column": "Comment",
+      "label_column": "Toxicity",
+      "labels": ["0", "1"],
+      "files": {
+        "train": "ViCTSD_train.csv",
+        "dev": "ViCTSD_valid.csv",
+        "test": "ViCTSD_test.csv"
+      }
+    },
+    {
+      "name": "seahatecheck_gold_all_vi",
+      "backend": "github",
+      "repo": "Social-AI-Studio/SEAHateCheck",
+      "revision": "ad83e4cc8d6b24db34c629c3789c2e49cf400685",
+      "license_review": "No explicit repository license observed; no redistribution clearance",
+      "origin": "Functional template test suite, not a randomly sampled social corpus",
+      "text_column": "c_testcase",
+      "files": {"functional_test": "dataset/gold_label_all/vn.csv"}
+    },
+    {
+      "name": "seahatecheck_gold_annotated_vi",
+      "backend": "github",
+      "repo": "Social-AI-Studio/SEAHateCheck",
+      "revision": "ad83e4cc8d6b24db34c629c3789c2e49cf400685",
+      "license_review": "No explicit repository license observed; no redistribution clearance",
+      "origin": "Annotation metadata of template instances; t_case_local is NOT instantiated text",
+      "kind": "annotation_metadata",
+      "files": {"functional_test": "dataset/gold_label_annotated/vn.csv"}
+    },
+    {
+      "name": "vithsd",
+      "backend": "hf",
+      "repo": "sonlam1102/vithsd",
+      "revision": "b7634be9c1fecfe8cb94bd71927adf523a875ef4",
+      "license_review": "Gated; require authorized access and acceptance of conditions",
+      "origin": "Derived from ViHSD",
+      "kind": "target_level",
+      "text_column": "content",
+      "label_columns": ["individual", "groups", "religion/creed", "race/ethnicity", "politics"],
+      "labels": ["0", "1", "2", "3"],
+      "label_meanings": {"0": "NORMAL: target absent", "1": "CLEAN: target present", "2": "OFFENSIVE", "3": "HATE"},
+      "annotation_source": "https://arxiv.org/html/2404.19252v2#S3.SS1",
+      "files": {"train": "train.xlsx.csv", "dev": "dev.xlsx.csv", "test": "test.xlsx.csv"}
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "protocol_id": "calibrated_cascade_and_multicorpus_v1_20261123",
+  "protocol_path": "protocols/18_calibrated_cascade_and_multicorpus_v1_20261123.md",
+  "output_dir": "audits/calibrated_cascade_analysis_20261123",
+  "seeds": [42, 2024, 3407],
+  "primary_budgets": [0.10, 0.20],
+  "curve_budgets": [0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 1.0],
+  "abstention_coverages": [1.0, 0.95, 0.90, 0.85, 0.80, 0.75, 0.70],
+  "canonical_stage1_temperature": 1.0,
+  "canonical_stage2_temperature": 2.0,
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261123,
+  "random_routing_seed": 20261123,
+  "raw_text_export_allowed": false,
+  "datasets": {
+    "vicorp_dev_view": {
+      "path": "data/processed/vicorpreviews_native_v1/dev.jsonl",
+      "sha256": "BE67CA73E616B6E72C300F2FEF563217B92F4717C9A16162A17D6C36C60DD1D9",
+      "rows": 2120
+    },
+    "vicorp_test_raw": {
+      "path": "data/raw/vicorpreviews_received_20261011/hsd_dataset_test.csv",
+      "sha256": "D19F7974418F2FF53E263A45CF500C5B095F1CF567E13338F35AAE96B37CE022",
+      "rows": 2122
+    },
+    "vihsd_dev_view": {
+      "path": "data/processed/pilot_v1/dev.jsonl",
+      "sha256": "260620141A957305CA98AC4F4C82B67A4D0ED4B9DF67809421C5DC9D84C428E7",
+      "rows": 2390
+    },
+    "vihsd_train_legacy": {
+      "path": "data/source_snapshots/vihsd_legacy/train_preprocessed.csv",
+      "sha256": "E9F03B305833468A8A538C548F52CD382FC2D0DE5D8EDA5D94F340B471241F26",
+      "rows": 24048
+    },
+    "vihsd_dev_legacy": {
+      "path": "data/source_snapshots/vihsd_legacy/dev_preprocessed.csv",
+      "sha256": "3DFBCCB4B451CF131F7FA6EF98AD802620DB320D65B4EF2AF990105427A5C8CA",
+      "rows": 2672
+    },
+    "vihsd_test_legacy": {
+      "path": "data/source_snapshots/vihsd_legacy/test_preprocessed.csv",
+      "sha256": "75537AB237DAAABEB091E89CDA5C3CA85638DF02C95917DEF45E34866071EE53",
+      "rows": 6680
+    },
+    "victsd_dev_raw": {
+      "path": "data/raw/victsd/ViCTSD_valid.csv",
+      "sha256": "E3950EE6A16375D566F58D3FC1206DAB76FC8E41E340BB580CA0AE2E5EA61F83",
+      "rows": 2000
+    },
+    "victsd_test_raw": {
+      "path": "data/raw/victsd/ViCTSD_test.csv",
+      "sha256": "E341013CA7441A5F2621B9347BD933F4D920D080B9931136EE8827D0AC0B2672",
+      "rows": 1000
+    },
+    "seahatecheck_all_raw": {
+      "path": "data/raw/seahatecheck_gold_all_vi/dataset/gold_label_all/vn.csv",
+      "sha256": "D35BFAB42EE624A1AB96C3EA45D4EFB96A5FC72EBD55740EA765C5F4D8D521D3",
+      "rows": 10319
+    },
+    "seahatecheck_annotated_raw": {
+      "path": "data/raw/seahatecheck_gold_annotated_vi/dataset/gold_label_annotated/vn.csv",
+      "sha256": "D189658BC0759C3527870474D8BC770FCED64DFC770369E858DA48C1F824C740",
+      "rows": 4812
+    }
+  }
+}

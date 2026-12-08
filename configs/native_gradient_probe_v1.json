@@ -1,0 +1,23 @@
+{
+  "protocol_id": "native_gradient_probe_v1_20261017",
+  "protocol": "protocols/07_native_gradient_probe_v1_20261017.md",
+  "output_dir": "experiments/native_gradient_probe_v1",
+  "historical_dir": "experiments/vicorpreviews_native_v1",
+  "data_dir": "data/processed/vicorpreviews_native_v1",
+  "arms": ["m0", "ms"],
+  "seeds": [42, 2024, 3407],
+  "panel_seed": 131027,
+  "rows_per_panel": 128,
+  "batch_size": 2,
+  "accumulation_steps": 8,
+  "modes": ["eval", "dropout"],
+  "smoke_rows_per_panel": 16,
+  "smoke_seed": 42,
+  "smoke_arm": "ms",
+  "max_gpu_seconds_including_smoke": 14400,
+  "min_free_gpu_gib": 9.0,
+  "min_free_disk_gib": 3.0,
+  "test_evaluation_allowed": false,
+  "optimizer_steps_allowed": 0,
+  "prevent_sleep_while_running": true
+}

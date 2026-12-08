@@ -1,0 +1,20 @@
+Dear Editors of Language Resources and Evaluation,
+
+Please consider "Evaluating Vietnamese Hate and Offensive Speech Detection: Cross-Corpus Overlap, Label Transfer, and Two-Stage Inference" for review as a Full-length Paper in Language Resources and Evaluation.
+
+Many Vietnamese hate and offensive speech resources share source comments or use superficially similar class labels with different criteria. Our study quantifies directional text overlap among ViHSD and its reannotations, evaluates label transfer using native workplace and social-media labels and functional cases, and compares two-stage decisions at fixed routing thresholds. These evaluations distinguish independent text from additional annotation and identify trade-offs between classification, probability quality, and measured inference cost.
+
+This submission builds on the authors' conference paper, "PAC-HateDet: A Hybrid PhoBERT-Attention Pooling-CNN Architecture for Vietnamese Hate Speech Detection," ETECOM 2026, https://doi.org/10.1109/ETECOM71863.2026.11811247. That paper introduced a single-encoder ViHSD classifier. The present manuscript cites it and uses a retrained PAC model as a comparator. The cross-resource audit, workplace evaluation, matched auxiliary controls, cross-corpus transfer experiments, and matched-temperature comparisons of hard replacement and soft fusion are new to this manuscript. We distinguish post-hoc evaluation on previously scored splits from independent testing. For editorial comparison, the conference paper is available at https://ieeexplore.ieee.org/document/11811247.
+
+Online Resource 1 contains aggregate results and plotting code. Raw ViCorpReviews comments are not redistributed; the manuscript explains how to request the dataset from its maintainers under their terms.
+
+Author profiles:
+Hoan Bui, FPT University: https://orcid.org/0009-0006-4501-6470
+Nhat-Tung Le, FPT University: https://orcid.org/0000-0002-7210-3426
+
+Sincerely,
+
+Nhat-Tung Le, corresponding author
+For Hoan Bui and Nhat-Tung Le
+FPT University, Ho Chi Minh City, Vietnam
+tungln4@fpt.edu.vn

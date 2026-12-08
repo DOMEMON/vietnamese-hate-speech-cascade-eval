@@ -1,0 +1,16 @@
+{
+  "experiment_id": "native_baselines_v1_20261018",
+  "protocol": "protocols/09_native_baselines_v1_20261018.md",
+  "reference_config": "experiments/vicorpreviews_native_v1/resolved_configs/m0.json",
+  "output_dir": "experiments/native_baselines_v1",
+  "smoke_output_dir": "experiments/native_baselines_smoke_v1",
+  "data_dir": "data/processed/native_baselines_v1",
+  "seeds": [42, 2024, 3407],
+  "max_new_full_runs": 6,
+  "max_worker_seconds": 108000,
+  "test_evaluation_allowed": false,
+  "arms": {
+    "phobert_linear": {"model_name": "vinai/phobert-base", "model_revision": "c1e37c5c86f918761049cef6fa216b4779d0d01d", "text_field": "model_text"},
+    "visobert_linear": {"model_name": "uitnlp/visobert", "model_revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a", "text_field": "text"}
+  }
+}

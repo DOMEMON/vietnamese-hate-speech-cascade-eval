@@ -1,0 +1,18 @@
+{
+  "experiment_id": "vicorpreviews_native_dev_v1_20261012",
+  "base_config": "configs/full_dev_v1.json",
+  "base_config_sha256": "F24098F18CCF3882C2289DBADFB477EF396591BE6F45CF611FAB2EDFFA221782",
+  "protocol": "protocols/06_vicorpreviews_native_training_v1_20261012.md",
+  "preparation_manifest": "data/processed/vicorpreviews_v1/manifest.json",
+  "data_dir": "data/processed/vicorpreviews_native_v1",
+  "output_dir": "experiments/vicorpreviews_native_v1",
+  "smoke_output_dir": "experiments/vicorpreviews_native_smoke_v1",
+  "readiness_path": "audits/vicorpreviews_native_readiness_20261012.json",
+  "arms": ["m0", "ms"],
+  "seeds": [42, 2024, 3407],
+  "max_length": 256,
+  "target_loss_weight": 0.0,
+  "span_loss_weights": {"m0": 0.0, "ms": 0.1},
+  "test_evaluation_allowed": false,
+  "prevent_sleep_while_running": true
+}

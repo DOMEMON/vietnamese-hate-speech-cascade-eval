@@ -1,0 +1,1083 @@
+{
+  "protocol_id": "calibration_controlled_cascade_v3_20261123",
+  "date": "2026-11-23",
+  "posthoc_after_protocol18_test_access": true,
+  "new_training_performed": false,
+  "raw_text_exported": false,
+  "dev_thresholds_and_temperatures": {
+    "42": {
+      "entropy_tau10": 0.8129879164847531,
+      "entropy_tau20": 0.6883956539774264,
+      "entropy_tau30": 0.4936048294920378,
+      "maxprob_gamma20": 0.2767048835754395,
+      "T_phobert": 1.2915,
+      "T_pac": 1.5783,
+      "T_kd": 1.7499,
+      "T_xlmr": 4.2919
+    },
+    "2024": {
+      "entropy_tau10": 0.5010491848821499,
+      "entropy_tau20": 0.1763597037637318,
+      "entropy_tau30": 0.05695516449449246,
+      "maxprob_gamma20": 0.03991801738739014,
+      "T_phobert": 2.4327,
+      "T_pac": 2.3797,
+      "T_kd": 2.568,
+      "T_xlmr": 4.1495
+    },
+    "3407": {
+      "entropy_tau10": 0.495410047233735,
+      "entropy_tau20": 0.16933744858351615,
+      "entropy_tau30": 0.04944369123877303,
+      "maxprob_gamma20": 0.03660267591476441,
+      "T_phobert": 2.4289,
+      "T_pac": 2.4,
+      "T_kd": 2.5055,
+      "T_xlmr": 2.4441
+    }
+  },
+  "calibration_controlled_vicorp_test_arms": [
+    {
+      "system": "phobert_linear_uncal",
+      "realized_stage2_rate_mean": 0.0,
+      "macro_f1_mean": 0.761431,
+      "macro_f1_sd": 0.003594,
+      "off_f1_mean": 0.579407,
+      "hate_f1_mean": 0.784607,
+      "clean_fpr_mean": 0.06999,
+      "ece_15_mean": 0.095587,
+      "ece_15_sd": 0.04279,
+      "brier_mean": 0.258101,
+      "brier_sd": 0.024262,
+      "nll_mean": 0.536188,
+      "nll_sd": 0.120329
+    },
+    {
+      "system": "phobert_linear_cal",
+      "realized_stage2_rate_mean": 0.0,
+      "macro_f1_mean": 0.761431,
+      "macro_f1_sd": 0.003594,
+      "off_f1_mean": 0.579407,
+      "hate_f1_mean": 0.784607,
+      "clean_fpr_mean": 0.06999,
+      "ece_15_mean": 0.045062,
+      "ece_15_sd": 0.014924,
+      "brier_mean": 0.22549,
+      "brier_sd": 0.004287,
+      "nll_mean": 0.397218,
+      "nll_sd": 0.010473
+    },
+    {
+      "system": "phobert_pac_uncal",
+      "realized_stage2_rate_mean": 0.0,
+      "macro_f1_mean": 0.769171,
+      "macro_f1_sd": 0.001869,
+      "off_f1_mean": 0.602478,
+      "hate_f1_mean": 0.783265,
+      "clean_fpr_mean": 0.084844,
+      "ece_15_mean": 0.089456,
+      "ece_15_sd": 0.025099,
+      "brier_mean": 0.24943,
+      "brier_sd": 0.017262,
+      "nll_mean": 0.50077,
+      "nll_sd": 0.080577
+    },
+    {
+      "system": "phobert_pac_cal",
+      "realized_stage2_rate_mean": 0.0,
+      "macro_f1_mean": 0.769171,
+      "macro_f1_sd": 0.001869,
+      "off_f1_mean": 0.602478,
+      "hate_f1_mean": 0.783265,
+      "clean_fpr_mean": 0.084844,
+      "ece_15_mean": 0.024876,
+      "ece_15_sd": 0.009555,
+      "brier_mean": 0.22324,
+      "brier_sd": 0.003802,
+      "nll_mean": 0.388034,
+      "nll_sd": 0.009865
+    },
+    {
+      "system": "student_kd_uncal",
+      "realized_stage2_rate_mean": 0.0,
+      "macro_f1_mean": 0.761948,
+      "macro_f1_sd": 0.003281,
+      "off_f1_mean": 0.577009,
+      "hate_f1_mean": 0.788489,
+      "clean_fpr_mean": 0.071752,
+      "ece_15_mean": 0.10907,
+      "ece_15_sd": 0.018291,
+      "brier_mean": 0.261863,
+      "brier_sd": 0.014852,
+      "nll_mean": 0.558171,
+      "nll_sd": 0.094756
+    },
+    {
+      "system": "student_kd_cal",
+      "realized_stage2_rate_mean": 0.0,
+      "macro_f1_mean": 0.761948,
+      "macro_f1_sd": 0.003281,
+      "off_f1_mean": 0.577009,
+      "hate_f1_mean": 0.788489,
+      "clean_fpr_mean": 0.071752,
+      "ece_15_mean": 0.043672,
+      "ece_15_sd": 0.007358,
+      "brier_mean": 0.224303,
+      "brier_sd": 0.004145,
+      "nll_mean": 0.396175,
+      "nll_sd": 0.009707
+    },
+    {
+      "system": "xlmr_large_uncal",
+      "realized_stage2_rate_mean": 1.0,
+      "macro_f1_mean": 0.777328,
+      "macro_f1_sd": 0.007446,
+      "off_f1_mean": 0.609312,
+      "hate_f1_mean": 0.796296,
+      "clean_fpr_mean": 0.072004,
+      "ece_15_mean": 0.128646,
+      "ece_15_sd": 0.020528,
+      "brier_mean": 0.276133,
+      "brier_sd": 0.022293,
+      "nll_mean": 0.912545,
+      "nll_sd": 0.310656
+    },
+    {
+      "system": "xlmr_large_cal",
+      "realized_stage2_rate_mean": 1.0,
+      "macro_f1_mean": 0.777328,
+      "macro_f1_sd": 0.007446,
+      "off_f1_mean": 0.609312,
+      "hate_f1_mean": 0.796296,
+      "clean_fpr_mean": 0.072004,
+      "ece_15_mean": 0.046073,
+      "ece_15_sd": 0.012303,
+      "brier_mean": 0.223814,
+      "brier_sd": 0.006775,
+      "nll_mean": 0.406622,
+      "nll_sd": 0.02053
+    },
+    {
+      "system": "online_random20_allcal",
+      "realized_stage2_rate_mean": 0.1986,
+      "macro_f1_mean": 0.766352,
+      "macro_f1_sd": 0.004395,
+      "off_f1_mean": 0.587391,
+      "hate_f1_mean": 0.790999,
+      "clean_fpr_mean": 0.069486,
+      "ece_15_mean": 0.04173,
+      "ece_15_sd": 0.012885,
+      "brier_mean": 0.222404,
+      "brier_sd": 0.004194,
+      "nll_mean": 0.393046,
+      "nll_sd": 0.011048
+    },
+    {
+      "system": "online_entropy_replace_uncal_tau20",
+      "realized_stage2_rate_mean": 0.1992,
+      "macro_f1_mean": 0.779188,
+      "macro_f1_sd": 0.010361,
+      "off_f1_mean": 0.606736,
+      "hate_f1_mean": 0.801805,
+      "clean_fpr_mean": 0.062689,
+      "ece_15_mean": 0.117845,
+      "ece_15_sd": 0.019384,
+      "brier_mean": 0.269416,
+      "brier_sd": 0.019185,
+      "nll_mean": 0.740219,
+      "nll_sd": 0.133685
+    },
+    {
+      "system": "online_entropy_replace_allcal_tau20",
+      "realized_stage2_rate_mean": 0.1992,
+      "macro_f1_mean": 0.779188,
+      "macro_f1_sd": 0.010361,
+      "off_f1_mean": 0.606736,
+      "hate_f1_mean": 0.801805,
+      "clean_fpr_mean": 0.062689,
+      "ece_15_mean": 0.049915,
+      "ece_15_sd": 0.012038,
+      "brier_mean": 0.221993,
+      "brier_sd": 0.007984,
+      "nll_mean": 0.397311,
+      "nll_sd": 0.012356
+    },
+    {
+      "system": "online_maxprob_replace_allcal_tau20",
+      "realized_stage2_rate_mean": 0.199,
+      "macro_f1_mean": 0.778788,
+      "macro_f1_sd": 0.010154,
+      "off_f1_mean": 0.606235,
+      "hate_f1_mean": 0.800957,
+      "clean_fpr_mean": 0.062185,
+      "ece_15_mean": 0.050527,
+      "ece_15_sd": 0.010766,
+      "brier_mean": 0.222226,
+      "brier_sd": 0.007958,
+      "nll_mean": 0.398048,
+      "nll_sd": 0.0118
+    },
+    {
+      "system": "online_entropy_soft_uncal_tau20",
+      "realized_stage2_rate_mean": 0.1992,
+      "macro_f1_mean": 0.775201,
+      "macro_f1_sd": 0.007848,
+      "off_f1_mean": 0.599869,
+      "hate_f1_mean": 0.798415,
+      "clean_fpr_mean": 0.063696,
+      "ece_15_mean": 0.086195,
+      "ece_15_sd": 0.02232,
+      "brier_mean": 0.242197,
+      "brier_sd": 0.014663,
+      "nll_mean": 0.509759,
+      "nll_sd": 0.099864
+    },
+    {
+      "system": "online_entropy_soft_partialcal_tau20",
+      "realized_stage2_rate_mean": 0.1992,
+      "macro_f1_mean": 0.776555,
+      "macro_f1_sd": 0.006502,
+      "off_f1_mean": 0.602507,
+      "hate_f1_mean": 0.800373,
+      "clean_fpr_mean": 0.064703,
+      "ece_15_mean": 0.062114,
+      "ece_15_sd": 0.01981,
+      "brier_mean": 0.228328,
+      "brier_sd": 0.008715,
+      "nll_mean": 0.479411,
+      "nll_sd": 0.083488
+    },
+    {
+      "system": "online_entropy_soft_allcal_tau10",
+      "realized_stage2_rate_mean": 0.0972,
+      "macro_f1_mean": 0.77257,
+      "macro_f1_sd": 0.008189,
+      "off_f1_mean": 0.595676,
+      "hate_f1_mean": 0.796376,
+      "clean_fpr_mean": 0.064451,
+      "ece_15_mean": 0.042218,
+      "ece_15_sd": 0.014034,
+      "brier_mean": 0.220886,
+      "brier_sd": 0.006113,
+      "nll_mean": 0.3905,
+      "nll_sd": 0.011578
+    },
+    {
+      "system": "online_entropy_soft_allcal_tau20",
+      "realized_stage2_rate_mean": 0.1992,
+      "macro_f1_mean": 0.776555,
+      "macro_f1_sd": 0.006502,
+      "off_f1_mean": 0.602507,
+      "hate_f1_mean": 0.800373,
+      "clean_fpr_mean": 0.064703,
+      "ece_15_mean": 0.039434,
+      "ece_15_sd": 0.009479,
+      "brier_mean": 0.215348,
+      "brier_sd": 0.004609,
+      "nll_mean": 0.383056,
+      "nll_sd": 0.009247
+    },
+    {
+      "system": "online_entropy_soft_allcal_tau30",
+      "realized_stage2_rate_mean": 0.3005,
+      "macro_f1_mean": 0.77944,
+      "macro_f1_sd": 0.002272,
+      "off_f1_mean": 0.608261,
+      "hate_f1_mean": 0.801911,
+      "clean_fpr_mean": 0.063444,
+      "ece_15_mean": 0.033111,
+      "ece_15_sd": 0.010959,
+      "brier_mean": 0.211075,
+      "brier_sd": 0.003463,
+      "nll_mean": 0.376471,
+      "nll_sd": 0.007361
+    },
+    {
+      "system": "online_maxprob_soft_allcal_tau20",
+      "realized_stage2_rate_mean": 0.199,
+      "macro_f1_mean": 0.776434,
+      "macro_f1_sd": 0.007417,
+      "off_f1_mean": 0.602606,
+      "hate_f1_mean": 0.800023,
+      "clean_fpr_mean": 0.064703,
+      "ece_15_mean": 0.039582,
+      "ece_15_sd": 0.009085,
+      "brier_mean": 0.215423,
+      "brier_sd": 0.004595,
+      "nll_mean": 0.383258,
+      "nll_sd": 0.009026
+    },
+    {
+      "system": "full_ensemble_uncal",
+      "realized_stage2_rate_mean": 1.0,
+      "macro_f1_mean": 0.776442,
+      "macro_f1_sd": 0.004223,
+      "off_f1_mean": 0.60296,
+      "hate_f1_mean": 0.798449,
+      "clean_fpr_mean": 0.063444,
+      "ece_15_mean": 0.076184,
+      "ece_15_sd": 0.012154,
+      "brier_mean": 0.231929,
+      "brier_sd": 0.010672,
+      "nll_mean": 0.469983,
+      "nll_sd": 0.076062
+    },
+    {
+      "system": "full_ensemble_allcal",
+      "realized_stage2_rate_mean": 1.0,
+      "macro_f1_mean": 0.778904,
+      "macro_f1_sd": 0.002127,
+      "off_f1_mean": 0.606421,
+      "hate_f1_mean": 0.80274,
+      "clean_fpr_mean": 0.063696,
+      "ece_15_mean": 0.039088,
+      "ece_15_sd": 0.006815,
+      "brier_mean": 0.208578,
+      "brier_sd": 0.004043,
+      "nll_mean": 0.374594,
+      "nll_sd": 0.009237
+    }
+  ],
+  "calibration_controlled_contrasts_4metrics": {
+    "online_entropy_soft_allcal_tau20__vs__phobert_linear_cal": {
+      "mean_delta_macro_f1": 0.015124,
+      "sd_delta_macro_f1": 0.003717,
+      "f1_improved_seeds": 3,
+      "ci95_macro_f1": [
+        0.005643,
+        0.024805
+      ],
+      "mean_delta_ece_15": -0.005628,
+      "sd_delta_ece_15": 0.007059,
+      "ece_improved_seeds": 2,
+      "ci95_ece_15": [
+        -0.010961,
+        0.000949
+      ],
+      "mean_delta_brier": -0.010142,
+      "sd_delta_brier": 0.001413,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.014072,
+        -0.006386
+      ],
+      "mean_delta_nll": -0.014162,
+      "sd_delta_nll": 0.00206,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.01939,
+        -0.0092
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau20__vs__phobert_pac_cal": {
+      "mean_delta_macro_f1": 0.007384,
+      "sd_delta_macro_f1": 0.007943,
+      "f1_improved_seeds": 2,
+      "ci95_macro_f1": [
+        -0.00302,
+        0.018453
+      ],
+      "mean_delta_ece_15": 0.014559,
+      "sd_delta_ece_15": 0.004388,
+      "ece_improved_seeds": 0,
+      "ci95_ece_15": [
+        0.0054,
+        0.020733
+      ],
+      "mean_delta_brier": -0.007892,
+      "sd_delta_brier": 0.005968,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.013814,
+        -0.002192
+      ],
+      "mean_delta_nll": -0.004978,
+      "sd_delta_nll": 0.007281,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.014042,
+        0.004174
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau20__vs__student_kd_cal": {
+      "mean_delta_macro_f1": 0.014607,
+      "sd_delta_macro_f1": 0.003302,
+      "f1_improved_seeds": 3,
+      "ci95_macro_f1": [
+        0.003986,
+        0.025322
+      ],
+      "mean_delta_ece_15": -0.004237,
+      "sd_delta_ece_15": 0.002955,
+      "ece_improved_seeds": 3,
+      "ci95_ece_15": [
+        -0.009879,
+        0.004611
+      ],
+      "mean_delta_brier": -0.008954,
+      "sd_delta_brier": 0.002878,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.013572,
+        -0.004511
+      ],
+      "mean_delta_nll": -0.013119,
+      "sd_delta_nll": 0.001896,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.01956,
+        -0.00706
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau20__vs__online_random20_allcal": {
+      "mean_delta_macro_f1": 0.010204,
+      "sd_delta_macro_f1": 0.007341,
+      "f1_improved_seeds": 3,
+      "ci95_macro_f1": [
+        0.001819,
+        0.018843
+      ],
+      "mean_delta_ece_15": -0.002295,
+      "sd_delta_ece_15": 0.004738,
+      "ece_improved_seeds": 2,
+      "ci95_ece_15": [
+        -0.007846,
+        0.00389
+      ],
+      "mean_delta_brier": -0.007056,
+      "sd_delta_brier": 0.002906,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.010577,
+        -0.003594
+      ],
+      "mean_delta_nll": -0.00999,
+      "sd_delta_nll": 0.0026,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.01497,
+        -0.005224
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau20__vs__online_entropy_replace_allcal_tau20": {
+      "mean_delta_macro_f1": -0.002632,
+      "sd_delta_macro_f1": 0.005158,
+      "f1_improved_seeds": 1,
+      "ci95_macro_f1": [
+        -0.009068,
+        0.003663
+      ],
+      "mean_delta_ece_15": -0.010481,
+      "sd_delta_ece_15": 0.00404,
+      "ece_improved_seeds": 3,
+      "ci95_ece_15": [
+        -0.014443,
+        -0.001837
+      ],
+      "mean_delta_brier": -0.006644,
+      "sd_delta_brier": 0.003686,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.010368,
+        -0.002811
+      ],
+      "mean_delta_nll": -0.014255,
+      "sd_delta_nll": 0.006858,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.021078,
+        -0.007455
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau20__vs__online_maxprob_replace_allcal_tau20": {
+      "mean_delta_macro_f1": -0.002233,
+      "sd_delta_macro_f1": 0.004256,
+      "f1_improved_seeds": 1,
+      "ci95_macro_f1": [
+        -0.008967,
+        0.004363
+      ],
+      "mean_delta_ece_15": -0.011093,
+      "sd_delta_ece_15": 0.00376,
+      "ece_improved_seeds": 3,
+      "ci95_ece_15": [
+        -0.014984,
+        -0.002259
+      ],
+      "mean_delta_brier": -0.006878,
+      "sd_delta_brier": 0.003884,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.010859,
+        -0.002971
+      ],
+      "mean_delta_nll": -0.014992,
+      "sd_delta_nll": 0.007461,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.022186,
+        -0.008027
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau20__vs__online_entropy_soft_partialcal_tau20": {
+      "mean_delta_macro_f1": 0.0,
+      "sd_delta_macro_f1": 0.0,
+      "f1_improved_seeds": 0,
+      "ci95_macro_f1": [
+        0.0,
+        0.0
+      ],
+      "mean_delta_ece_15": -0.02268,
+      "sd_delta_ece_15": 0.010607,
+      "ece_improved_seeds": 3,
+      "ci95_ece_15": [
+        -0.029429,
+        -0.014204
+      ],
+      "mean_delta_brier": -0.01298,
+      "sd_delta_brier": 0.008123,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.016348,
+        -0.00971
+      ],
+      "mean_delta_nll": -0.096355,
+      "sd_delta_nll": 0.076604,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.119825,
+        -0.074033
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau20__vs__xlmr_large_cal": {
+      "mean_delta_macro_f1": -0.000773,
+      "sd_delta_macro_f1": 0.006635,
+      "f1_improved_seeds": 1,
+      "ci95_macro_f1": [
+        -0.011647,
+        0.009918
+      ],
+      "mean_delta_ece_15": -0.006638,
+      "sd_delta_ece_15": 0.016998,
+      "ece_improved_seeds": 2,
+      "ci95_ece_15": [
+        -0.01457,
+        0.00423
+      ],
+      "mean_delta_brier": -0.008466,
+      "sd_delta_brier": 0.002929,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.016834,
+        -9.1e-05
+      ],
+      "mean_delta_nll": -0.023566,
+      "sd_delta_nll": 0.021335,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.036873,
+        -0.010225
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau20__vs__full_ensemble_allcal": {
+      "mean_delta_macro_f1": -0.002348,
+      "sd_delta_macro_f1": 0.005245,
+      "f1_improved_seeds": 1,
+      "ci95_macro_f1": [
+        -0.005944,
+        0.001247
+      ],
+      "mean_delta_ece_15": 0.000347,
+      "sd_delta_ece_15": 0.010612,
+      "ece_improved_seeds": 1,
+      "ci95_ece_15": [
+        -0.006626,
+        0.006889
+      ],
+      "mean_delta_brier": 0.00677,
+      "sd_delta_brier": 0.00059,
+      "brier_improved_seeds": 0,
+      "ci95_brier": [
+        0.003216,
+        0.010504
+      ],
+      "mean_delta_nll": 0.008462,
+      "sd_delta_nll": 0.007552,
+      "nll_improved_seeds": 0,
+      "ci95_nll": [
+        0.002474,
+        0.014687
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_replace_allcal_tau20__vs__online_entropy_replace_uncal_tau20": {
+      "mean_delta_macro_f1": 0.0,
+      "sd_delta_macro_f1": 0.0,
+      "f1_improved_seeds": 0,
+      "ci95_macro_f1": [
+        0.0,
+        0.0
+      ],
+      "mean_delta_ece_15": -0.06793,
+      "sd_delta_ece_15": 0.007459,
+      "ece_improved_seeds": 3,
+      "ci95_ece_15": [
+        -0.074082,
+        -0.059732
+      ],
+      "mean_delta_brier": -0.047424,
+      "sd_delta_brier": 0.012595,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.05423,
+        -0.041
+      ],
+      "mean_delta_nll": -0.342907,
+      "sd_delta_nll": 0.121604,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.388983,
+        -0.2968
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_replace_allcal_tau20__vs__phobert_linear_cal": {
+      "mean_delta_macro_f1": 0.017756,
+      "sd_delta_macro_f1": 0.006778,
+      "f1_improved_seeds": 3,
+      "ci95_macro_f1": [
+        0.00583,
+        0.029839
+      ],
+      "mean_delta_ece_15": 0.004853,
+      "sd_delta_ece_15": 0.009318,
+      "ece_improved_seeds": 1,
+      "ci95_ece_15": [
+        -0.004032,
+        0.010992
+      ],
+      "mean_delta_brier": -0.003498,
+      "sd_delta_brier": 0.004896,
+      "brier_improved_seeds": 2,
+      "ci95_brier": [
+        -0.01109,
+        0.003758
+      ],
+      "mean_delta_nll": 9.3e-05,
+      "sd_delta_nll": 0.008527,
+      "nll_improved_seeds": 1,
+      "ci95_nll": [
+        -0.011597,
+        0.011299
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.5,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 1.0,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau10__vs__phobert_linear_cal": {
+      "mean_delta_macro_f1": 0.011138,
+      "sd_delta_macro_f1": 0.004782,
+      "f1_improved_seeds": 3,
+      "ci95_macro_f1": [
+        0.003923,
+        0.01823
+      ],
+      "mean_delta_ece_15": -0.002844,
+      "sd_delta_ece_15": 0.00523,
+      "ece_improved_seeds": 2,
+      "ci95_ece_15": [
+        -0.0068,
+        0.001553
+      ],
+      "mean_delta_brier": -0.004604,
+      "sd_delta_brier": 0.001929,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.007112,
+        -0.002087
+      ],
+      "mean_delta_nll": -0.006718,
+      "sd_delta_nll": 0.001852,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.010178,
+        -0.003315
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    },
+    "online_entropy_soft_allcal_tau30__vs__phobert_linear_cal": {
+      "mean_delta_macro_f1": 0.018008,
+      "sd_delta_macro_f1": 0.001514,
+      "f1_improved_seeds": 3,
+      "ci95_macro_f1": [
+        0.007844,
+        0.028261
+      ],
+      "mean_delta_ece_15": -0.01195,
+      "sd_delta_ece_15": 0.006202,
+      "ece_improved_seeds": 3,
+      "ci95_ece_15": [
+        -0.017609,
+        -0.003825
+      ],
+      "mean_delta_brier": -0.014415,
+      "sd_delta_brier": 0.001815,
+      "brier_improved_seeds": 3,
+      "ci95_brier": [
+        -0.019253,
+        -0.00978
+      ],
+      "mean_delta_nll": -0.020747,
+      "sd_delta_nll": 0.003324,
+      "nll_improved_seeds": 3,
+      "ci95_nll": [
+        -0.027264,
+        -0.014403
+      ],
+      "sign_flip_brier_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      },
+      "sign_flip_nll_descriptive": {
+        "p_two_sided": 0.25,
+        "minimum_possible_two_sided_p": 0.25,
+        "assumption": "Paired seed differences are sign-exchangeable under the null; exploratory only"
+      }
+    }
+  },
+  "calibrated_selective_abstention": {
+    "phobert_linear_cal_entropy": {
+      "standard_aurc_0_100_mean": 0.038032,
+      "standard_aurc_0_100_sd": 0.001247,
+      "partial_paurc_50_100_mean": 0.072114,
+      "partial_paurc_50_100_sd": 0.002643,
+      "online_target_10pct_abstain": {
+        "realized_coverage": 0.903393,
+        "realized_abstain_rate": 0.096607,
+        "retained_subset_macro_f1": 0.801576,
+        "retained_subset_off_f1": 0.61673,
+        "retained_subset_hate_f1": 0.841474,
+        "retained_subset_error_rate": 0.12222,
+        "retained_subset_clean_fpr": 0.039493,
+        "errors_captured_pct": 33.705603
+      },
+      "online_target_20pct_abstain": {
+        "realized_coverage": 0.802231,
+        "realized_abstain_rate": 0.197769,
+        "retained_subset_macro_f1": 0.830005,
+        "retained_subset_off_f1": 0.639542,
+        "retained_subset_hate_f1": 0.88654,
+        "retained_subset_error_rate": 0.085561,
+        "retained_subset_clean_fpr": 0.022012,
+        "errors_captured_pct": 58.804603
+      }
+    },
+    "xlmr_large_cal_entropy": {
+      "standard_aurc_0_100_mean": 0.049271,
+      "standard_aurc_0_100_sd": 0.007733,
+      "partial_paurc_50_100_mean": 0.073314,
+      "partial_paurc_50_100_sd": 0.001421,
+      "online_target_10pct_abstain": {
+        "realized_coverage": 0.897267,
+        "realized_abstain_rate": 0.102733,
+        "retained_subset_macro_f1": 0.813049,
+        "retained_subset_off_f1": 0.639119,
+        "retained_subset_hate_f1": 0.85187,
+        "retained_subset_error_rate": 0.116225,
+        "retained_subset_clean_fpr": 0.045917,
+        "errors_captured_pct": 33.413622
+      },
+      "online_target_20pct_abstain": {
+        "realized_coverage": 0.801131,
+        "realized_abstain_rate": 0.198869,
+        "retained_subset_macro_f1": 0.846293,
+        "retained_subset_off_f1": 0.676259,
+        "retained_subset_hate_f1": 0.89617,
+        "retained_subset_error_rate": 0.079212,
+        "retained_subset_clean_fpr": 0.021733,
+        "errors_captured_pct": 59.484575
+      }
+    },
+    "online_entropy_replace_allcal_tau20_entropy": {
+      "standard_aurc_0_100_mean": 0.03873,
+      "standard_aurc_0_100_sd": 0.001069,
+      "partial_paurc_50_100_mean": 0.070338,
+      "partial_paurc_50_100_sd": 0.00353,
+      "online_target_10pct_abstain": {
+        "realized_coverage": 0.899466,
+        "realized_abstain_rate": 0.100534,
+        "retained_subset_macro_f1": 0.811511,
+        "retained_subset_off_f1": 0.628709,
+        "retained_subset_hate_f1": 0.856246,
+        "retained_subset_error_rate": 0.112984,
+        "retained_subset_clean_fpr": 0.037418,
+        "errors_captured_pct": 33.319689
+      },
+      "online_target_20pct_abstain": {
+        "realized_coverage": 0.799246,
+        "realized_abstain_rate": 0.200754,
+        "retained_subset_macro_f1": 0.84662,
+        "retained_subset_off_f1": 0.669071,
+        "retained_subset_hate_f1": 0.902603,
+        "retained_subset_error_rate": 0.074689,
+        "retained_subset_clean_fpr": 0.016495,
+        "errors_captured_pct": 60.883182
+      }
+    },
+    "online_entropy_soft_allcal_tau20_entropy_only": {
+      "standard_aurc_0_100_mean": 0.035966,
+      "standard_aurc_0_100_sd": 0.001061,
+      "partial_paurc_50_100_mean": 0.067982,
+      "partial_paurc_50_100_sd": 0.0023,
+      "online_target_10pct_abstain": {
+        "realized_coverage": 0.89711,
+        "realized_abstain_rate": 0.10289,
+        "retained_subset_macro_f1": 0.81711,
+        "retained_subset_off_f1": 0.64479,
+        "retained_subset_hate_f1": 0.854369,
+        "retained_subset_error_rate": 0.110818,
+        "retained_subset_clean_fpr": 0.03422,
+        "errors_captured_pct": 36.037003
+      },
+      "online_target_20pct_abstain": {
+        "realized_coverage": 0.802545,
+        "realized_abstain_rate": 0.197455,
+        "retained_subset_macro_f1": 0.84073,
+        "retained_subset_off_f1": 0.657221,
+        "retained_subset_hate_f1": 0.898813,
+        "retained_subset_error_rate": 0.078873,
+        "retained_subset_clean_fpr": 0.019217,
+        "errors_captured_pct": 59.262313
+      }
+    },
+    "online_entropy_soft_allcal_tau20_disagreement_entropy": {
+      "standard_aurc_0_100_mean": 0.036715,
+      "standard_aurc_0_100_sd": 0.001351,
+      "partial_paurc_50_100_mean": 0.069482,
+      "partial_paurc_50_100_sd": 0.002941,
+      "online_target_10pct_abstain": {
+        "realized_coverage": 0.89491,
+        "realized_abstain_rate": 0.10509,
+        "retained_subset_macro_f1": 0.814959,
+        "retained_subset_off_f1": 0.637533,
+        "retained_subset_hate_f1": 0.856831,
+        "retained_subset_error_rate": 0.111987,
+        "retained_subset_clean_fpr": 0.037568,
+        "errors_captured_pct": 35.495078
+      },
+      "online_target_20pct_abstain": {
+        "realized_coverage": 0.802231,
+        "realized_abstain_rate": 0.197769,
+        "retained_subset_macro_f1": 0.835386,
+        "retained_subset_off_f1": 0.647947,
+        "retained_subset_hate_f1": 0.893546,
+        "retained_subset_error_rate": 0.082235,
+        "retained_subset_clean_fpr": 0.020876,
+        "errors_captured_pct": 57.565106
+      }
+    },
+    "online_entropy_soft_allcal_tau30_disagreement_entropy": {
+      "standard_aurc_0_100_mean": 0.035776,
+      "standard_aurc_0_100_sd": 0.00087,
+      "partial_paurc_50_100_mean": 0.067603,
+      "partial_paurc_50_100_sd": 0.001967,
+      "online_target_10pct_abstain": {
+        "realized_coverage": 0.89114,
+        "realized_abstain_rate": 0.10886,
+        "retained_subset_macro_f1": 0.81981,
+        "retained_subset_off_f1": 0.650084,
+        "retained_subset_hate_f1": 0.856751,
+        "retained_subset_error_rate": 0.109294,
+        "retained_subset_clean_fpr": 0.037432,
+        "errors_captured_pct": 36.418786
+      },
+      "online_target_20pct_abstain": {
+        "realized_coverage": 0.799403,
+        "realized_abstain_rate": 0.200597,
+        "retained_subset_macro_f1": 0.849349,
+        "retained_subset_off_f1": 0.679011,
+        "retained_subset_hate_f1": 0.900537,
+        "retained_subset_error_rate": 0.074852,
+        "retained_subset_clean_fpr": 0.020324,
+        "errors_captured_pct": 60.910788
+      }
+    },
+    "full_ensemble_allcal_disagreement_entropy": {
+      "standard_aurc_0_100_mean": 0.036662,
+      "standard_aurc_0_100_sd": 0.001,
+      "partial_paurc_50_100_mean": 0.066709,
+      "partial_paurc_50_100_sd": 0.001701,
+      "online_target_10pct_abstain": {
+        "realized_coverage": 0.890198,
+        "realized_abstain_rate": 0.109802,
+        "retained_subset_macro_f1": 0.819368,
+        "retained_subset_off_f1": 0.652529,
+        "retained_subset_hate_f1": 0.852887,
+        "retained_subset_error_rate": 0.110469,
+        "retained_subset_clean_fpr": 0.038435,
+        "errors_captured_pct": 36.005297
+      },
+      "online_target_20pct_abstain": {
+        "realized_coverage": 0.79579,
+        "realized_abstain_rate": 0.20421,
+        "retained_subset_macro_f1": 0.85332,
+        "retained_subset_off_f1": 0.690858,
+        "retained_subset_hate_f1": 0.899325,
+        "retained_subset_error_rate": 0.073616,
+        "retained_subset_clean_fpr": 0.021549,
+        "errors_captured_pct": 61.854526
+      }
+    }
+  },
+  "input_sha256": {
+    "configs/calibration_controlled_cascade_v3.json": "5D1E09018FF3AEC5C711B677FB0E2F94626C627E048116FED4C269AC08290644",
+    "protocols/20_calibration_controlled_cascade_v3_20261123.md": "11EA3970C528221F505852801A2E1E969201220E51D5413B330BADEFC1F7C933",
+    "tools/evaluate_calibration_controlled_cascade_v3_20261123.py": "C403A15818EE1E891252583A1F18CED1B2BBBF0D1816958C0D5979E9BBC58EE2",
+    "data/processed/vicorpreviews_native_v1/dev.jsonl": "BE67CA73E616B6E72C300F2FEF563217B92F4717C9A16162A17D6C36C60DD1D9",
+    "data/raw/vicorpreviews_received_20261011/hsd_dataset_test.csv": "D19F7974418F2FF53E263A45CF500C5B095F1CF567E13338F35AAE96B37CE022",
+    "experiments\\full_data_benchmark_v1\\phobert_linear_seed42\\selected_epoch2.pt": "5B58ACC073F10848E0AFE14F678054B497EE7757360A24988C990A2B30B63B8E",
+    "experiments\\full_data_benchmark_v1\\phobert_linear_seed42\\dev_predictions.jsonl": "A88AB56C14942B72C7B42109C3C3E20F2E7E35D3C3EDB156DEE2D3A7D5E4D8A1",
+    "experiments\\full_data_benchmark_v1\\phobert_linear_seed2024\\selected_epoch5.pt": "267CED10F2F053D63B98BD0F526CD7AA9B28A0DFD27DC9B8E83FC0D24E65FABF",
+    "experiments\\full_data_benchmark_v1\\phobert_linear_seed2024\\dev_predictions.jsonl": "8E912B1F65827404B03EE41EB524947B9DE48876D693E149D45B504D000710A3",
+    "experiments\\full_data_benchmark_v1\\phobert_linear_seed3407\\selected_epoch5.pt": "BCEF207A4470747D36F208ED58AA0BD1D1A9484390F2D652A4359165761A6B09",
+    "experiments\\full_data_benchmark_v1\\phobert_linear_seed3407\\dev_predictions.jsonl": "C435400C722C015674457D1436F5230D99103FC7483DE9FEBCB23A42F9886539",
+    "experiments\\full_data_benchmark_v1\\phobert_pac_seed42\\selected_epoch3.pt": "C329938FC8F0469B021C43C7B4D59958B0003B69B696D33DC0A94720AD006955",
+    "experiments\\full_data_benchmark_v1\\phobert_pac_seed42\\dev_predictions.jsonl": "678CE0D52C6EFA6F104481528BC49645650436BF0451790FD16F1CA808214966",
+    "experiments\\full_data_benchmark_v1\\phobert_pac_seed2024\\selected_epoch4.pt": "B32256DE2FEF7D2756F906290EA96D8CDF5B0196AA09442FF82B81972FDDCCAD",
+    "experiments\\full_data_benchmark_v1\\phobert_pac_seed2024\\dev_predictions.jsonl": "CF92BB8D0EC28CCBCC2AFB734C2BD706ACB5FF47D2E4C866774F136283B7636D",
+    "experiments\\full_data_benchmark_v1\\phobert_pac_seed3407\\selected_epoch4.pt": "421E728788D2DCA658F5676109B1DD27E96DBDBE24ECB95D3AD126EDC0BFD95D",
+    "experiments\\full_data_benchmark_v1\\phobert_pac_seed3407\\dev_predictions.jsonl": "BBAFD558A2880B706B53EB52A67BBABE679B01D8E58CCAA206A268080C8C64A2",
+    "experiments\\full_data_benchmark_v1\\xlmr_large_linear_seed42\\selected_epoch5.pt": "E118764A1CA39696F4AE6FA752B36798057D78CB203978E615D5AC668FC04D3F",
+    "experiments\\full_data_benchmark_v1\\xlmr_large_linear_seed42\\dev_predictions.jsonl": "B2051DAF777AE7233FDF54553C7C96571D837B86ACC54A64AD3C6E5DF9BB29C2",
+    "experiments\\full_data_benchmark_v1\\xlmr_large_linear_seed2024\\selected_epoch5.pt": "697BE96115D7F55A05D581960F071FD852AE9509782C6FCF80C35635CCCC5D87",
+    "experiments\\full_data_benchmark_v1\\xlmr_large_linear_seed2024\\dev_predictions.jsonl": "6C0F2598151B77A54AA061D872F34F0C6ED19C6B58D21EA30798967F22B836D0",
+    "experiments\\full_data_benchmark_v1\\xlmr_large_linear_seed3407\\selected_epoch4.pt": "413782385F092240F4CC3DCD8CF2EF18039D7A19BA0F0AA988B56567B9777E36",
+    "experiments\\full_data_benchmark_v1\\xlmr_large_linear_seed3407\\dev_predictions.jsonl": "6BF8BC1A9E01A4C9AACC8035F1E0F07B1491FFBF0EF99CF59A5B9B34D96D526B",
+    "experiments\\distillation_v1\\student_kd_seed42\\selected_epoch4.pt": "FC6D07E3E346C3F17B888ADAB3A6DAC9DF463395A611E45E55E25CE1A26D7F87",
+    "experiments\\distillation_v1\\student_kd_seed42\\dev_predictions.jsonl": "147AC15DF4CBA84C63B7F46E2BEA07917959A1A7F227732EE6C88B3B456A31A5",
+    "experiments\\distillation_v1\\student_kd_seed2024\\selected_epoch4.pt": "389E220C33E126A0ADAD41949420B64FD162650A47F470647B528E9A67E76AC9",
+    "experiments\\distillation_v1\\student_kd_seed2024\\dev_predictions.jsonl": "93299918B4D9F487584AEE641A47B5B0C7BCD9174959CEEB8EF49DC8D5D65268",
+    "experiments\\distillation_v1\\student_kd_seed3407\\selected_epoch5.pt": "0727A74325803074922779FFD8DCADAE71C43FBCE388E3C9859532DD3A0CDF74",
+    "experiments\\distillation_v1\\student_kd_seed3407\\dev_predictions.jsonl": "0672B8BDB79E71235D0CFEA90E5ED1D9DCD91213AF3ADE3367E30FD3A79216D2"
+  },
+  "disclosures": [
+    "ViCorpReviews TEST was previously evaluated in Protocol 18; Protocol 20 is a post-hoc controlled mechanism ablation, not a fresh holdout",
+    "All scalar temperatures and routing thresholds are fitted strictly on ViCorpReviews DEV",
+    "Retained-subset abstention metrics measure AI performance on kept examples only; human reviewer accuracy/cost is unmodeled"
+  ]
+}

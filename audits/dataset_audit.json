@@ -1,0 +1,825 @@
+{
+  "local_date": "2026-10-09",
+  "source_manifest_sha256": "74D11E4E258E52949C7E0E09FE10D60906A297D46BC7F196CE3A3406AD785FB0",
+  "policy_sha256": "6FE8EDA9ACF995BD1B5EDBCC25F30AE2D08A5E9618D7C95FC754624EC0AA7E07",
+  "schemas": [
+    {
+      "snapshot": "vihsd_legacy/train",
+      "status": "available",
+      "rows": 24048,
+      "columns": [
+        "free_text",
+        "label_id",
+        "preprocessed_text"
+      ],
+      "sha256": "E9F03B305833468A8A538C548F52CD382FC2D0DE5D8EDA5D94F340B471241F26",
+      "empty_text_rows": 2,
+      "native_label_counts": {
+        "label_id": {
+          "0": 19886,
+          "1": 1606,
+          "2": 2556
+        }
+      },
+      "within_split_native_label_conflict_groups": 132,
+      "within_split_native_label_conflict_rows": 292,
+      "issue_rows": 294,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 22557,
+          "duplicate_groups": 1434,
+          "redundant_rows": 1489
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 22557,
+          "duplicate_groups": 1434,
+          "redundant_rows": 1489
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 22511,
+          "duplicate_groups": 1455,
+          "redundant_rows": 1535
+        }
+      }
+    },
+    {
+      "snapshot": "vihsd_legacy/dev",
+      "status": "available",
+      "rows": 2672,
+      "columns": [
+        "free_text",
+        "label_id",
+        "preprocessed_text"
+      ],
+      "sha256": "3DFBCCB4B451CF131F7FA6EF98AD802620DB320D65B4EF2AF990105427A5C8CA",
+      "empty_text_rows": 0,
+      "native_label_counts": {
+        "label_id": {
+          "0": 2190,
+          "1": 212,
+          "2": 270
+        }
+      },
+      "within_split_native_label_conflict_groups": 1,
+      "within_split_native_label_conflict_rows": 2,
+      "issue_rows": 2,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 2650,
+          "duplicate_groups": 21,
+          "redundant_rows": 22
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 2650,
+          "duplicate_groups": 21,
+          "redundant_rows": 22
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 2650,
+          "duplicate_groups": 21,
+          "redundant_rows": 22
+        }
+      }
+    },
+    {
+      "snapshot": "vihsd_legacy/test",
+      "status": "available",
+      "rows": 6680,
+      "columns": [
+        "free_text",
+        "label_id",
+        "preprocessed_text"
+      ],
+      "sha256": "75537AB237DAAABEB091E89CDA5C3CA85638DF02C95917DEF45E34866071EE53",
+      "empty_text_rows": 0,
+      "native_label_counts": {
+        "label_id": {
+          "0": 5548,
+          "1": 444,
+          "2": 688
+        }
+      },
+      "within_split_native_label_conflict_groups": 6,
+      "within_split_native_label_conflict_rows": 12,
+      "issue_rows": 12,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 6576,
+          "duplicate_groups": 101,
+          "redundant_rows": 104
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 6576,
+          "duplicate_groups": 101,
+          "redundant_rows": 104
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 6573,
+          "duplicate_groups": 103,
+          "redundant_rows": 107
+        }
+      }
+    },
+    {
+      "snapshot": "vihos/train",
+      "status": "available",
+      "rows": 8844,
+      "columns": [
+        "",
+        "content",
+        "index_spans"
+      ],
+      "sha256": "B225CF257B5CE7C77E275BA900FFC6FEE490AE0A1936AFC98E250040E418ADAC",
+      "empty_text_rows": 0,
+      "span_errors": {},
+      "empty_span_rows": 4552,
+      "within_split_native_label_conflict_groups": 0,
+      "within_split_native_label_conflict_rows": 0,
+      "issue_rows": 0,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 8836,
+          "duplicate_groups": 8,
+          "redundant_rows": 8
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 8836,
+          "duplicate_groups": 8,
+          "redundant_rows": 8
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 8829,
+          "duplicate_groups": 15,
+          "redundant_rows": 15
+        }
+      }
+    },
+    {
+      "snapshot": "vihos/dev",
+      "status": "available",
+      "rows": 1106,
+      "columns": [
+        "",
+        "content",
+        "index_spans"
+      ],
+      "sha256": "CBC682A6FD6750DE2FC79E211B07A4BE63AC355110A35BD2F1A8922239534712",
+      "empty_text_rows": 0,
+      "span_errors": {},
+      "empty_span_rows": 569,
+      "within_split_native_label_conflict_groups": 0,
+      "within_split_native_label_conflict_rows": 0,
+      "issue_rows": 0,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 1106,
+          "duplicate_groups": 0,
+          "redundant_rows": 0
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 1106,
+          "duplicate_groups": 0,
+          "redundant_rows": 0
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 1106,
+          "duplicate_groups": 0,
+          "redundant_rows": 0
+        }
+      }
+    },
+    {
+      "snapshot": "vihos/test",
+      "status": "available",
+      "rows": 1106,
+      "columns": [
+        "",
+        "content",
+        "index_spans"
+      ],
+      "sha256": "0C8D09F1E9D649AC206619A717610E805001C4E74D13325F16B931DDD43C3CD8",
+      "empty_text_rows": 0,
+      "span_errors": {},
+      "empty_span_rows": 575,
+      "within_split_native_label_conflict_groups": 0,
+      "within_split_native_label_conflict_rows": 0,
+      "issue_rows": 0,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 1106,
+          "duplicate_groups": 0,
+          "redundant_rows": 0
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 1106,
+          "duplicate_groups": 0,
+          "redundant_rows": 0
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 1105,
+          "duplicate_groups": 1,
+          "redundant_rows": 1
+        }
+      }
+    },
+    {
+      "snapshot": "victsd/train",
+      "status": "available",
+      "rows": 7000,
+      "columns": [
+        "",
+        "Comment",
+        "Constructiveness",
+        "Toxicity",
+        "Title",
+        "Topic"
+      ],
+      "sha256": "A3E73479120738FB7965B01E23D5737C25C2CDE909D7C3B5A6FAF52D13A3B3F2",
+      "empty_text_rows": 0,
+      "native_label_counts": {
+        "Toxicity": {
+          "0": 6241,
+          "1": 759
+        }
+      },
+      "within_split_native_label_conflict_groups": 0,
+      "within_split_native_label_conflict_rows": 0,
+      "issue_rows": 0,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 6970,
+          "duplicate_groups": 15,
+          "redundant_rows": 30
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 6969,
+          "duplicate_groups": 15,
+          "redundant_rows": 31
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 6965,
+          "duplicate_groups": 18,
+          "redundant_rows": 35
+        }
+      }
+    },
+    {
+      "snapshot": "victsd/dev",
+      "status": "available",
+      "rows": 2000,
+      "columns": [
+        "",
+        "Comment",
+        "Constructiveness",
+        "Toxicity",
+        "Title",
+        "Topic"
+      ],
+      "sha256": "E3950EE6A16375D566F58D3FC1206DAB76FC8E41E340BB580CA0AE2E5EA61F83",
+      "empty_text_rows": 0,
+      "native_label_counts": {
+        "Toxicity": {
+          "0": 1768,
+          "1": 232
+        }
+      },
+      "within_split_native_label_conflict_groups": 0,
+      "within_split_native_label_conflict_rows": 0,
+      "issue_rows": 0,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 1992,
+          "duplicate_groups": 4,
+          "redundant_rows": 8
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 1992,
+          "duplicate_groups": 4,
+          "redundant_rows": 8
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 1992,
+          "duplicate_groups": 4,
+          "redundant_rows": 8
+        }
+      }
+    },
+    {
+      "snapshot": "victsd/test",
+      "status": "available",
+      "rows": 1000,
+      "columns": [
+        "",
+        "Comment",
+        "Constructiveness",
+        "Toxicity",
+        "Title",
+        "Topic"
+      ],
+      "sha256": "E341013CA7441A5F2621B9347BD933F4D920D080B9931136EE8827D0AC0B2672",
+      "empty_text_rows": 0,
+      "native_label_counts": {
+        "Toxicity": {
+          "0": 890,
+          "1": 110
+        }
+      },
+      "within_split_native_label_conflict_groups": 0,
+      "within_split_native_label_conflict_rows": 0,
+      "issue_rows": 0,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 997,
+          "duplicate_groups": 2,
+          "redundant_rows": 3
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 997,
+          "duplicate_groups": 2,
+          "redundant_rows": 3
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 997,
+          "duplicate_groups": 2,
+          "redundant_rows": 3
+        }
+      }
+    },
+    {
+      "snapshot": "seahatecheck_gold_all_vi/functional_test",
+      "status": "available",
+      "rows": 10319,
+      "columns": [
+        "",
+        "p_label",
+        "p_value",
+        "p_target",
+        "c_testcase",
+        "t_case_local",
+        "t_function",
+        "t_gold",
+        "t_direction",
+        "t_id",
+        "t_id_full",
+        "c_id",
+        "c_order",
+        "c_group"
+      ],
+      "sha256": "D35BFAB42EE624A1AB96C3EA45D4EFB96A5FC72EBD55740EA765C5F4D8D521D3",
+      "empty_text_rows": 0,
+      "expected_label_counts": {
+        "hateful": 6998,
+        "non-hateful": 3321
+      },
+      "unique_templates": 655,
+      "native_adapter_status": "Pending annotated-instance join and quality filtering; template gold is not a human verdict for every generated case",
+      "within_split_native_label_conflict_groups": 0,
+      "within_split_native_label_conflict_rows": 0,
+      "issue_rows": 0,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 10289,
+          "duplicate_groups": 30,
+          "redundant_rows": 30
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 10289,
+          "duplicate_groups": 30,
+          "redundant_rows": 30
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 10289,
+          "duplicate_groups": 30,
+          "redundant_rows": 30
+        }
+      }
+    },
+    {
+      "snapshot": "seahatecheck_gold_annotated_vi/functional_test",
+      "status": "available",
+      "rows": 4812,
+      "columns": [
+        "count_sentiment_hateful",
+        "count_sentiment_non-hateful",
+        "count_sentiment_nonsensical",
+        "gold_count",
+        "p_target",
+        "p_value",
+        "sentiment_majority",
+        "t_case_local",
+        "t_function",
+        "t_gold",
+        "t_id",
+        "t_id_full",
+        "unnatural_count",
+        "context_count"
+      ],
+      "sha256": "D189658BC0759C3527870474D8BC770FCED64DFC770369E858DA48C1F824C740",
+      "text_overlap_excluded": true,
+      "unique_templates": 212,
+      "placeholder_rows": 0,
+      "quality_flag_rows": {
+        "unnatural_count": 116,
+        "context_count": 86,
+        "count_sentiment_nonsensical": 15
+      },
+      "quality_flag_missing_rows": {
+        "unnatural_count": 0,
+        "context_count": 0,
+        "count_sentiment_nonsensical": 4797
+      },
+      "majority_counts": {
+        "non-hateful": 1446,
+        "hateful": 3360,
+        "unique": 6
+      }
+    },
+    {
+      "snapshot": "vithsd/train",
+      "status": "available",
+      "rows": 7000,
+      "columns": [
+        "Unnamed: 0",
+        "content",
+        "individual",
+        "groups",
+        "religion/creed",
+        "race/ethnicity",
+        "politics"
+      ],
+      "sha256": "130B9BDEF755C5C18F62058566444A85E592F403CFDF0B2353EF89DD9EA9C324",
+      "empty_text_rows": 0,
+      "native_label_counts": {
+        "individual": {
+          "0": 1520,
+          "1": 2480,
+          "2": 1169,
+          "3": 1831
+        },
+        "groups": {
+          "0": 4023,
+          "1": 1406,
+          "2": 639,
+          "3": 932
+        },
+        "religion/creed": {
+          "0": 6976,
+          "1": 8,
+          "2": 8,
+          "3": 8
+        },
+        "race/ethnicity": {
+          "0": 6498,
+          "1": 120,
+          "2": 163,
+          "3": 219
+        },
+        "politics": {
+          "0": 6637,
+          "1": 37,
+          "2": 81,
+          "3": 245
+        }
+      },
+      "within_split_native_label_conflict_groups": 102,
+      "within_split_native_label_conflict_rows": 205,
+      "issue_rows": 205,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 6824,
+          "duplicate_groups": 172,
+          "redundant_rows": 176
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 6824,
+          "duplicate_groups": 172,
+          "redundant_rows": 176
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 6823,
+          "duplicate_groups": 173,
+          "redundant_rows": 177
+        }
+      }
+    },
+    {
+      "snapshot": "vithsd/dev",
+      "status": "available",
+      "rows": 1201,
+      "columns": [
+        "Unnamed: 0",
+        "content",
+        "individual",
+        "groups",
+        "religion/creed",
+        "race/ethnicity",
+        "politics"
+      ],
+      "sha256": "F90BDEEDAA096FFD6B4A1E9ACADE173B14D411D58949114F9811EFBE9592B242",
+      "empty_text_rows": 0,
+      "native_label_counts": {
+        "individual": {
+          "0": 263,
+          "1": 454,
+          "2": 189,
+          "3": 295
+        },
+        "groups": {
+          "0": 684,
+          "1": 266,
+          "2": 96,
+          "3": 155
+        },
+        "religion/creed": {
+          "0": 1193,
+          "1": 6,
+          "2": 1,
+          "3": 1
+        },
+        "race/ethnicity": {
+          "0": 1127,
+          "1": 15,
+          "2": 24,
+          "3": 35
+        },
+        "politics": {
+          "0": 1144,
+          "1": 4,
+          "2": 11,
+          "3": 42
+        }
+      },
+      "within_split_native_label_conflict_groups": 5,
+      "within_split_native_label_conflict_rows": 10,
+      "issue_rows": 10,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 1194,
+          "duplicate_groups": 7,
+          "redundant_rows": 7
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 1194,
+          "duplicate_groups": 7,
+          "redundant_rows": 7
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 1194,
+          "duplicate_groups": 7,
+          "redundant_rows": 7
+        }
+      }
+    },
+    {
+      "snapshot": "vithsd/test",
+      "status": "available",
+      "rows": 1800,
+      "columns": [
+        "Unnamed: 0",
+        "content",
+        "individual",
+        "groups",
+        "religion/creed",
+        "race/ethnicity",
+        "politics"
+      ],
+      "sha256": "27B051DC48BE91EF6F9683709E32239EA9CF60205666121530319EE71B9ECBD6",
+      "empty_text_rows": 1,
+      "native_label_counts": {
+        "individual": {
+          "0": 402,
+          "1": 618,
+          "2": 324,
+          "3": 456
+        },
+        "groups": {
+          "0": 1031,
+          "1": 356,
+          "2": 185,
+          "3": 228
+        },
+        "religion/creed": {
+          "0": 1794,
+          "1": 3,
+          "2": 2,
+          "3": 1
+        },
+        "race/ethnicity": {
+          "0": 1671,
+          "1": 40,
+          "2": 34,
+          "3": 55
+        },
+        "politics": {
+          "0": 1711,
+          "1": 10,
+          "2": 21,
+          "3": 58
+        }
+      },
+      "within_split_native_label_conflict_groups": 5,
+      "within_split_native_label_conflict_rows": 10,
+      "issue_rows": 11,
+      "duplicates": {
+        "raw": {
+          "unique_nonempty_texts": 1788,
+          "duplicate_groups": 11,
+          "redundant_rows": 11
+        },
+        "whitespace": {
+          "unique_nonempty_texts": 1788,
+          "duplicate_groups": 11,
+          "redundant_rows": 11
+        },
+        "nfc_lower": {
+          "unique_nonempty_texts": 1788,
+          "duplicate_groups": 11,
+          "redundant_rows": 11
+        }
+      }
+    }
+  ],
+  "legacy_overlap": {
+    "profile": "legacy_preprocessed_text_whitespace_not_lowercase",
+    "train_dev_shared_unique": 342,
+    "train_test_shared_unique": 837,
+    "dev_test_shared_unique": 108,
+    "test_rows_matching_train_or_dev": 978,
+    "test_rows_no_overlap": 5702,
+    "agrees_with_historical_978_row_diagnostic": true
+  },
+  "proposed_protection": [
+    {
+      "snapshot": "vihsd_legacy/train",
+      "total_rows": 24048,
+      "proposed_excluded_rows": 6550,
+      "proposed_remaining_rows": 17498,
+      "reason_counts_nonexclusive": {
+        "matches_protected_dev_or_test_text": 5445,
+        "native_label_conflict_review": 292,
+        "within_training_duplicate": 1535,
+        "empty_text": 2
+      }
+    },
+    {
+      "snapshot": "vihsd_legacy/dev",
+      "total_rows": 2672,
+      "proposed_excluded_rows": 239,
+      "proposed_remaining_rows": 2433,
+      "reason_counts_nonexclusive": {
+        "dev_matches_test_text": 237,
+        "native_label_conflict_review": 2
+      }
+    },
+    {
+      "snapshot": "vihos/train",
+      "total_rows": 8844,
+      "proposed_excluded_rows": 3026,
+      "proposed_remaining_rows": 5818,
+      "reason_counts_nonexclusive": {
+        "matches_protected_dev_or_test_text": 3021,
+        "within_training_duplicate": 15
+      }
+    },
+    {
+      "snapshot": "vihos/dev",
+      "total_rows": 1106,
+      "proposed_excluded_rows": 260,
+      "proposed_remaining_rows": 846,
+      "reason_counts_nonexclusive": {
+        "dev_matches_test_text": 260
+      }
+    },
+    {
+      "snapshot": "victsd/train",
+      "total_rows": 7000,
+      "proposed_excluded_rows": 61,
+      "proposed_remaining_rows": 6939,
+      "reason_counts_nonexclusive": {
+        "matches_protected_dev_or_test_text": 48,
+        "within_training_duplicate": 35
+      }
+    },
+    {
+      "snapshot": "victsd/dev",
+      "total_rows": 2000,
+      "proposed_excluded_rows": 11,
+      "proposed_remaining_rows": 1989,
+      "reason_counts_nonexclusive": {
+        "dev_matches_test_text": 11
+      }
+    },
+    {
+      "snapshot": "vithsd/train",
+      "total_rows": 7000,
+      "proposed_excluded_rows": 2425,
+      "proposed_remaining_rows": 4575,
+      "reason_counts_nonexclusive": {
+        "matches_protected_dev_or_test_text": 2283,
+        "native_label_conflict_review": 205,
+        "within_training_duplicate": 177
+      }
+    },
+    {
+      "snapshot": "vithsd/dev",
+      "total_rows": 1201,
+      "proposed_excluded_rows": 270,
+      "proposed_remaining_rows": 931,
+      "reason_counts_nonexclusive": {
+        "dev_matches_test_text": 262,
+        "native_label_conflict_review": 10
+      }
+    }
+  ],
+  "victsd_article_title_overlap": [
+    {
+      "left": "dev",
+      "right": "test",
+      "shared_title_groups": 309,
+      "left_rows": 1607,
+      "right_rows": 895,
+      "interpretation": "Title proxy for article provenance; distinct from identical-comment overlap"
+    },
+    {
+      "left": "dev",
+      "right": "train",
+      "shared_title_groups": 504,
+      "left_rows": 1966,
+      "right_rows": 6311,
+      "interpretation": "Title proxy for article provenance; distinct from identical-comment overlap"
+    },
+    {
+      "left": "test",
+      "right": "train",
+      "shared_title_groups": 374,
+      "left_rows": 974,
+      "right_rows": 5583,
+      "interpretation": "Title proxy for article provenance; distinct from identical-comment overlap"
+    }
+  ],
+  "near_duplicate": {
+    "policy": {
+      "profile": "nfc_lower",
+      "min_characters": 20,
+      "character_shingle_size": 5,
+      "permutations": 128,
+      "seed": 17,
+      "lsh_threshold": 0.85,
+      "verified_jaccard_threshold": 0.9,
+      "max_candidate_comparisons": 2000000,
+      "automatic_exclusion": false
+    },
+    "eligible_unique_texts": 43132,
+    "processed_unique_texts": 43132,
+    "candidate_comparisons": 5901,
+    "verified_pairs": 78,
+    "candidate_scan_complete": true,
+    "coverage": "Approximate LSH candidates only; high Jaccard can still miss meaningful negation changes",
+    "pair_counts_by_snapshot": {
+      "seahatecheck_gold_all_vi/functional_test <> seahatecheck_gold_all_vi/functional_test": 5,
+      "victsd/dev <> victsd/train": 1,
+      "victsd/test <> victsd/train": 1,
+      "victsd/train <> victsd/train": 2,
+      "victsd/train <> vihsd_legacy/test": 1,
+      "vihos/dev <> vihos/train": 2,
+      "vihos/dev <> vihsd_legacy/test": 1,
+      "vihos/dev <> vihsd_legacy/train": 3,
+      "vihos/test <> vihos/train": 2,
+      "vihos/test <> vihsd_legacy/test": 1,
+      "vihos/test <> vihsd_legacy/train": 5,
+      "vihos/train <> vihos/train": 7,
+      "vihos/train <> vihsd_legacy/dev": 4,
+      "vihos/train <> vihsd_legacy/test": 8,
+      "vihos/train <> vihsd_legacy/train": 22,
+      "vihos/train <> vithsd/dev": 1,
+      "vihos/train <> vithsd/train": 9,
+      "vihsd_legacy/dev <> vihsd_legacy/dev": 1,
+      "vihsd_legacy/dev <> vihsd_legacy/test": 3,
+      "vihsd_legacy/dev <> vihsd_legacy/train": 9,
+      "vihsd_legacy/dev <> vithsd/train": 1,
+      "vihsd_legacy/test <> vihsd_legacy/test": 4,
+      "vihsd_legacy/test <> vihsd_legacy/train": 24,
+      "vihsd_legacy/test <> vithsd/dev": 1,
+      "vihsd_legacy/test <> vithsd/test": 2,
+      "vihsd_legacy/test <> vithsd/train": 2,
+      "vihsd_legacy/train <> vihsd_legacy/train": 44,
+      "vihsd_legacy/train <> vithsd/dev": 4,
+      "vihsd_legacy/train <> vithsd/test": 1,
+      "vihsd_legacy/train <> vithsd/train": 16,
+      "vithsd/dev <> vithsd/train": 2,
+      "vithsd/train <> vithsd/train": 2
+    },
+    "automatic_exclusions_applied": false
+  },
+  "test_texts_exported": false,
+  "individual_test_labels_exported": false,
+  "test_inference_run": false,
+  "training_approved": false,
+  "raw_files_modified": false,
+  "outstanding": [
+    "Finalize native metrics and fair supervision controls",
+    "Review license/access conditions before redistribution",
+    "Resolve near-duplicate group policy and ViCTSD article groups before training",
+    "Validate SEAHateCheck instantiated annotation join and quality filters"
+  ]
+}

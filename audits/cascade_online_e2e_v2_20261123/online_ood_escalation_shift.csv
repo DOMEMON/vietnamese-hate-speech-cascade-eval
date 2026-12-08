@@ -1,0 +1,8 @@
+system,vicorp_test_esc_rate,victsd_test_esc_rate,victsd_test_any_harm_mf1,shc_ver_esc_rate,shc_ver_strict_hate_mf1,shc_ver_any_harm_mf1,shc_ver_auroc_harm
+phobert_linear,0.0,0.0,0.6235,0.0,0.715104,0.718058,0.78466
+xlmr_large_linear,1.0,1.0,0.621129,1.0,0.723674,0.721861,0.742031
+online_maxprob_replace_tau20,0.199,0.3407,0.620015,0.2255,0.726458,0.721832,0.770624
+online_entropy_replace_tau20,0.1992,0.3497,0.618808,0.2354,0.726324,0.721851,0.770033
+online_entropy_devfitT_tau10,0.0972,0.1963,0.620737,0.1547,0.725343,0.725303,0.786193
+online_entropy_devfitT_tau20,0.1992,0.3497,0.621103,0.2354,0.726627,0.72707,0.787084
+full_ensemble_devfitT,1.0,1.0,0.621694,1.0,0.725729,0.726387,0.775147

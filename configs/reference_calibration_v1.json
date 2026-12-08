@@ -1,0 +1,25 @@
+{
+  "protocol_id": "vicorpreviews_reference_calibration_v1_20261103",
+  "protocol": "protocols/14_reference_calibration_v1_20261103.md",
+  "reference_config": "experiments/native_baselines_v1/resolved_configs/phobert_linear.json",
+  "data_dir": "data/processed/reference_calibration_v1",
+  "output_dir": "experiments/reference_calibration_v1",
+  "smoke_output_dir": "experiments/reference_calibration_smoke_v1",
+  "seeds": [42, 2024, 3407],
+  "arms": {
+    "a0": {"epochs": 5, "patience": null, "rdrop_alpha": 1.0, "class_balanced": true},
+    "a1": {"epochs": 15, "patience": 3, "rdrop_alpha": 1.0, "class_balanced": true},
+    "a2": {"epochs": 15, "patience": 3, "rdrop_alpha": 0.0, "class_balanced": false}
+  },
+  "max_full_runs": 9,
+  "max_worker_seconds": 259200,
+  "max_attempt_seconds": 36000,
+  "min_free_gpu_gib": 4,
+  "min_free_disk_gib": 30,
+  "checkpoint_every_updates": 100,
+  "progress_every_updates": 20,
+  "smoke_train_rows": 32,
+  "smoke_dev_rows": 12,
+  "smoke_epochs": 4,
+  "test_evaluation_allowed": false
+}

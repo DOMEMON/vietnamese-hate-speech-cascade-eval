@@ -1,0 +1,22 @@
+{
+  "experiment_id": "target_span_factorial_dev_v1_20261010",
+  "base_config": "configs/full_dev_v1.json",
+  "base_config_sha256": "F24098F18CCF3882C2289DBADFB477EF396591BE6F45CF611FAB2EDFFA221782",
+  "protocol": "protocols/03_aux_ablation_v1_20261010.md",
+  "output_dir": "experiments/aux_ablation_v1",
+  "smoke_output_dir": "experiments/aux_ablation_smoke_v1",
+  "readiness_path": "audits/aux_ablation_readiness_20261010.json",
+  "reference_dir": "experiments/full_dev_v1",
+  "seeds": [42, 2024, 3407],
+  "arms": {
+    "m0": {"target_loss_weight": 0.0, "span_loss_weight": 0.0},
+    "mt": {"target_loss_weight": 0.2, "span_loss_weight": 0.0},
+    "ms": {"target_loss_weight": 0.0, "span_loss_weight": 0.1},
+    "mts": {"target_loss_weight": 0.2, "span_loss_weight": 0.1}
+  },
+  "new_run_order": ["m0", "mt", "ms"],
+  "reuse_reference_arm": "mts",
+  "test_evaluation_allowed": false,
+  "prevent_sleep_while_running": true,
+  "analysis_scope": "Exploratory development-only factorial controls, not a final test or a new independent corpus"
+}

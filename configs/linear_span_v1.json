@@ -1,0 +1,12 @@
+{
+  "experiment_id": "linear_span_native_v1_20261019",
+  "protocol": "protocols/10_linear_span_v1_20261019.md",
+  "reference_config": "experiments/vicorpreviews_native_v1/resolved_configs/ms.json",
+  "output_dir": "experiments/linear_span_v1",
+  "smoke_output_dir": "experiments/linear_span_smoke_v1",
+  "seeds": [42, 2024, 3407],
+  "arms": {"l0": 0.0, "ls": 0.1},
+  "max_new_full_runs": 6,
+  "max_worker_seconds": 108000,
+  "test_evaluation_allowed": false
+}

@@ -1,0 +1,74 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Restricted datasets, model checkpoints, local dependencies & secrets (NEVER COMMIT)
+data/
+dataset/
+dependencies/
+experiments/
+reference/
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.onnx
+.env
+*.token
+*.key
+
+# Local Windows launcher shortcuts, personal housekeeping scripts & internal workspace notes
+*.cmd
+AGENTS.md
+BAO_CAO_*.md
+PAC_two_stage_cascade.drawio
+tools/cleanup_pac_old.ps1
+tools/storage_review_20261105.py
+tests/test_storage_review_20261105.py
+tools/record_panel_adjudication_20261028.py
+tools/export_human_review_xlsx.py
+tools/compare_persistent_reviews.py
+tests/test_compare_persistent_reviews.py
+tools/inspect_vicorpreviews_paper_20261103.py
+tests/test_vicorpreviews_paper_20261103.py
+
+# Strict allowlist for audits/ (aggregate, privacy-audited outputs only; ZERO raw comment text)
+audits/*
+!audits/vithsd_integrity_report.md
+!audits/dataset_audit.json
+!audits/exact_overlap.csv
+!audits/source_manifest.json
+!audits/calibrated_cascade_analysis_20261123/
+!audits/cascade_online_e2e_v2_20261123/
+!audits/calibration_controlled_cascade_v3_20261123/
+!audits/escalation_abstention_mask_overlap_20261124/
+
+# Strict allowlist for docs/ (final verified protocol reports only)
+docs/*
+!docs/research/
+docs/research/*
+!docs/research/47_CALIBRATED_CASCADE_AND_MULTICORPUS_CONFIRMATION_20261123.md
+!docs/research/48_ONLINE_CASCADE_E2E_AND_MATCHED_AUX_V2_20261123.md
+!docs/research/49_CALIBRATION_CONTROLLED_CASCADE_V3_20261123.md
+
+# Strict allowlist for paper/ (manuscript source, compiled PDF, vector figures, Online Resource 1)
+paper/*
+!paper/journal.pdf
+!paper/main.tex
+!paper/journal_references.bib
+!paper/sn-jnl.cls
+!paper/sn-apacite.bst
+!paper/make_result_figures.py
+!paper/LRE_Cover_Letter.txt
+!paper/figures/
+paper/figures/*
+!paper/figures/Fig1.pdf
+!paper/figures/Fig1.drawio
+!paper/figures/Fig2.pdf
+!paper/figures/Fig3.pdf
+!paper/supplement/

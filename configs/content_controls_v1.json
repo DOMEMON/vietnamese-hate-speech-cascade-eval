@@ -1,0 +1,16 @@
+{
+  "experiment_id": "annotation_content_dev_v1_20261011",
+  "base_config": "configs/full_dev_v1.json",
+  "base_config_sha256": "F24098F18CCF3882C2289DBADFB477EF396591BE6F45CF611FAB2EDFFA221782",
+  "reference_analysis": "audits/aux_ablation_analysis_v1/analysis.json",
+  "protocol": "protocols/04_annotation_content_controls_v1_20261011.md",
+  "data_dir": "data/processed/content_controls_v1",
+  "output_dir": "experiments/content_controls_v1",
+  "smoke_output_dir": "experiments/content_controls_smoke_v1",
+  "readiness_path": "audits/content_controls_readiness_20261011.json",
+  "seeds": [42, 2024, 3407],
+  "arms": ["tperm", "srand"],
+  "intervention_seeds": {"bridge": 111017, "tperm": 111017, "srand": 111019},
+  "test_evaluation_allowed": false,
+  "prevent_sleep_while_running": true
+}

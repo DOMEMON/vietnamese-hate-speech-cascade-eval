@@ -1,0 +1,27 @@
+{
+  "experiment_id": "vicorpreviews_train_only_tapt_v1_20261028",
+  "protocol": "protocols/13_train_only_tapt_v1_20261028.md",
+  "reference_config": "experiments/native_baselines_v1/resolved_configs/phobert_linear.json",
+  "data_dir": "data/processed/tapt_v1",
+  "output_dir": "experiments/tapt_v1",
+  "smoke_output_dir": "experiments/tapt_smoke_v1",
+  "seeds": [42, 2024, 3407],
+  "mlm_epochs": 3,
+  "mlm_lr": 0.00001,
+  "mlm_probability": 0.15,
+  "smoke_train_rows": 32,
+  "smoke_dev_rows": 16,
+  "checkpoint_every_updates": 100,
+  "progress_every_updates": 10,
+  "max_worker_seconds": 172800,
+  "max_full_jobs": 9,
+  "min_free_disk_gib": 45,
+  "min_free_gpu_gib": 5,
+  "test_evaluation_allowed": false,
+  "screen": {
+    "macro_gain": 0.005,
+    "paired_wins": 2,
+    "max_off_hate_recall_drop": 0.01,
+    "max_clean_fpr_increase": 0.005
+  }
+}

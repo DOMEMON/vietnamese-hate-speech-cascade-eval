@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-09",
+  "status": "audit_only_not_training_approval",
+  "exact_profiles": ["raw", "whitespace", "nfc_lower"],
+  "proposed_protection_profile": "nfc_lower",
+  "near_duplicate": {
+    "profile": "nfc_lower",
+    "min_characters": 20,
+    "character_shingle_size": 5,
+    "permutations": 128,
+    "seed": 17,
+    "lsh_threshold": 0.85,
+    "verified_jaccard_threshold": 0.90,
+    "max_candidate_comparisons": 2000000,
+    "automatic_exclusion": false
+  },
+  "protected_splits": ["dev", "test", "functional_test"],
+  "notes": [
+    "Thresholds chosen before new model inference; not tuned using test scores.",
+    "Approximate LSH is a candidate search, not proof of no near duplicates.",
+    "Near duplicates may be intentional semantic contrasts; do not relabel or remove automatically.",
+    "Test labels are only read for aggregate schema/count validation, never model selection.",
+    "Exclusion IDs are proposals; raw datasets and official tests remain unchanged."
+  ]
+}
