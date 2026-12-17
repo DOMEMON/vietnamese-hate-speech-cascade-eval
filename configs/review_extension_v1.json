@@ -1,0 +1,41 @@
+{
+  "protocol_id": "review_extension_v1_20261214",
+  "protocol": "protocols/21_review_extension_v1_20261214.md",
+  "reference_config": "experiments/native_baselines_v1/resolved_configs/phobert_linear.json",
+  "data_dir": "data/processed/review_extension_v1",
+  "output_dir": "experiments/review_extension_v1",
+  "smoke_output_dir": "experiments/review_extension_smoke_v1",
+  "model_dir": "dependencies/full_data_benchmark_v1/xlm-roberta-large",
+  "arms": [
+    "visobert_linear",
+    "phobert_linear",
+    "phobert_pac",
+    "xlmr_large_linear"
+  ],
+  "seeds": [
+    42,
+    2024,
+    3407,
+    1234,
+    5678
+  ],
+  "epochs": 5,
+  "smoke_epochs": 1,
+  "smoke_train_rows": 32,
+  "smoke_dev_rows": 12,
+  "max_full_runs": 11,
+  "max_worker_seconds": 345600,
+  "max_attempt_seconds": 86400,
+  "max_smoke_worker_seconds": 3600,
+  "min_free_gpu_gib": 10,
+  "min_free_disk_gib": 30,
+  "checkpoint_every_updates": 200,
+  "progress_every_updates": 20,
+  "xlmr_name": "FacebookAI/xlm-roberta-large",
+  "xlmr_revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+  "attention_implementation": "eager",
+  "strict_deterministic_algorithms": true,
+  "test_evaluation_allowed": false,
+  "protected_test_text_hashing_only": false,
+  "visobert_revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a"
+}

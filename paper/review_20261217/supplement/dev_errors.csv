@@ -1,0 +1,11 @@
+destination,seed,clean_false_alarm,harmful_as_clean,off_hate_swap,total
+social,42,783,-86,55,752
+social,2024,875,-113,71,833
+social,3407,742,-108,54,688
+social,1234,683,-90,54,647
+social,5678,806,-100,52,758
+work,42,-100,364,-30,234
+work,2024,-110,387,-35,242
+work,3407,-119,426,-42,265
+work,1234,-85,371,-23,263
+work,5678,-112,342,-1,229

@@ -58,6 +58,42 @@ class ReleaseEvidence(unittest.TestCase):
         self.assertLess(cascade["total"]["mean_ms"], streams["full_ensemble_100pct"]["total"]["mean_ms"])
         self.assertGreater(cascade["total"]["p95_ms"], streams["xlmr_large_linear"]["total"]["p95_ms"])
 
+    def test_review_20261217_five_seed_dev_release(self):
+        rev_supp = ROOT / "paper/review_20261217/supplement"
+        self.assertEqual(rows(rev_supp / "exact_overlap.csv"), rows(AUDITS / "exact_overlap.csv"))
+        self.assertEqual(
+            rows(rev_supp / "confusion_by_seed.csv"),
+            rows(AUDITS / "review_readiness_20261216/confusion_by_seed.csv"),
+        )
+        # Verify ViTHSD Dev overlap row matches exact_overlap.csv
+        query_rows = {(r["left"], r["right"]): int(r["right_overlapping_rows"])
+                      for r in rows(rev_supp / "exact_overlap.csv") if r["profile"] == "nfc_lower"}
+        self.assertEqual(query_rows["vihsd_legacy/train", "vithsd/dev"], 1031)
+        # Verify Proposition 1 exact identity on every seed in dev_errors.csv
+        err_rows = rows(rev_supp / "dev_errors.csv")
+        self.assertEqual(len(err_rows), 10)
+        for r in err_rows:
+            fa, miss, swap, total = (int(r["clean_false_alarm"]), int(r["harmful_as_clean"]),
+                                     int(r["off_hate_swap"]), int(r["total"]))
+            self.assertEqual(fa + miss + swap, total)
+        # Verify matched 5-seed PAC DEV macro-F1 matches dev_analysis.json
+        matched = json.loads((AUDITS / "matched_pac_v1/dev_analysis.json").read_text(encoding="utf-8"))
+        self.assertFalse(matched["test_loaded"])
+        self.assertEqual(f'{matched["cells"]["work_to_work"]["summary"]["macro_f1"]["mean"]:.4f}', "0.7822")
+        self.assertEqual(f'{matched["cells"]["social_to_work"]["summary"]["macro_f1"]["mean"]:.4f}', "0.5233")
+        self.assertEqual(f'{matched["cells"]["social_to_social"]["summary"]["macro_f1"]["mean"]:.4f}', "0.6561")
+        self.assertEqual(f'{matched["cells"]["work_to_social"]["summary"]["macro_f1"]["mean"]:.4f}', "0.4457")
+        # Verify 5-seed ViCorp DEV ViSoBERT, PAC, Soft 20 and PAC contrast
+        dev5 = json.loads((AUDITS / "review_dev_5seeds_20261214/analysis.json").read_text(encoding="utf-8"))
+        self.assertFalse(dev5["test_loaded"])
+        self.assertEqual(f'{dev5["summary"]["visobert_linear"]["macro_f1"]["mean"]:.4f}', "0.7270")
+        self.assertEqual(f'{dev5["summary"]["phobert_pac"]["macro_f1"]["mean"]:.4f}', "0.7822")
+        self.assertEqual(f'{dev5["summary"]["phobert_linear_20_soft"]["macro_f1"]["mean"]:.4f}', "0.7885")
+        contrasts = {r["control"]: r for r in rows(rev_supp / "dev_cascade_contrasts.csv")}
+        self.assertEqual(f'{float(contrasts["phobert_pac"]["delta"]):.4f}', "0.0063")
+        self.assertLess(float(contrasts["phobert_pac"]["lo"]), 0.0)
+        self.assertGreater(float(contrasts["phobert_pac"]["hi"]), 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

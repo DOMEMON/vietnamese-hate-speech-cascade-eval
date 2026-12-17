@@ -47,6 +47,7 @@ tools/compare_persistent_reviews.py
 tests/test_compare_persistent_reviews.py
 tools/inspect_vicorpreviews_paper_20261103.py
 tests/test_vicorpreviews_paper_20261103.py
+tools/render_review_brief_20261216.py
 
 # Strict allowlist for audits/ (aggregate, privacy-audited outputs only; ZERO raw comment text)
 audits/*
@@ -58,8 +59,15 @@ audits/*
 !audits/cascade_online_e2e_v2_20261123/
 !audits/calibration_controlled_cascade_v3_20261123/
 !audits/escalation_abstention_mask_overlap_20261124/
+!audits/matched_pac_v1/
+!audits/review_dev_5seeds_20261214/
+!audits/review_readiness_20261216/
 # Existing reviewed files remain tracked. New exports need explicit review.
 audits/*/**
+!audits/matched_pac_v1/dev_analysis.json
+!audits/review_dev_5seeds_20261214/analysis.json
+!audits/review_readiness_20261216/audit.json
+!audits/review_readiness_20261216/confusion_by_seed.csv
 
 # Strict allowlist for docs/ (final verified protocol reports only)
 docs/*
@@ -85,3 +93,11 @@ paper/figures/*
 !paper/figures/Fig3.pdf
 !paper/supplement/
 paper/supplement/*
+!paper/review_20261217/
+paper/review_20261217/*
+!paper/review_20261217/Journal_Review.pdf
+!paper/review_20261217/ESM_1.zip
+!paper/review_20261217/LaTeX_Review.zip
+!paper/review_20261217/package_review.py
+!paper/review_20261217/source/
+!paper/review_20261217/supplement/

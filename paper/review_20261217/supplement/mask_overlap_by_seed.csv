@@ -1,0 +1,13 @@
+variant,seed,esc_threshold_dev,abstain20_threshold_dev,test_escalated_count,test_abstained_count,intersection_esc_and_abstain,escalated_but_kept_by_ai,non_escalated_but_abstained,symmetric_diff_count,jaccard_overlap,exact_mask_match_with_escalated,exact_mask_match_with_phobert_abstain20,non_esc_defer_max_test,esc_defer_min_test,strict_score_separation_on_test
+protocol_19_soft_partialcal_tau20_disagreement,42,0.688396,0.700997,403,403,403,0,0,0,1.0,True,True,0.687895,0.743216,True
+protocol_20_soft_allcal_tau20_entropy,42,0.688396,0.744833,403,407,332,71,75,146,0.694561,False,False,0.831362,0.617173,False
+protocol_20_soft_allcal_tau20_disagreement,42,0.688396,0.795928,403,416,393,10,23,33,0.922535,False,False,0.831362,0.743216,False
+protocol_20_soft_allcal_tau30_disagreement,42,0.493605,0.839863,637,425,425,212,0,212,0.66719,False,False,0.670911,0.590745,False
+protocol_19_soft_partialcal_tau20_disagreement,2024,0.17636,0.264449,437,437,437,0,0,0,1.0,True,True,0.176262,0.59937,True
+protocol_20_soft_allcal_tau20_entropy,2024,0.17636,0.681146,437,432,382,55,50,105,0.784394,False,False,0.773903,0.519171,False
+protocol_20_soft_allcal_tau20_disagreement,2024,0.17636,0.71144,437,426,405,32,21,53,0.884279,False,False,0.773903,0.59937,False
+protocol_20_soft_allcal_tau30_disagreement,2024,0.056955,0.78277,638,438,438,200,0,200,0.68652,False,False,0.580394,0.460785,False
+protocol_19_soft_partialcal_tau20_disagreement,3407,0.169337,0.247681,428,428,428,0,0,0,1.0,True,True,0.168492,0.54427,True
+protocol_20_soft_allcal_tau20_entropy,3407,0.169337,0.679676,428,418,387,41,31,72,0.843137,False,False,0.768996,0.43606,False
+protocol_20_soft_allcal_tau20_disagreement,3407,0.169337,0.713446,428,417,402,26,15,41,0.907449,False,False,0.768996,0.54427,False
+protocol_20_soft_allcal_tau30_disagreement,3407,0.049444,0.831715,638,414,414,224,0,224,0.648903,False,False,0.561895,0.416649,False
