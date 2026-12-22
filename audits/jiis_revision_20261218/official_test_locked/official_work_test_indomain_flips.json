@@ -1,0 +1,212 @@
+{
+  "linear_20_soft": {
+    "total_calls_5seeds": 2099,
+    "mean_calls_per_seed": 419.8,
+    "total_fixed_5seeds": 317,
+    "total_harmed_5seeds": 204,
+    "total_wrong_to_wrong_5seeds": 53,
+    "mean_fixed_per_seed": 63.4,
+    "mean_harmed_per_seed": 40.8,
+    "mean_w2w_per_seed": 10.6,
+    "total_net_rescues_5seeds": 113,
+    "mean_net_rescues_per_seed": 22.6,
+    "net_per_100_calls": 5.38,
+    "net_by_true_class_5seeds": {
+      "CLEAN": 44,
+      "OFFENSIVE": 52,
+      "HATE": 17
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "calls": 403,
+        "call_rate_pct": 18.99,
+        "fixed": 69,
+        "harmed": 50,
+        "wrong_to_wrong": 16,
+        "net_rescues": 19,
+        "net_per_100_calls": 4.71
+      },
+      {
+        "seed": 2024,
+        "calls": 437,
+        "call_rate_pct": 20.59,
+        "fixed": 69,
+        "harmed": 44,
+        "wrong_to_wrong": 8,
+        "net_rescues": 25,
+        "net_per_100_calls": 5.72
+      },
+      {
+        "seed": 3407,
+        "calls": 428,
+        "call_rate_pct": 20.17,
+        "fixed": 58,
+        "harmed": 31,
+        "wrong_to_wrong": 10,
+        "net_rescues": 27,
+        "net_per_100_calls": 6.31
+      },
+      {
+        "seed": 1234,
+        "calls": 415,
+        "call_rate_pct": 19.56,
+        "fixed": 60,
+        "harmed": 36,
+        "wrong_to_wrong": 8,
+        "net_rescues": 24,
+        "net_per_100_calls": 5.78
+      },
+      {
+        "seed": 5678,
+        "calls": 416,
+        "call_rate_pct": 19.6,
+        "fixed": 61,
+        "harmed": 43,
+        "wrong_to_wrong": 11,
+        "net_rescues": 18,
+        "net_per_100_calls": 4.33
+      }
+    ]
+  },
+  "linear_20_hard": {
+    "total_calls_5seeds": 2099,
+    "mean_calls_per_seed": 419.8,
+    "total_fixed_5seeds": 460,
+    "total_harmed_5seeds": 319,
+    "total_wrong_to_wrong_5seeds": 72,
+    "mean_fixed_per_seed": 92.0,
+    "mean_harmed_per_seed": 63.8,
+    "mean_w2w_per_seed": 14.4,
+    "total_net_rescues_5seeds": 141,
+    "mean_net_rescues_per_seed": 28.2,
+    "net_per_100_calls": 6.72,
+    "net_by_true_class_5seeds": {
+      "CLEAN": 55,
+      "OFFENSIVE": 67,
+      "HATE": 19
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "calls": 403,
+        "call_rate_pct": 18.99,
+        "fixed": 86,
+        "harmed": 62,
+        "wrong_to_wrong": 18,
+        "net_rescues": 24,
+        "net_per_100_calls": 5.96
+      },
+      {
+        "seed": 2024,
+        "calls": 437,
+        "call_rate_pct": 20.59,
+        "fixed": 93,
+        "harmed": 68,
+        "wrong_to_wrong": 14,
+        "net_rescues": 25,
+        "net_per_100_calls": 5.72
+      },
+      {
+        "seed": 3407,
+        "calls": 428,
+        "call_rate_pct": 20.17,
+        "fixed": 95,
+        "harmed": 56,
+        "wrong_to_wrong": 19,
+        "net_rescues": 39,
+        "net_per_100_calls": 9.11
+      },
+      {
+        "seed": 1234,
+        "calls": 415,
+        "call_rate_pct": 19.56,
+        "fixed": 93,
+        "harmed": 68,
+        "wrong_to_wrong": 10,
+        "net_rescues": 25,
+        "net_per_100_calls": 6.02
+      },
+      {
+        "seed": 5678,
+        "calls": 416,
+        "call_rate_pct": 19.6,
+        "fixed": 93,
+        "harmed": 65,
+        "wrong_to_wrong": 11,
+        "net_rescues": 28,
+        "net_per_100_calls": 6.73
+      }
+    ]
+  },
+  "pac_20_soft": {
+    "total_calls_5seeds": 2147,
+    "mean_calls_per_seed": 429.4,
+    "total_fixed_5seeds": 355,
+    "total_harmed_5seeds": 216,
+    "total_wrong_to_wrong_5seeds": 61,
+    "mean_fixed_per_seed": 71.0,
+    "mean_harmed_per_seed": 43.2,
+    "mean_w2w_per_seed": 12.2,
+    "total_net_rescues_5seeds": 139,
+    "mean_net_rescues_per_seed": 27.8,
+    "net_per_100_calls": 6.47,
+    "net_by_true_class_5seeds": {
+      "CLEAN": 96,
+      "OFFENSIVE": 15,
+      "HATE": 28
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "calls": 430,
+        "call_rate_pct": 20.26,
+        "fixed": 77,
+        "harmed": 50,
+        "wrong_to_wrong": 11,
+        "net_rescues": 27,
+        "net_per_100_calls": 6.28
+      },
+      {
+        "seed": 2024,
+        "calls": 418,
+        "call_rate_pct": 19.7,
+        "fixed": 74,
+        "harmed": 41,
+        "wrong_to_wrong": 14,
+        "net_rescues": 33,
+        "net_per_100_calls": 7.89
+      },
+      {
+        "seed": 3407,
+        "calls": 435,
+        "call_rate_pct": 20.5,
+        "fixed": 71,
+        "harmed": 40,
+        "wrong_to_wrong": 10,
+        "net_rescues": 31,
+        "net_per_100_calls": 7.13
+      },
+      {
+        "seed": 1234,
+        "calls": 405,
+        "call_rate_pct": 19.09,
+        "fixed": 55,
+        "harmed": 43,
+        "wrong_to_wrong": 12,
+        "net_rescues": 12,
+        "net_per_100_calls": 2.96
+      },
+      {
+        "seed": 5678,
+        "calls": 459,
+        "call_rate_pct": 21.63,
+        "fixed": 78,
+        "harmed": 42,
+        "wrong_to_wrong": 14,
+        "net_rescues": 36,
+        "net_per_100_calls": 7.84
+      }
+    ]
+  }
+}

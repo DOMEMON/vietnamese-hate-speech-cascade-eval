@@ -1,0 +1,446 @@
+% JIIS (10844) manuscript prepared for advisor review.
+% Before final SNAPP submission: confirm double- vs single-anonymous peer-review policy,
+% replace Anonymous author block with finalized author list & ORCIDs, fill Funding /
+% Competing interests / Author contributions, verify Code availability anonymization if
+% double-anonymous, and set \submissiontrue if an AI-use disclosure is required.
+\AddToHook{package/hyperref/before}{\RequirePackage{float}}
+\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}
+\usepackage[utf8]{inputenc}
+\usepackage[T5,T1]{fontenc}
+\usepackage{graphicx,booktabs,tabularx,amsmath,amssymb,array}
+\usepackage{algorithm,algpseudocode}
+\theoremstyle{thmstyleone}
+\newtheorem{remark}{Remark}
+\newcommand{\textvn}[1]{{\fontencoding{T5}\selectfont #1}}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{5pt plus 1.5pt minus 1.5pt}
+\newif\ifsubmission
+\submissionfalse
+\newcommand{\fulltitle}{Benchmark Overlap, Asymmetric Cross-Domain Label Transfer, and Calibrated Selective Inference in Vietnamese Hate and Offensive Speech Detection}
+\hypersetup{bookmarksdepth=2,pdfauthor={Anonymous},pdftitle={Benchmark Overlap, Asymmetric Cross-Domain Label Transfer, and Calibrated Selective Inference in Vietnamese Hate and Offensive Speech Detection}}
+\raggedbottom
+\begin{document}
+\title[Benchmark overlap, asymmetric transfer, and selective inference]{\fulltitle}
+\author{\sur{Anonymous}}
+
+\abstract{Intelligent content moderation systems over multi-source text repositories face three structural hazards: derived benchmarks share comments across splits, classifiers under identical label names fail asymmetrically across domains, and uncertainty-gated cascades degrade under shift. Using Vietnamese hate and offensive speech detection across six repositories as a case study, we first audit exact and near-duplicate lineage (71,905 unique keys). In released partitions, 85.9\% of target-specific ViTHSD test rows and 87.2\% of span-level ViHOS test rows appear in ViHSD training data, whereas workplace reviews (ViCorpReviews) and SEAHateCheck-vi share zero exact texts with ViHSD. Difference-in-differences testing on ViTHSD development data shows unfiltered overlap inflates three-class Macro-F1 by 0.078 and binary Macro-F1 by 0.095, while shared ViHSD--ViTHSD keys show moderate three-class agreement ($\kappa=0.590$) versus high ViHSD--ViHOS binary agreement ($\kappa=0.973$). Next, locked five-seed official test evaluation across four transformer architectures exposes opposite failures: social-trained models miss 75.7--80.3\% of offensive workplace reviews, whereas workplace-trained models flag 38.0--48.0\% of clean social comments. Unsupervised label-shift estimators (BBSE, Saerens EM) fail bidirectionally, while 50 target labels recover over 0.10 Macro-F1. Dual-coder coding of 200 stratified errors ($\kappa=0.596$, Gwet's $\text{AC1}=0.613$) links 67.6\% of missed workplace harm to harsh non-profane criticism and 71.6\% of social false alarms to benign out-of-domain prose, short fragments, and slang. Finally, out-of-fold validation and workplace testing show calibrated soft averaging improves proper scoring rules over hard replacement and reaches 0.7832 Macro-F1 at 20.2\% calls (1.84--2.04$\times$ faster than full fusion), whereas shift doubles escalations to 45.0--45.9\% with net accuracy loss.}
+
+\keywords{Hate speech detection, content moderation systems, data overlap, cross-domain label transfer, probability calibration, selective inference}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Automated content moderation pipelines in intelligent information systems increasingly integrate multi-source text corpora, fine-tuned language encoders, and multi-stage inference policies to balance recall of abusive speech against wrongful suppression of legitimate discourse. A moderation classifier can misclassify offensive language in two operationally distinct ways: it can downgrade an insult to clean speech, letting abuse pass unfiltered, or escalate the insult to hate speech, altering severity prioritization without missing harm. Both mistakes lower OFFENSIVE F1, yet they carry sharply different governance costs when models migrate from public social media feeds to domain-specific platforms such as employer review sites. Separating profanity, harsh criticism, and targeted hatred remains a persistent challenge in abusive-language detection \citep{davidson,wiegand2019,fortuna2021}, making it critical to evaluate how repository provenance, annotation ontology, and uncertainty routing interact before cross-platform deployment.
+
+Multi-source moderation benchmarks exhibit two coupled structural vulnerabilities that we examine across six Vietnamese repositories. First, derived annotation layers routinely reuse identical social media comments at finer granularities: ViHSD provides sentence labels \citep{vihsd}, ViHOS marks offensive and hateful spans \citep{vihos}, and ViTHSD assigns target-specific severity judgments \citep{vithsd}. Although ViHOS and ViTHSD acknowledge their derivation from ViHSD, source attribution alone does not disclose evaluation exposure rates, cross-layer label agreement on identical texts, or metric inflation caused by unfiltered overlap \citep{arango2019,leakage,lewis2021}. Second, independently sourced platforms can share an identical three-class label schema---CLEAN, OFFENSIVE, and HATE---while applying divergent discourse norms and annotation rules. Because ViHSD and the workplace corpus ViCorpReviews \citep{vicorp} use identical class names, any social-trained model can score workplace reviews and vice versa without remapping outputs, creating silent semantic drift when class prevalence, linguistic style, and labeling criteria diverge \citep{crossabuse,yin2021,defverify}.
+
+Extending the PAC-HateDet (PAC) architecture that couples PhoBERT embeddings with multi-scale convolutions and attention pooling \citep{pac}, we develop a unified three-axis diagnostic and architectural benchmark under a single leak-free training pool, a matched five-seed training protocol across four transformer architectures, five-fold group out-of-fold development validation, and a locked five-seed official test pass (Fig.~\ref{fig:pipeline}). Rather than investigating leakage, domain shift, and selective cascades in isolation, this unified design tests whether larger encoders, unsupervised label-shift correction, minimal target supervision, or uncertainty-triggered escalation can repair cross-domain moderation collapse. Our three research axes, methodological contributions, and headline empirical findings are organized compactly for reference (Table~\ref{tab:contributions}).
+
+\begin{figure*}[tbp]\centering
+\includegraphics[width=.96\linewidth]{Fig1.pdf}
+\caption{End-to-end study pipeline integrating six-corpus exact and near-duplicate lineage auditing, leak-free partition construction, matched five-seed bidirectional transfer with error decomposition, dual-coder qualitative error analysis, and calibrated selective inference evaluated both in-domain and under shift}\label{fig:pipeline}
+\end{figure*}
+
+\begin{table}[tbp]\centering
+\caption{Summary of the three research axes, methodological contributions, and primary empirical findings across the Vietnamese moderation study}\label{tab:contributions}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}p{1.9cm}XX@{}}\toprule
+Axis & Methodological contribution & Primary empirical finding\\\midrule
+1. Lineage and label compatibility & Six-corpus exact and near-duplicate audit (Algorithm~\ref{alg:audit}), leak-free waterfall, cross-layer label agreement, and controlled DiD overlap test. & 85.9\% ViTHSD test and 87.2\% ViHOS test match ViHSD train; ViCorpReviews and SEAHateCheck-vi share 0 exact texts. Unfiltered overlap inflates ViTHSD 3-class Macro-F1 by 0.078 (binary 0.095); ViHSD--ViTHSD 3-class $\kappa=0.590$ vs. ViHSD--ViHOS binary $\kappa=0.973$.\\\midrule
+2. Asymmetric transfer & Matched 5-seed bidirectional transfer across 4 architectures, error-collapse remark, BBSE and Saerens EM tests, few-shot curves, and dual-coder coding of 200 errors. & Social$\to$Work misses 75.7--80.3\% of offensive reviews (67.6\% harsh criticism); Work$\to$Social flags 38.0--48.0\% of clean comments (71.6\% OOD prose, short text, slang; $\kappa=0.596$, $\text{AC1}=0.613$). Unsupervised label-shift fails; 50 target labels recover $>0.10$ Macro-F1.\\\midrule
+3. Calibrated selective inference & 5-fold OOF temperature calibration, entropy-gated soft vs. hard fusion, 5-seed calibrated GPU latency profiling, and out-of-domain cascade stress testing. & On Work test, PAC+XLM-R soft routing reaches 0.7832 Macro-F1 (+0.0146 over PAC, 95\% CI [0.0071, 0.0227]) and 0.0236 ECE-15 at 20.2\% calls (1.84--2.04$\times$ faster than full fusion; +6.47 net rescues/100 calls). Under shift, calls jump to 45.0--45.9\% with net error increase.\\\botrule
+\end{tabularx}\end{table}
+
+\section{Related work}\label{sec:related}
+\subsection{Abusive language classification and Vietnamese benchmarks}
+Foundational abusive-language studies demonstrated that lexical profanity poorly separates offensive speech from targeted hate speech \citep{davidson}. Richer annotation layers subsequently paired post-level toxicity with token rationales in HateXplain \citep{hatexplain} and multi-task intelligent moderation models combining sentence classification with rationale or offensiveness prediction \citep{nelatoori2023,zampieri2023}. In Vietnamese, VLSP 2019 \citep{vlsp2019hsd} established early social media benchmarks later expanded by ViHSD across CLEAN, OFFENSIVE, and HATE comments \citep{vihsd}, followed by span-level reannotation in ViHOS \citep{vihos} and target-level severity annotation in ViTHSD \citep{vithsd}. Independently collected resources cover constructive versus toxic news discussions in ViCTSD \citep{victsd} and employee feedback in ViCorpReviews \citep{vicorp}, which mirrors ViHSD's three-class schema.
+
+Vietnamese abusive-language models predominantly fine-tune monolingual or multilingual transformers, including PhoBERT \citep{phobert}, social-media-pretrained ViSoBERT \citep{visobert}, XLM-RoBERTa-large (XLM-R-large) \citep{xlmr}, and generative ViHateT5 \citep{vihatet5}. On workplace reviews, \citet{vicorp} reported 0.768 Macro-F1 (0.614 OFFENSIVE F1) for XLM-R-large and 0.762 (0.621) for ViT5-large, while hybrid multi-scale CNN and attention pooling in PAC achieved 0.7006 three-seed Macro-F1 on released ViHSD test data \citep{pac}. Because prior studies differ in deduplication, sequence truncation, and checkpoint selection, published numbers cannot isolate encoder architecture from data overlap or domain shift. We therefore benchmark four discriminative architectures under one leak-free training pool and matched recipe while leaving generative sequence-to-sequence models outside our direct retraining scope.
+
+\subsection{Benchmark leakage, cross-corpus generalization, and label shift}
+Evaluation integrity collapses when training and evaluation splits share exact strings, near-duplicates, or authors. \citet{arango2019} showed that user-level leakage inflates English hate speech F1, and \citet{wiegand2019} traced cross-dataset failures to topic and sampling bias. Across broader NLP tasks, \citet{leakage} quantified memorization from train--test text similarity, while \citet{lewis2021} documented widespread train--test question overlap in open-domain question answering. Cross-corpus abusive-language surveys further show that diverging class definitions, implicitness, and platform norms routinely cause severe transfer degradation \citep{crossabuse,fortuna2021,yin2021}. Behavioral suites---CheckList \citep{checklist}, HateCheck \citep{hatecheck}, and SEAHateCheck \citep{seahatecheck}---probe targeted weaknesses such as neutral identity mentions and counterspeech, complementing definition-alignment checks \citep{defverify} and cross-lingual label modification \citep{labeltransfer}.
+
+Under shared label names, cross-domain degradation can reflect either pure label shift (changing priors $P(Y)$ with invariant $P(X\mid Y)$) or concept shift (changing $P(Y\mid X)$). Unsupervised label-shift estimators---expectation-maximization prior adjustment \citep{saerens2002} and Black Box Shift Estimation (BBSE) \citep{lipton2018}---reweight source posteriors using unlabeled target data. Evaluating these estimators directly tests whether class-prevalence imbalance alone accounts for cross-domain moderation collapse. Prior Vietnamese studies have not united multi-corpus overlap auditing, difference-in-differences leakage measurement, cross-layer label agreement, label-shift tests, and dual-coder qualitative error analysis within a single framework.
+
+\subsection{Uncertainty-aware cascades and selective moderation}
+Deployed moderation architectures balance compute cost against reliability through complete-model cascades such as CascadeBERT \citep{cascadebert} and NLP cascading frameworks \citep{nlpcascade}, which run a compact first-stage encoder on all inputs and escalate uncertain items to a heavier encoder. Averaging calibrated stage predictions requires aligned confidence scales via temperature scaling \citep{guocal} and evaluation under strictly proper scoring rules---multiclass Brier score and negative log-likelihood (NLL)---which penalize overconfident errors across all classes beyond binned top-label ECE \citep{proper}. Selective prediction further defers uncertain cases for human review, quantified via risk--coverage curves and AURC \citep{selective,aurc}. Existing cascading studies evaluate efficiency--accuracy curves primarily in-domain without testing whether entropy gates stay safe under ontology shift. Comparing our scope against representative literature highlights how all three axes close these interconnected gaps (Table~\ref{tab:related}).
+
+\begin{table}[tbp]\centering
+\caption{Positioning of this study against representative prior work on benchmark leakage, cross-corpus hate speech transfer, and cascaded inference}\label{tab:related}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{@{}Xcccccc@{}}\toprule
+Study & Ov./DiD & Layer IAA & Shift test & Arch./Err. & Casc. shift & VN\\\midrule
+\citet{arango2019} & User & No & No & No & No & No\\
+\citet{wiegand2019,crossabuse} & No & No & No & Partial & No & No\\
+\citet{fortuna2021} & No & Partial & No & No & No & No\\
+\citet{leakage,lewis2021} & Yes & No & No & No & No & No\\
+\citet{nelatoori2023,zampieri2023} & No & No & No & Partial & No & No\\
+\citet{cascadebert,nlpcascade} & No & No & No & No & In-dom. & No\\
+\citet{vicorp} & No & No & No & No & No & Yes\\
+This study & Yes & Yes & Yes & Yes & Yes & Yes\\\botrule
+\end{tabularx}\end{table}
+
+\section{Data repositories, lineage audit, and leak-free construction}\label{sec:resources}
+Six Vietnamese abusive-language repositories span social media comments, target- and span-annotated social sub-corpora, workplace reviews, news comments, and functional templates (Table~\ref{tab:resources}). Although ViHSD and ViCorpReviews share identical CLEAN, OFFENSIVE, and HATE labels, their guidebooks define distinct thresholds. ViHSD treats non-targeted profanity or harassment as OFFENSIVE and reserves HATE for directed attacks on individuals or groups \citep{vihsd}, whereas ViCorpReviews treats ordinary complaints about pay or workload as CLEAN, harsh criticism or sarcasm toward management as OFFENSIVE, and severe profanity or personal insults as HATE \citep{vicorp}. For SEAHateCheck-vi \citep{seahatecheck}, joining instantiated items with released quality annotations and retaining nonempty, unflagged cases whose majority judgment matches the intended label yields 3,165 diagnostic cases across 22 functionalities rather than naturally occurring discourse.
+
+\begin{table}[tbp]\centering
+\caption{Vietnamese abusive-language repositories, released partition totals, and experimental roles across the unified audit and benchmark}\label{tab:resources}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}lrlX@{}}\toprule
+Repository & Released & Used splits & Role in this study\\\midrule
+ViHSD \citep{vihsd} & 33,400 & 17,187 / 2,390 / 5,702 & Primary social corpus for matched transfer, label-shift, few-shot, and error analysis (full 6,680 test in Online Resource~1).\\
+ViTHSD \citep{vithsd} & 10,001 & 7,000 / 1,201 / 1,800 & Five-target social reannotation for 6-corpus overlap, label agreement, and DiD leakage test on dev.\\
+ViHOS \citep{vihos} & 11,056 & 8,844 / 1,106 / 1,106 & Span-level social reannotation for 6-corpus overlap, label agreement, and supplementary controls.\\
+ViCorpReviews \citep{vicorp} & 21,208 & 16,913 / 2,120 / 2,122 & Primary workplace corpus for bidirectional transfer, OOF calibration, cascades, latency, and error coding.\\
+ViCTSD \citep{victsd} & 10,000 & 7,000 / 2,000 / 1,000 & Vietnamese news comments for overlap verification and supplementary binary toxicity checks.\\
+SEAHateCheck-vi \citep{seahatecheck} & 10,319 & 3,165 filtered & Functional diagnostic templates (22 functions) for overlap checks and stance/counterspeech checks.\\\botrule
+\end{tabularx}\end{table}
+
+\subsection{Six-corpus exact and near-duplicate lineage audit}\label{sec:overlap}
+Measuring cross-repository independence requires separating shared unique strings from exposed query rows because duplicate comments recur with distinct multiplicities across splits. For text $x$, let $\phi(x)$ be its Unicode NFC representation after lowercasing, trimming, and collapsing whitespace while retaining punctuation. Let $n_A(u)$ count nonempty key $u$ in partition $A$ and let $U_A=\{u:n_A(u)>0\}$. For query partition $A$ and reference partition $B$, directional exact overlap is
+\begin{equation}
+  I_{AB}=U_A\cap U_B,\qquad
+  N(A\mid B)=\sum_{u\in I_{AB}} n_A(u),\qquad
+  R(A\mid B)=\frac{N(A\mid B)}{|A|},
+  \label{eq:overlap}
+\end{equation}
+where $|A|$ counts all released rows including empty strings. Reversing $A$ and $B$ preserves $|I_{AB}|$ while changing exposed row counts and rates. To detect minor edits missed by exact normalization, we index all 64,252 unique keys with length $\ge 20$ characters (out of 71,905 total nonempty keys across all six corpora) using 128-permutation MinHash LSH over character five-grams at threshold 0.85 and verify exact five-gram Jaccard $\ge 0.90$ across all 5,987 candidate comparisons, identifying 132 verified near-duplicate key pairs in a label-blind pass (Algorithm~\ref{alg:audit}).
+
+\begin{algorithm}[tbp]
+\caption{Directional exact and near-duplicate lineage audit across partitions}\label{alg:audit}
+\scriptsize
+\begin{algorithmic}[1]
+\Require Partitions $\mathcal{P}$, normalization $\phi$, shingle size $k=5$, Jaccard threshold $\gamma=0.90$
+\Ensure Directional exact matches $(|I|,a,b,a/|A|,b/|B|)$ and verified near-only match counts
+\For{each $A\in\mathcal{P}$}
+  \State Build frequency map $n_A(u)$ over nonempty $u=\phi(x)$ for $x\in A$ and set $U_A\gets\operatorname{keys}(n_A)$
+\EndFor
+\State Index $U_{\ge 20}=\{u\in\bigcup_{A}U_A:|u|\ge 20\}$ via MinHash LSH; verify exact $k$-gram Jaccard $\ge\gamma$ to form $E_{\text{near}}$
+\For{each unordered pair $\{A,B\}\subseteq\mathcal{P}$}
+  \State $I\gets U_A\cap U_B$;\quad $a\gets\sum_{u\in I}n_A(u)$;\quad $b\gets\sum_{u\in I}n_B(u)$
+  \State Count near-only query keys $U_A^{\text{near}}=\{u\in U_A\setminus I:\exists v\in U_B,(u,v)\in E_{\text{near}}\}$ and rows $\sum_{u\in U_A^{\text{near}}}n_A(u)$
+  \State Record exact and near-only directional exposure for $(A\mid B)$ and $(B\mid A)$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+The six-by-six corpus matrix exposes a sharp structural boundary between the ViHSD-derived social family and independently sourced corpora (Fig.~\ref{fig:overlap_heatmap}). Every ViHOS comment (11,056/11,056, 100.0\%) and nearly every nonempty ViTHSD comment (9,999/10,001, 99.98\%) appear in ViHSD, while ViTHSD and ViHOS share 7,650 unique keys (79.7\% of ViTHSD and 69.3\% of ViHOS rows). Across released splits, 1,546 of 1,800 ViTHSD test rows (85.9\%, 1,535 keys) and 964 of 1,106 ViHOS test rows (87.2\%, 963 keys) match released 24,048-row ViHSD training data; additionally, 1,177 ViTHSD test rows (65.4\%) match ViHOS training data, and 970 ViTHSD training rows match 948 ViHSD test rows across 926 shared keys. Within ViHSD itself, 809 of 6,680 test rows (12.1\%) and 325 of 2,672 dev rows (12.2\%) exactly duplicate released training rows, plus 11 and 5 near-only rows. Conversely, ViCorpReviews shares zero exact matches and only one near-duplicate row ($<0.01\%$) with ViHSD, ViCTSD shares at most 0.15\% exact overlap with ViHSD (15 rows) and one exact row with ViCorpReviews, and SEAHateCheck-vi shares zero exact and zero near-duplicate rows with all five corpora, confirming textual independence between ViHSD and ViCorpReviews.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.84\linewidth]{Fig2.pdf}
+\caption{Directional exact and near-duplicate text overlap across all six Vietnamese repositories after NFC lowercasing and whitespace normalization, showing query-row exact match rates on the color scale alongside verified character five-gram Jaccard near-only counts}\label{fig:overlap_heatmap}
+\end{figure}
+
+\subsection{Cross-resource label compatibility on shared keys}\label{sec:labelcompat}
+Overlapping comments across ViHSD, ViHOS, and ViTHSD directly quantify cross-layer annotation consistency on identical texts without consulting test labels. Restricting strictly to unique NFC-lowercased keys in released training and development splits and discarding within-corpus label conflicts (157 keys in ViHSD, 6 in ViHOS, 134 in ViTHSD) yields 100\% raw-identical shared keys (zero normalization-only matches). We map ViHOS span presence (nonempty span vs. empty) to binary harm and aggregate ViTHSD's five target slots via priority $\text{HATE}>\text{OFFENSIVE}>\text{CLEAN}$ across present targets while auditing all-zero target rows separately.
+
+ViHSD sentence labels align almost identically with ViHOS span presence yet diverge substantially from ViTHSD target severity (Table~\ref{tab:labelcompat}). Across 8,871 consistent ViHSD--ViHOS keys, binary agreement reaches 98.68\% ($\kappa=0.9732$). Across 6,870 ViHSD--ViTHSD keys, however, 744 keys (10.8\%) have all five target slots marked absent, yet 303 of them (40.7\%: 238 OFFENSIVE, 65 HATE) carry harmful labels in ViHSD because non-targeted profanity falls outside ViTHSD's five target groups. On the 6,126 target-present keys, binary agreement falls to 88.26\% ($\kappa=0.7649$) and three-class agreement drops to 74.44\% ($\kappa=0.5901$): 37.9\% (407/1,073) of ViHSD OFFENSIVE comments shift to HATE in ViTHSD, while 21.1\% (440/2,083) of ViHSD HATE shift to OFFENSIVE. Excluding 323 multi-severity keys leaves agreement virtually identical (75.24\%, $\kappa=0.5980$), confirming genuine policy divergence rather than aggregation artifacts.
+
+\begin{table}[tbp]\centering
+\caption{Cross-resource label compatibility on shared consistent training and development keys across ViHSD, ViHOS, and ViTHSD without inspecting test labels}\label{tab:labelcompat}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}p{3.0cm}rrrX@{}}\toprule
+Pair and mapping & Keys & Agr. (\%) & $\kappa$ & Key disagreement structure\\\midrule
+ViHSD--ViHOS (binary span) & 8,871 & 98.68 & 0.9732 & 29 CLEAN with spans; 88 harmful empty.\\
+ViHSD--ViTHSD (bin., target) & 6,126 & 88.26 & 0.7649 & 398 CLEAN marked harmful; 321 reverse.\\
+ViHSD--ViTHSD (bin., all-0=C) & 6,870 & 85.12 & 0.7026 & 744 all-zero keys contain 303 harmful ViHSD.\\
+ViHSD--ViTHSD (3-cls, target) & 6,126 & 74.44 & 0.5901 & 37.9\% ViHSD OFF $\to$ HATE; 21.1\% reverse.\\
+ViHSD--ViTHSD (single-sev.) & 5,803 & 75.24 & 0.5980 & Excludes 323 multi-severity keys; confirms drift.\\\botrule
+\end{tabularx}\end{table}
+
+\subsection{Leak-free training construction, waterfall, and token collisions}\label{sec:waterfall}
+To eliminate cross-split leakage across all social benchmarks while leaving evaluation partitions intact, we build connected equivalence groups linking normalized duplicates, identical preprocessed strings, identical PyVi segmentations, and verified character five-gram near-duplicates ($\text{Jaccard}\ge 0.90$). Groups intersecting any protected evaluation split (ViHSD test, ViTHSD dev/test, ViHOS dev/test, ViCTSD dev/test, SEAHateCheck-vi) are reserved for evaluation first, followed by development, and only disjoint groups enter training; conflicting labels are dropped and identical-label duplicates are collapsed. Because distinct raw strings can collapse into identical encoder inputs after PhoBERT byte-pair tokenization and 256-token truncation, a post-tokenization audit on the 17,283-row filtered ViHSD pool identified 9 colliding 256-token sequences shared with ViHSD dev, spanning 87 training groups and 96 rows (93 direct sequence matches plus 3 group co-members, all CLEAN without label-guided filtering). Removing those 96 rows produces the 17,187-row protected Social training pool, whereas applying the same leakage and deduplication filter to ViCorpReviews removes 53 distinct training rows and preserves all 2,120 dev and 2,122 test reviews (Table~\ref{tab:waterfall}).
+
+\begin{table}[tbp]\centering
+\caption{Step-by-step data filtering waterfall and final class counts for the protected Social and Work partitions used across all five-seed experiments}\label{tab:waterfall}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Partition & Raw & Ov./Eval & Confl. & Dedup & 256-tok & Final & C / O / H\\\midrule
+ViHSD Train & 24,048 & 5,714 & 116 & 935 & 96 & 17,187 & 15,105 / 788 / 1,294\\
+ViHSD Dev & 2,672 & 264 & 2 & 16 & 0 & 2,390 & 2,040 / 149 / 201\\
+ViHSD Test\textsuperscript{a} & 6,680 & 978 & 0 & 0 & 0 & 5,702 & 4,671 / 393 / 638\\
+Work Train & 16,966 & \multicolumn{3}{c}{53 combined\textsuperscript{b}} & 0 & 16,913 & 10,326 / 3,331 / 3,256\\
+Work Dev & 2,120 & 0 & 0 & 0 & 0 & 2,120 & 1,307 / 405 / 408\\
+Work Test & 2,122 & 0 & 0 & 0 & 0 & 2,122 & 1,324 / 385 / 413\\\botrule
+\end{tabular}
+\vspace{1.5pt}
+\parbox{\linewidth}{\scriptsize \textsuperscript{a}Non-overlap ViHSD test subset (full 6,680-row parity in Online Resource~1). \textsuperscript{b}Distinct rows excluded across dev/test matches, label conflicts, blanks, and train duplicates.}
+\end{table}
+
+Auditing both protected training pools against all 11 official evaluation splits across all six corpora confirms 0.00\% exact overlap and zero verified near-duplicate rows everywhere (versus 85.9\% ViTHSD test, 87.2\% ViHOS test, and 12.1\% ViHSD test exposure in released ViHSD train). Post-hoc 256-token collision checks on official test splits confirm zero collisions for Work train against Work test (0/2,122) and Social test (0/6,680), zero for protected Social train against Work test (0/2,122), and 13 residual truncated token collisions among 5,702 filtered Social test comments (0.23\%, or 17/6,680 full). Source class prevalence differs sharply: CLEAN comprises 87.9\% of protected Social train versus 61.1\% of Work train (OFFENSIVE: 4.6\% versus 19.7\%).
+
+\section{Methodology and evaluation protocol}\label{sec:methods}
+Building on the leak-free Social and Work pools constructed in Stages~1--2 of our workflow (Fig.~\ref{fig:pipeline}), this section specifies the matched multi-architecture training schedule, bidirectional transfer and label-shift estimators, dual-coder qualitative error protocol, and calibrated selective inference framework used in Stages~3--5.
+
+\subsection{Matched multi-architecture training and checkpoint selection}\label{sec:matched_train}
+To separate domain shift from architectural or optimization differences, we train four models under an identical five-epoch protocol: PAC (PhoBERT-base with parallel CNN filters of widths 1, 2, 3, and 5 at 128 channels concatenated with learned attention pooling) \citep{pac}, PhoBERT-base with masked-mean pooling and a linear head (PhoBERT-Linear; 135M parameters) \citep{phobert}, ViSoBERT with a linear head \citep{visobert}, and XLM-R-large with a linear head (560M parameters) \citep{xlmr}. PhoBERT variants receive PyVi word-segmented text whereas ViSoBERT and XLM-R-large tokenize raw text, all truncated to 256 positions. Every run uses AdamW (weight decay 0.01, dropout 0.2, 10\% warm-up, encoder LR $2\times10^{-5}$, head LR $5\times10^{-4}$, bfloat16, effective batch size 16) without data augmentation, optimizing class-balanced deferred reweighting \citep{classbalanced,deferred} with R-Drop \citep{rdrop}. For source class count $n_c$, epoch-$e$ weights and effective-batch loss over two dropout passes $(p_i,p'_i)$ with $\ell_i=-\tfrac12(\log p_i(y_i)+\log p'_i(y_i))$ and symmetric KL divergence $J(p_i,p'_i)$ are
+\begin{equation}
+  a_c=\frac{1-\beta}{1-\beta^{n_c}},\qquad
+  w_c(e)=\begin{cases}1,&e\leq 3,\\ 3a_c/\sum_j a_j,&e\geq 4,\end{cases}\qquad \beta=0.9999,
+  \label{eq:weight}
+\end{equation}
+\begin{equation}
+  \mathcal{L}_e(\mathcal{B})=
+  \frac{\sum_{i\in\mathcal{B}}w_{y_i}(e)\ell_i}{\sum_{i\in\mathcal{B}}w_{y_i}(e)}
+  +\frac{1}{|\mathcal{B}|}\sum_{i\in\mathcal{B}}J(p_i,p'_i).
+  \label{eq:loss}
+\end{equation}
+For each source $s\in\{\text{Social},\text{Work}\}$ and paired seed $k\in\{42,2024,3407,1234,5678\}$, the selected checkpoint maximizes three-class Macro-F1 strictly on source dev $V_s$:
+\begin{equation}
+  e^*_{s,k}=\min\arg\max_{e\in\{1,\ldots,5\}} f(M_{s,k,e},V_s),\qquad M^*_{s,k}=M_{s,k,e^*_{s,k}}.
+  \label{eq:select}
+\end{equation}
+All 35 checkpoints (5 seeds each for Social/Work PAC, PhoBERT-Linear, and ViSoBERT plus 5 seeds for Work XLM-R-large) are frozen before target scoring.
+
+\subsection{Bidirectional transfer, error collapse, label shift, and few-shot protocol}\label{sec:transfer_proto}
+For each destination partition $D_t$ and paired seed $k$, transferred model $M^*_{s,k}$ ($s\neq t$) is contrasted against native $M^*_{t,k}$ on identical rows via $\delta_{s\to t,k}=f(M^*_{s,k},D_t)-f(M^*_{t,k},D_t)$, recording full $3\times3$ confusion matrices $[m_{ab}]$ over $C,O,H$ (Algorithm~\ref{alg:transfer}). Operational errors separate into false alarms $F=m_{CO}+m_{CH}$, missed harm $D=m_{OC}+m_{HC}$, and severity swaps $S=m_{OH}+m_{HO}$. Merging $O$ and $H$ \emph{after} three-way argmax connects binary and three-class errors directly.
+
+\begin{remark}[Error-collapse identity]\label{rem:collapse}
+Let $E_3=F+D+S$ and $E_2=F+D$ denote total errors before and after post-hoc merging of OFFENSIVE and HATE, and let $\Delta$ denote transferred minus native counts on identical rows. Because merging moves only the two swap cells $S$ onto the diagonal,
+\begin{equation}
+  \Delta E_2=\Delta F+\Delta D=\Delta E_3-\Delta S.
+  \label{eq:collapse}
+\end{equation}
+Whenever domain transfer reduces swaps ($\Delta S<0$) while increasing total mistakes, collapsing to binary moderation enlarges rather than masks the net error increase.
+\end{remark}
+
+\begin{algorithm}[tbp]
+\caption{Matched multi-architecture bidirectional transfer and label-shift evaluation}\label{alg:transfer}
+\scriptsize
+\begin{algorithmic}[1]
+\Require Protected splits $(T_s,V_s,E_s)$ for $s\in\{\text{Social},\text{Work}\}$; architectures $\mathcal{A}$; paired seeds $\mathcal{K}$
+\Ensure Confusion matrices, error counts $(F,D,S)$, class F1 scores, and label-shift adjusted predictions
+\For{each $A\in\mathcal{A}$, source $s$, and seed $k\in\mathcal{K}$}
+  \State Train $M_{A,s,k,1\ldots 5}$ on $T_s$ with Eq.~\eqref{eq:loss} and freeze $M^*_{A,s,k}$ via Eq.~\eqref{eq:select} on $V_s$
+\EndFor
+\For{each destination $t\in\{\text{Social},\text{Work}\}$, architecture $A$, and seed $k\in\mathcal{K}$}
+  \For{each source $r\in\{\text{Social},\text{Work}\}$}
+    \State Score frozen $M^*_{A,r,k}$ on official test $E_t$; record $[m_{ab}]$, $(F,D,S)$, and class F1
+  \EndFor
+  \State For PAC ($r\neq t$), fit BBSE and Saerens EM on unlabeled $V_t$ and evaluate on $E_t$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+To test whether class-prevalence mismatch explains transfer collapse, we evaluate three posterior adjustments on frozen transferred PAC checkpoints: (i) an oracle upper bound that fits per-class source-calibration biases on $V_s$ (correcting deferred-reweighting distortion from Eq.~\eqref{eq:weight}) and adds $\log(\pi_t/\pi_s)$ using true target training priors $\pi_t$; (ii) unsupervised Black Box Shift Estimation (BBSE) \citep{lipton2018} computing importance weights $\hat{w}=\hat{C}_s^{-1}\hat{\mu}_t$ from source confusion $\hat{C}_s$ on $V_s$ and unlabeled target predictions $\hat{\mu}_t$ on $V_t$; and (iii) unsupervised Saerens expectation-maximization prior estimation \citep{saerens2002} iterated to $10^{-6}$ convergence on bias-corrected calibrated posteriors over unlabeled $V_t$, then applied to official test $E_t$. For few-shot adaptation, each frozen source PAC checkpoint is fine-tuned for 5 epochs (unweighted cross-entropy, LR $2\times10^{-5}$, batch 16) on stratified target subsets $n\in\{50,100,500\}$ from $T_t$ across five seeds and evaluated on $V_t$. Separately, to quantify ViTHSD overlap inflation, we train three-seed PAC models on unfiltered ViHSD train (24,048 rows) versus protected Social train (17,187 rows), score ViTHSD dev target-present exact-overlap ($n=916$) versus unseen non-overlap ($n=131$) subsets, and compute the difference-in-differences (DiD) estimator controlling for training size:
+\begin{equation}
+  \text{DiD}_{\text{leak}} = \bigl(f_{\text{unfilt}}(\text{Overlap})-f_{\text{prot}}(\text{Overlap})\bigr)
+  - \bigl(f_{\text{unfilt}}(\text{Unseen})-f_{\text{prot}}(\text{Unseen})\bigr).
+  \label{eq:did}
+\end{equation}
+
+\subsection{Dual-coder qualitative error-analysis protocol}\label{sec:err_proto}
+To establish empirical causes of transfer failures, we audit 200 stratified cross-domain errors (100 Social-to-Work on ViCorpReviews dev and 100 Work-to-Social on ViHSD dev) sampled from unique error equivalence groups of the five-seed transferred PAC ensemble without reading test labels. Stratified sampling allocates at least 12 items to each operational bucket ($F,D,S$) while weighting inversely by sampling probability to reconstruct exact population shares across all 586 Social-to-Work and 1,030 Work-to-Social error groups. Ten error codes span three macro-themes: \emph{M1 (Domain, ontology, and pragmatic style)}: C1 (harsh criticism vs. attack), C2 (sarcasm/irony), C5 (organization vs. individual target), C8 (guideline ambiguity); \emph{M2 (Lexical slang and severity)}: C3 (colloquial slang/profanity shift), C4 (OFFENSIVE vs. HATE boundary); and \emph{M3 (Context, noise, and OOD prose)}: C6 (short/context-missing), C7 (quotation/counterspeech), C9 (possible gold noise), C10 (benign OOD prose, teencode, or truncation). After aligning definitions on a 15-case pilot per direction, two native Vietnamese annotators independently coded all 200 items blind to each other and to seed counts; we report pre-adjudication exact agreement, Cohen's $\kappa$ (5,000-resample 95\% CI), and Gwet's AC1, followed by full joint adjudication of all 70 disagreements. Respecting ViCorpReviews governance and the maintainers' explicit restriction against quoting additional verbatim \texttt{congty.review} texts beyond the three examples published in Table~IV of \citet{vicorp} (personal communication, December 2026), zero verbatim ViCorpReviews text appears in this article or Online Resource~1; we report non-verbatim patterns for workplace reviews alongside anonymized bilingual public ViHSD examples.
+
+\subsection{Calibrated selective inference, out-of-fold validation, and history}\label{sec:cascade_proto}
+Our selective cascade pairs a compact stage~1 ($M_1$: PhoBERT-Linear or PAC, 135M parameters) with a heavier stage~2 ($M_2$: XLM-R-large, 560M parameters) invoked only when stage-1 raw Shannon entropy reaches a source-dev quantile threshold $\tau_q$ for nominal budget $q\in\{0.10,0.20,0.30\}$:
+\begin{equation}
+  H(p_1(x))=-\sum_c p_1(x)_c\log p_1(x)_c,\qquad
+  \tau_q=Q_{1-q}\bigl(\{H(p_1(x)):x\in V_s\}\bigr).
+  \label{eq:gate}
+\end{equation}
+Each stage is temperature-calibrated by minimizing NLL on $V_s$ (probabilities floored at $10^{-12}$) \citep{guocal}:
+\begin{equation}
+  C_T(p)_c=\frac{p_c^{1/T}}{\sum_b p_b^{1/T}},\qquad
+  T_j=\arg\min_{T\in[0.2,5]}\sum_{(x,y)\in V_s}-\log C_T(p_j(x))_y.
+  \label{eq:temp}
+\end{equation}
+With calibrated $c_j=C_{T_j}(p_j(x))$, soft averaging outputs $c_1$ if $H(p_1)<\tau_q$ and $(c_1+c_2)/2$ otherwise, whereas hard replacement outputs $c_2$ on the same routed subset. Under additive per-request costs $C_1,C_2$ and escalation indicator $G=\mathbf{1}\{H(p_1)\ge\tau_q\}$, expected cost satisfies $\mathbb{E}[C_{\mathrm{total}}]=\mathbb{E}[C_1]+\Pr(G=1)\,\mathbb{E}[C_2\mid G=1]$. To measure actual wall-clock trade-offs across all ten fully calibrated systems under matched conditions, we profile end-to-end batch-1 inference (PyVi segmentation where applicable, tokenization padded to 256 positions, GPU forward pass under strict deterministic CUDA eager attention, temperature scaling, and conditional routing) across 512 SHA-256-ordered workplace development reviews over three randomized system passes per seed across all five seeds (after 16 warm-up rows; 76,800 timed inferences with zero online-versus-oracle parity mismatches) on an NVIDIA GeForce RTX 5060 Ti GPU.
+
+To eliminate in-sample calibration bias, we first run five-fold \texttt{StratifiedGroupKFold} out-of-fold (OOF) cross-fitting of $T_j$ and $\tau_q$ on Work dev ($N=2,120$), computing 15-bin ECE, multiclass Brier score, and NLL on concatenated OOF predictions per seed. We then execute a locked single-pass five-seed evaluation on official Work test (2,122 reviews) and Social test (5,702 filtered; 6,680 full in Online Resource~1) using strictly dev-fitted $T_j,\tau_q$. Because seeds 42, 2024, and 3407 were examined during preliminary baseline development \citep{pac}, we transparently frame this as a \emph{locked protocol-matched official test evaluation} rather than a prospective unseen holdout. Paired contrasts use 5,000 stratified group-bootstrap resamples conditional on frozen checkpoints \citep{dror,variation}. Supplementary three-seed auxiliary target/span perturbation controls (with seed SDs) and selective abstention overlap ($\mathcal{G}_k\setminus\mathcal{A}_k$) are archived in Online Resource~1.
+
+\section{Results}\label{sec:results}
+\subsection{Quantitative leakage inflation on ViTHSD}\label{sec:g04}
+Contrasting three-seed PAC models trained on unfiltered released ViHSD (24,048 rows) versus our leak-free Social pool (17,187 rows) on ViTHSD development target-present rows isolates the exact metric inflation induced by 85.9\% release overlap (Fig.~\ref{fig:did_impact}). On the 916 overlapped comments, unfiltered training scores 0.6641 three-class Macro-F1 (SD 0.0138) and 0.8620 binary Macro-F1 (SD 0.0122), whereas leak-free training drops to 0.5649 (SD 0.0142) and 0.7426 (SD 0.0230)---raw losses of 0.0992 and 0.1194. On the 131 genuinely unseen comments, training on 24,048 versus 17,187 rows changes scores by only 0.0211 three-class (0.4108 vs. 0.3897) and 0.0245 binary (0.4717 vs. 0.4472). Evaluating Eq.~\eqref{eq:did} thus yields a pure memorization-driven leakage inflation of $0.0781\pm0.0212$ three-class Macro-F1 and $0.0948\pm0.0155$ binary Macro-F1. Because overlapped comments form 87.5\% of target-present ViTHSD dev rows, aggregate scores on unfiltered cross-layer splits heavily overstate out-of-sample generalization while obscuring the low 0.3897 unseen three-class Macro-F1 caused by ViHSD--ViTHSD policy drift.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.78\linewidth]{Fig3.pdf}
+\caption{Controlled difference-in-differences quantification of overlap inflation on ViTHSD development target-present subsets across three paired seeds, contrasting unfiltered ViHSD training (24,048 rows) against protected Social training (17,187 rows) on overlapped versus unseen comments}\label{fig:did_impact}
+\end{figure}
+
+\subsection{Asymmetric bidirectional transfer across four architectures}\label{sec:transfer_res}
+Across all four architectures on the locked five-seed official test splits, cross-domain transfer degrades severely with opposite operational error profiles regardless of backbone or pooling head (Table~\ref{tab:transfer_test}). On official Work test ($n=2,122$), social-trained models lose 0.2465 Macro-F1 for PAC (0.7686 to 0.5221), 0.2491 for PhoBERT-Linear (0.7631 to 0.5140), and 0.2779 for ViSoBERT (0.7192 to 0.4413). In the reverse direction on official Social test ($n=5,702$), workplace-trained models lose 0.1900 for PAC (0.6398 to 0.4498), 0.1763 for PhoBERT-Linear (0.6408 to 0.4645), and 0.1527 for ViSoBERT (0.6219 to 0.4692), while workplace XLM-R-large drops to 0.4430. Consistent gaps hold on the full 6,680-row ViHSD test split (PAC 0.4521 Macro-F1, 42.2\% FPR; Online Resource~1) and five-seed dev sets (PAC 0.7822 to 0.5233 Work; 0.6561 to 0.4457 Social). Auditing a historical three-seed run where PAC Work-to-Social Macro-F1 and CLEAN FPR both rounded to 0.4453 verified exact means of 0.445298 and 0.445301 from run logs, confirming a four-decimal rounding coincidence rather than a transcription error.
+
+\begin{table}[tbp]\centering
+\caption{Locked five-seed official test bidirectional transfer performance across four architectures, reporting non-negative native and cross-domain scores alongside mean false alarms, missed harm, and severity swaps}\label{tab:transfer_test}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lllrrrrrr@{}}\toprule
+Dest. & Model & Src. & F1$\pm$SD & Bin. & OFF & FPR\% & O$\to$C\% & $F$/$D$/$S$\\\midrule
+Work & PAC & Work & $.7686\pm.0027$ & .8981 & .5991 & 8.29 & 20.10 & 109.8/94.0/145.8\\
+test & PAC & Soc. & $.5221\pm.0222$ & .6962 & .1557 & 1.42 & 75.69 & 18.8/484.4/84.6\\
+(2,122) & Lin. & Work & $.7631\pm.0035$ & .8943 & .5794 & 7.08 & 24.62 & 93.8/115.6/140.8\\
+ & Lin. & Soc. & $.5140\pm.0204$ & .6901 & .1580 & 1.37 & 76.42 & 18.2/492.6/88.2\\
+ & ViSoB. & Work & $.7192\pm.0038$ & .8640 & .5429 & 8.46 & 28.83 & 112.0/155.8/156.4\\
+ & ViSoB. & Soc. & $.4413\pm.0169$ & .6336 & .1626 & 1.21 & 80.26 & 16.0/562.4/97.6\\
+ & XLM-R & Work & $.7767\pm.0060$ & .9018 & .6105 & 6.81 & 21.45 & 90.2/104.6/137.6\\\midrule
+Social & PAC & Soc. & $.6398\pm.0108$ & .7985 & .3994 & 4.38 & 47.38 & 204.4/419.0/138.6\\
+test & PAC & Work & $.4498\pm.0139$ & .5811 & .1815 & 43.64 & 14.30 & 2038.2/130.0/308.2\\
+(5,702) & Lin. & Soc. & $.6408\pm.0044$ & .7971 & .4000 & 4.33 & 48.65 & 202.4/423.8/134.0\\
+ & Lin. & Work & $.4645\pm.0111$ & .6112 & .1870 & 37.95 & 17.46 & 1772.6/163.2/291.6\\
+ & ViSoB. & Soc. & $.6219\pm.0089$ & .7911 & .3672 & 4.26 & 51.30 & 199.0/440.2/142.0\\
+ & ViSoB. & Work & $.4692\pm.0175$ & .5975 & .2061 & 39.46 & 15.88 & 1843.2/176.8/272.0\\
+ & XLM-R & Work & $.4430\pm.0079$ & .5610 & .1777 & 48.00 & 9.06 & 2242.0/90.4/320.4\\\botrule
+\end{tabular}\end{table}
+
+Row-normalized PAC confusion matrices reveal opposite failure dynamics hidden behind low OFFENSIVE F1 (Fig.~\ref{fig:cm_test}). On workplace reviews, social-trained models misclassify 75.7--80.3\% of OFFENSIVE items and 46.7\% of HATE items as CLEAN (PAC OFFENSIVE recall plunges from 62.2\% to 9.3\%), while keeping CLEAN false alarms at 1.4\%. Conversely, on social comments, workplace-trained PAC raises OFFENSIVE recall from 37.1\% to 52.8\% while flagging 32.4\% of 4,671 CLEAN comments as OFFENSIVE and 11.2\% as HATE---driving CLEAN false alarms from 4.4\% to 43.6\% for PAC, 38.0\% for PhoBERT-Linear, 39.5\% for ViSoBERT, and a worst-case 48.0\% for XLM-R-large.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.79\linewidth]{Fig4.pdf}
+\caption{Matched five-seed PAC confusion matrices on the locked official workplace and social test sets, reporting row-normalized prediction percentages across CLEAN (C), OFFENSIVE (O), and HATE (H) for native versus cross-domain sources}\label{fig:cm_test}
+\end{figure}
+
+Class-level F1 shifts confirm that OFFENSIVE collapses most severely in both directions while CLEAN F1 stays high on Social-to-Work (0.8384) yet falls sharply to 0.7077 on Work-to-Social due to false-alarm flooding (Fig.~\ref{fig:dumbbell_test}). Decomposing errors into $(F,D,S)$ illustrates Remark~\ref{rem:collapse} across all four encoders (Fig.~\ref{fig:stacked_arch_test}). On official Work test, transferring PAC from Social lowers false alarms by 91.0 (109.8 to 18.8) and swaps by 61.2 (145.8 to 84.6) while adding 390.4 missed harmful reviews (94.0 to 484.4); merging harmful classes removes the swap advantage and widens the net error penalty from 238.2 three-class errors to 299.4 binary errors. On official Social test, Work-to-Social cuts misses by 289.0 (419.0 to 130.0) while adding 1,833.8 false alarms (204.4 to 2,038.2) and 169.6 swaps (138.6 to 308.2), leaving 1,544.8 extra binary errors. Scaling to 560M-parameter XLM-R-large yields top in-domain Work F1 (0.7767) yet the worst Social false-alarm rate (48.0\%), demonstrating that encoder scale amplifies rather than cures policy mismatch.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.80\linewidth]{Fig5.pdf}
+\caption{Per-class F1 shifts between native and transferred five-seed PAC classifiers on the locked official workplace and social test sets, contrasting universal OFFENSIVE F1 collapse against divergent CLEAN F1 behavior}\label{fig:dumbbell_test}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.81\linewidth]{Fig6.pdf}
+\caption{Operational error decomposition into false alarms, missed harm, and severity swaps alongside architecture-wide transfer failure rates across PAC, PhoBERT-Linear, ViSoBERT, and XLM-R-large on the locked official test sets}\label{fig:stacked_arch_test}
+\end{figure}
+
+\subsection{Label-shift diagnostics and few-shot adaptation}\label{sec:shift_fewshot}
+Testing oracle and unsupervised prior reweighting on the locked official test splits demonstrates that class-prevalence shift (87.9\% vs. 61.1\% CLEAN) cannot explain transfer collapse (Table~\ref{tab:labelshift}). On Social-to-Work, even oracle target-prior vector shifting lifts Macro-F1 only from 0.5221 to 0.5483 (leaving 70.0\% OFFENSIVE-to-CLEAN misses and a 0.2203 gap below native 0.7686), while unsupervised BBSE and Saerens EM fitted on unlabeled Work dev collapse completely on OFFENSIVE (0.0000 F1; Macro-F1 0.4806 and 0.4827) because social posteriors assign near-zero mass to non-profane workplace criticism. On Work-to-Social, oracle prior correction lowers CLEAN false alarms from 43.6\% to 12.7\% (Macro-F1 0.5307) yet inflates OFFENSIVE misses from 14.3\% to 47.1\%, still 0.1091 below native 0.6398; unsupervised BBSE and Saerens EM severely backfire, inflating false alarms to 54.7\% and 70.4\% (Macro-F1 0.4218 and 0.3534) because over-flagged social comments distort inferred target priors. Identical failures occur on five-fold OOF dev runs (Online Resource~1).
+
+\begin{table}[tbp]\centering
+\caption{Label-shift correction diagnostics for transferred five-seed PAC models on locked official test splits, comparing zero-shot transfer against oracle target-prior shifting and dev-fitted unsupervised BBSE and Saerens EM}\label{tab:labelshift}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Direction & Adjustment method & Macro-F1$\pm$SD & OFF & FPR\% & O$\to$C\% & Miss\%\\\midrule
+Soc.$\to$Work & Unadjusted zero-shot & $.5221\pm.0222$ & .1557 & 1.42 & 75.69 & 60.70\\
+(Work test) & Oracle target-prior bias & $.5483\pm.0171$ & .2130 & 1.87 & 70.03 & 54.74\\
+ & Unsupervised BBSE & $.4806\pm.0097$ & .0000 & 1.18 & 77.25 & 61.05\\
+ & Unsupervised Saerens EM & $.4827\pm.0103$ & .0000 & 1.33 & 75.53 & 59.50\\\midrule
+Work$\to$Soc. & Unadjusted zero-shot & $.4498\pm.0139$ & .1815 & 43.64 & 14.30 & 12.61\\
+(Social test) & Oracle target-prior bias & $.5307\pm.0078$ & .2212 & 12.69 & 47.07 & 40.23\\
+ & Unsupervised BBSE & $.4218\pm.0251$ & .1769 & 54.65 & 8.40 & 8.11\\
+ & Unsupervised Saerens EM & $.3534\pm.0325$ & .1577 & 70.35 & 3.41 & 3.61\\\botrule
+\end{tabular}\end{table}
+
+Conversely, small target-domain labeled samples rapidly realign decision boundaries (Fig.~\ref{fig:fewshot}). Fine-tuning frozen Social PAC checkpoints on $n=50$ workplace reviews raises Macro-F1 from 0.5233 to 0.6244 (+0.1011), triples OFFENSIVE F1 (0.1272 to 0.4146), and cuts OFFENSIVE-to-CLEAN misses from 76.2\% to 31.3\%, advancing to 0.6317 ($n=100$) and 0.6648 ($n=500$). On Work-to-Social, $n=50$ social comments jump Macro-F1 from 0.4457 to 0.5569 (+0.1112) and slash CLEAN false alarms from 42.7\% to 7.5\%, after which unweighted cross-entropy over-adapts to the 87.9\% CLEAN majority (0.5283 at $n=100$, 0.5057 at $n=500$, OFFENSIVE misses rising to 80.0\%), showing that class-imbalance weighting remains essential when adapting toward skewed social feeds.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.80\linewidth]{Fig7.pdf}
+\caption{Five-seed few-shot target adaptation curves for transferred PAC models across 0, 50, 100, 500, and full target training examples, contrasting rapid recovery at 50 samples against unweighted majority over-adaptation on skewed social media}\label{fig:fewshot}
+\end{figure}
+
+\subsection{Dual-coder qualitative error taxonomy and linguistic mechanisms}\label{sec:qual_err}
+Blind coding of 200 stratified cross-domain errors by two native Vietnamese annotators yielded 65.0\% exact pre-adjudication agreement (130/200), pooled Cohen's $\kappa=0.5964$ (95\% CI [0.5198, 0.6685]), and Gwet's $\text{AC1}=0.6129$ across ten fine-grained categories. Reliability was consistent across directions: Social-to-Work achieved $\kappa=0.5740$ ([0.4640, 0.6811]), $\text{AC1}=0.6395$, 86.0\% primary/secondary overlap, and three-macro-theme $\kappa=0.6875$; Work-to-Social achieved $\kappa=0.5652$ ([0.4527, 0.6728]), $\text{AC1}=0.5916$, and 78.0\% primary/secondary overlap. Adjudication resolved all 70 disagreements without dominance by either coder (17 to Coder A, 37 to Coder B, 16 to a refined third code), and five-seed error persistence averaged 4.25--5.00/5 across all active categories, confirming systematic failures.
+
+Post-adjudication weighted error shares reveal completely distinct failure mechanisms in each direction (Fig.~\ref{fig:err_taxonomy}). On Social-to-Work (586 error groups), macro-theme M1 accounts for 74.5\% of all errors: harsh non-profane workplace criticism (C1) alone drives 53.9\% of all errors and 67.6\% of missed harm ($D$), followed by OFFENSIVE--HATE boundary swaps (C4, 16.7\% overall and 100.0\% of $S$), workplace sarcasm (C2, 11.0\%), and organization-versus-individual targeting (C5, 9.6\%). Together, C1, C2, and C5 explain 92.7\% of missed workplace harm, while possible gold noise (C9) accounts for only 4.6\%. On Work-to-Social (1,030 error groups), failures flip to macro-themes M3 (55.6\%) and M2 (28.9\%): benign out-of-domain prose and teencode (C10, 24.5\%), short context-missing fragments (C6, 20.7\%), and colloquial slang or playful intensifiers (C3, 20.5\%) drive 71.6\% of all false alarms ($F$, 895 groups), complemented by boundary swaps (C4, 8.3\% overall and 87.7\% of $S$), sarcasm (C2, 8.0\%), gold noise (C9, 5.7\%), guideline ambiguity (C8, 5.0\%), and quotation or counterspeech (C7, 4.7\%). Anonymized bilingual public ViHSD examples and non-verbatim ViCorpReviews pattern summaries (referencing Table~IV of \citet{vicorp}) ground these mechanisms directly in Vietnamese discourse (Table~\ref{tab:examples}).
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.90\linewidth]{Fig8.pdf}
+\caption{Post-adjudication weighted error population shares across ten qualitative categories from 200 stratified cross-domain errors coded independently by two annotators (Round-1 $\kappa=0.596$, Gwet's $\text{AC1}=0.613$), illustrating the shift from pragmatic workplace criticism in Social-to-Work to benign prose, short fragments, and slang in Work-to-Social}\label{fig:err_taxonomy}
+\end{figure}
+
+\begin{table}[tbp]\centering
+\caption{Representative adjudicated error mechanisms, combining anonymized bilingual public ViHSD examples for Work-to-Social with non-verbatim linguistic summaries for restricted ViCorpReviews errors}\label{tab:examples}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabularx}{\linewidth}{@{}lllX@{}}\toprule
+Dir. & Code & Gold$\to$Pred & Public ViHSD example (anonymized) or non-verbatim ViCorpReviews pattern\\\midrule
+W$\to$S & C3 (20.5\%) & C$\to$H & \textvn{``Duyên dág dã man hát hay nữa''} (\emph{``Wildly charming and sings well''}): playful intensifier \textvn{``dã man''} (\emph{wildly/savagely}) triggers workplace hate cue.\\
+W$\to$S & C6 (20.7\%) & C$\to$O & \textvn{``chuẩn giá án rồi''} (\emph{``right on the target price/verdict''}): terse context-free fragment misclassified as offensive.\\
+W$\to$S & C10 (24.5\%) & C$\to$O & \textvn{``Cho e 5trieu sai đi chi3...chi lg dam cho đâu''} (\emph{``Give me 5M sis...you wouldn't dare''}): diacritic-stripped teencode banter misfires.\\
+W$\to$S & C4 (8.3\%) & H$\to$O & \textvn{``Cave mãi là Cave thôi''} (\emph{``[Slur] will always be [slur]''}): derogatory slur recognized as harmful yet downgraded to OFFENSIVE.\\
+W$\to$S & C7 (4.7\%) & C$\to$O & \textvn{``[USER] sống ở anh rồi về việt Nam trị bệnh... tuân thủ cách li đấy thôi''} (\emph{``...returned for treatment and obeyed quarantine''}): rebuttal flagged abusive.\\\midrule
+S$\to$W & C1 (53.9\%) & O/H$\to$C & \emph{Non-verbatim pattern (67.6\% of $D$):} harsh profanity-free condemnation of toxic management, unpaid overtime, or HR deception labeled harmful in workplace policy (cf.\ Table~IV of \citet{vicorp}) yet scored CLEAN by social models.\\
+S$\to$W & C2, C5 (20.5\%) & O/H$\to$C & \emph{Non-verbatim pattern (25.1\% of $D$):} sarcastic praise of workplace dysfunction (C2) or attacks on corporate entities rather than named individuals (C5) missed by social models.\\
+S$\to$W & C4 (16.7\%) & O$\leftrightarrow$H & \emph{Non-verbatim pattern (100\% of $S$):} severe workplace insults escalate to HATE without protected-group targeting, creating bidirectional OFF--HATE swaps.\\\botrule
+\end{tabularx}\end{table}
+
+\subsection{Calibrated selective inference in-domain versus under domain shift}\label{sec:cascade_res}
+Within the matched workplace domain, uncertainty-calibrated two-stage routing delivers joint gains in accuracy, probabilistic calibration, and speed (Table~\ref{tab:work_cascade}). On the locked five-seed official workplace test set ($n=2,122$) with dev-fitted $T,\tau$, pairing PAC with calibrated XLM-R-large soft averaging at a 20\% nominal budget (\texttt{PAC Soft 20}) attains the best overall Macro-F1 (0.7832 $\pm$ 0.0031), best OFFENSIVE F1 (0.6202), and lowest ECE-15 (0.0236) at 20.2\% XLM-R calls. Over PAC alone, \texttt{PAC Soft 20} delivers strictly positive Macro-F1 gain of 0.0146 (5,000-bootstrap 95\% CI [0.0071, 0.0227]), Brier reduction of 0.0102 [0.0067, 0.0137], and NLL reduction of 0.0149 [0.0101, 0.0199]. Under identical 20\% Linear-gated masks, soft averaging matches hard replacement on Macro-F1 (0.7779 vs. 0.7810; CI crosses zero) while strictly improving every calibration metric: ECE-15 drops by 0.0123 [0.0052, 0.0149], Brier by 0.0059 [0.0025, 0.0095], and NLL by 0.0126 [0.0067, 0.0189]. Five-fold group OOF cross-fitting on Work dev confirms these gains strictly out-of-sample (within-seed fold SD of $T_j<0.044$; PAC OOF ECE-15 0.0207; \texttt{Linear Soft 20} cuts OOF ECE-15 by 0.0163 [0.0079, 0.0191], Brier by 0.0087 [0.0051, 0.0122], and NLL by 0.0152 [0.0092, 0.0213]; reliability diagram in Online Resource~1, Fig.~S1).
+
+Decision-level flip audits on official workplace test data show how selective routing yields net gains alongside nontrivial churn. At 20\% nominal routing, \texttt{PAC Soft 20} (429.4 calls/seed) fixes 71.0 errors against 43.2 harmed and 12.2 wrong-to-wrong transitions per seed---139 net rescues across five seeds (6.47/100 calls: 96 CLEAN, 15 OFFENSIVE, 28 HATE)---while \texttt{Linear Soft 20} (419.8 calls/seed) fixes 63.4 against 40.8 harmed and 10.6 wrong-to-wrong (113 net rescues, 5.38/100 calls: 44 CLEAN, 52 OFFENSIVE, 17 HATE).
+
+Five-seed calibrated batch-1 latency profiling on the RTX 5060 Ti quantifies the compute trade-off (Table~\ref{tab:work_cascade}). Single encoders average 18.46~ms for ViSoBERT (97.6M params, p95 22.51~ms), 18.99~ms for PhoBERT-Linear (135.0M, p95 23.23~ms), 21.61~ms for PAC (136.4M, p95 26.24~ms), and 31.89~ms for XLM-R-large (559.9M, p95 37.83~ms), versus 50.97~ms for full fusion (p95 59.14~ms). Soft and hard 20\% routing share identical latency (24.94 vs. 24.92~ms for Linear, p50 19.16~ms, p95 53.10~ms; 2.04$\times$ faster than full fusion, 1.28$\times$ faster than XLM-R), while \texttt{PAC Soft 20} averages 27.73~ms (p50 21.86~ms, p95 55.86~ms; 1.84$\times$ faster than full fusion, 1.15$\times$ faster than XLM-R). Yet \texttt{PAC Soft 20} remains 1.28$\times$ slower on mean and 2.13$\times$ slower at p95 than standalone PAC with 696.3M versus 136.4M resident parameters (5.1$\times$ footprint), confirming an engineering trade-off rather than a cost-free gain.
+
+\begin{table}[tbp]\centering
+\caption{In-domain workplace classification, calibration, and five-seed calibrated batch-1 latency on locked official workplace test data (2,122 reviews) alongside five-fold group out-of-fold development ECE and NLL}\label{tab:work_cascade}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+ & \multicolumn{6}{c}{Official Work test ($n=2{,}122$, dev $T,\tau$)} & \multicolumn{2}{c}{Dev OOF} & Lat.\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-9}\cmidrule(l){10-10}
+System & Call\% & F1$\pm$SD & OFF & ECE & Brier & NLL & ECE & NLL & ms\\\midrule
+ViSoBERT & 0.0 & $.7192\pm.0038$ & .5429 & .0346 & .2762 & .4887 & .0305 & .4831 & 18.5\\
+Linear & 0.0 & $.7631\pm.0035$ & .5794 & .0476 & .2255 & .3985 & .0430 & .4185 & 19.0\\
+PAC & 0.0 & $.7686\pm.0027$ & .5991 & .0265 & .2236 & .3901 & .0207 & .4096 & 21.6\\
+XLM-R & 100.0 & $.7767\pm.0060$ & .6105 & .0431 & .2219 & .4009 & .0388 & .4252 & 31.9\\\midrule
+Lin. Soft 10 & 9.9 & $.7736\pm.0061$ & .5968 & .0449 & .2210 & .3922 & --- & --- & 22.0\\
+Lin. Hard 20 & 19.8 & $.7810\pm.0078$ & .6119 & .0522 & .2213 & .3968 & .0552 & .4229 & 24.9\\
+Lin. Soft 20 & 19.8 & $.7779\pm.0050$ & .6049 & .0399 & .2154 & .3842 & .0390 & .4077 & 24.9\\
+Lin. Soft 30 & 29.9 & $.7791\pm.0025$ & .6074 & .0342 & .2112 & .3778 & --- & --- & 28.1\\
+PAC Soft 20 & 20.2 & $.7832\pm.0031$ & .6202 & .0236 & .2134 & .3751 & .0224 & .3987 & 27.7\\
+Full fusion & 100.0 & $.7786\pm.0028$ & .6057 & .0369 & .2084 & .3735 & .0337 & .3951 & 51.0\\\botrule
+\end{tabular}\end{table}
+
+Deploying the exact same workplace-calibrated cascade onto out-of-domain social comments (official Social test, $n=5,702$) exposes an acute shift failure (Table~\ref{tab:shift_cascade}). Elevated out-of-domain entropy inflates realized XLM-R escalations from 20\% to 45.1--45.9\%, more than doubling stage-2 compute. Because workplace XLM-R-large exhibits an even higher social false-alarm rate (48.0\%) than stage~1 (38.0\% Linear, 43.6\% PAC), escalation breaks more predictions than it repairs across every policy: \texttt{Linear Hard 20} harms 538.0 comments versus 355.4 fixed (adding 7.11 net errors per 100 calls), \texttt{Linear Soft 20} harms 383.4 versus 259.2 fixed (4.85 net errors per 100 calls), and \texttt{PAC Soft 20} harms 343.8 versus 318.6 fixed (1.06 net errors per 100 calls), with identical behavior on the full 6,680-row split (Online Resource~1).
+
+\begin{table}[tbp]\centering
+\caption{Stress test of workplace-calibrated cascades under Work-to-Social domain shift on official social test data (5,702 comments), showing escalated compute inflation and net accuracy harm per 100 calls}\label{tab:shift_cascade}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+System & Call\% & Macro-F1$\pm$SD & FPR\% & ECE & NLL & Fixed & Harmed & Harm/100c\\\midrule
+Linear (cal.) & 0.0 & $.4645\pm.0111$ & 37.95 & .1180 & 0.974 & --- & --- & ---\\
+PAC (cal.) & 0.0 & $.4498\pm.0139$ & 43.64 & .1331 & 1.106 & --- & --- & ---\\
+XLM-R (cal.) & 100.0 & $.4430\pm.0079$ & 48.00 & .2103 & 1.135 & --- & --- & ---\\\midrule
+Lin. Hard 20 & 45.1 & $.4601\pm.0053$ & 42.73 & .2030 & 1.085 & 355.4 & 538.0 & 7.11\\
+Lin. Soft 20 & 45.1 & $.4641\pm.0055$ & 41.35 & .1452 & 0.985 & 259.2 & 383.4 & 4.85\\
+PAC Soft 20 & 45.9 & $.4544\pm.0086$ & 44.71 & .1537 & 1.090 & 318.6 & 343.8 & 1.06\\
+Full fusion & 100.0 & $.4613\pm.0034$ & 42.00 & .1166 & 0.979 & --- & --- & ---\\\botrule
+\end{tabular}\end{table}
+
+Two supplementary analyses in Online Resource~1 reinforce these findings. Three-seed multi-task training with ViTHSD targets and ViHOS spans shows no consistent gain over content-perturbation controls (permuted targets or randomized spans) across ViHSD dev, SEAHateCheck-vi, ViCTSD toxicity, or workplace reviews, while revealing sharp stance asymmetry on functional tests (95.8--97.1\% accuracy on neutral identity mentions vs. 24.5--27.5\% on quoted counterspeech). Chaining 20\% selective routing with 20\% selective abstention further demonstrates that uncalibrated disagreement ranking can withhold 100\% of routed reviews ($\mathcal{G}_k\setminus\mathcal{A}_k=\emptyset$), whereas full calibration with entropy ranking preserves 41--71 effective second-stage decisions per seed.
+
+\section{Discussion}\label{sec:discussion}
+\subsection{Data provenance, overlap inflation, and benchmark governance}\label{sec:disc_lineage}
+Derived multi-layer benchmarks accelerate fine-grained span and target research, yet reusing comments across reshuffled splits breaks cross-repository test independence. Showing that 85.9\% of ViTHSD test rows match released ViHSD training data---and that unfiltered overlap inflates three-class Macro-F1 by 0.078 and binary Macro-F1 by 0.095 under difference-in-differences evaluation---demonstrates why directional exposure tables (Algorithm~\ref{alg:audit}) are indispensable whenever repositories share upstream sources, since shared key counts alone omit asymmetric row multiplicities (948 ViHSD test rows vs. 970 ViTHSD training rows across 926 shared keys). Long-term provenance requires persistent cross-layer document identifiers so derived benchmarks preserve upstream boundaries by construction; while string-level auditing cannot catch free-form paraphrases, sub-20-character near-duplicates, pretraining memorization, or residual truncated token collisions (13/5,702 Social test rows), publishing filtering waterfalls alongside cross-layer label agreement (Tables~\ref{tab:labelcompat}--\ref{tab:waterfall}) makes benchmark integrity verifiable in any language.
+
+\subsection{Operational asymmetry, annotation policy, and concept shift}\label{sec:disc_transfer}
+Headline Macro-F1 drops mask opposite operational hazards that demand distinct engineering responses. Migrating a social-trained classifier to workplace reviews causes silent recall collapse (75.7--80.3\% of offensive reviews missed), leaving harassment unfiltered, whereas migrating in reverse floods social moderation queues with false alarms (38.0--48.0\% of clean comments flagged), suppressing colloquial speech and rebuttals. By Remark~\ref{rem:collapse}, collapsing OFFENSIVE and HATE into binary moderation preserves or enlarges this gap whenever swaps decline while missed harm surges.
+
+Our label-shift and qualitative results jointly confirm \emph{concept and ontology shift} rather than pure class-prior mismatch. Unsupervised BBSE and Saerens EM fail completely because $P(X\mid Y)$ diverges across platforms: harsh profanity-free workplace criticism explains 67.6\% of missed workplace harm, while benign out-of-domain prose, terse fragments, and playful slang drive 71.6\% of social false alarms. Even reannotating identical ViHSD comments under ViTHSD guidelines yields only moderate three-class agreement ($\kappa=0.590$), and scaling to 560M-parameter XLM-R-large worsens social false alarms (48.0\%). Injecting just 50 target labels immediately recovers $>0.10$ Macro-F1, provided class-balanced loss weighting is kept when adapting toward highly skewed social streams. Two methodological boundaries qualify these diagnostics: first, we intentionally defer commercial LLM dual-prompt benchmarking because ViCorpReviews maintainers confirmed no public human-verification prompt was released and licensing prohibits transmitting \texttt{congty.review} texts to external APIs (personal communication, December 2026), while synthetic prompts on local models would conflate prompt variance with authentic policy drift; second, our 200-case audit sampled model errors rather than random unlabeled texts, so isolating pure annotation-policy disagreement independently of model behavior warrants future counterbalanced dual-guide human annotation.
+
+\subsection{Calibrated selective routing, latency, and responsible deployment}\label{sec:disc_cascade}
+In-domain, calibrated soft routing offers a clear accuracy--calibration--compute trade-off: \texttt{PAC Soft 20} exceeds both standalone PAC and XLM-R-large in official workplace Macro-F1 (0.7832) and ECE-15 (0.0236) while running $1.84\times$ faster than full fusion (27.73 vs. 50.97~ms) and adding 6.47 net rescues per 100 calls. Strictly positive out-of-fold and official-test improvements over hard replacement across ECE-15, Brier, and NLL at zero latency penalty (24.94 vs. 24.92~ms) confirm that soft averaging preserves informative stage-1 probability mass on borderline reviews. Operationally, however, deployments prioritizing low memory footprint or tight tail latency may still favor standalone PAC (136.4M vs. 696.3M parameters; 26.24 vs. 55.86~ms p95 latency), because conditional routing cannot eliminate sequential two-encoder tail latency when escalation triggers.
+
+Most critically, our Work-to-Social cascade stress test reveals a hazard largely overlooked in cascading benchmarks: under domain shift, an unguarded entropy gate triggers a $2.25\times$ compute surge (to 45.1--45.9\% calls) while actively worsening accuracy because both stages share the same mismatched workplace ontology and XLM-R-large over-flags even more severely than stage~1. Production moderation cascades must therefore couple entropy gates with domain-shift monitors that route anomalous traffic to human review or target-adapted models instead of blindly escalating to heavier source-domain encoders. Responsible interpretation also notes that our locked five-seed official test builds on three seeds examined during preliminary baseline work rather than a prospective future sample, latency figures reflect one consumer GPU (RTX 5060 Ti), and persistent counterspeech failures (72.5--75.5\% error on SEAHateCheck-vi) caution against suppressing workplace complaints or public rebuttals without human appeal.
+
+\section{Conclusion}\label{sec:conclusion}
+Across six Vietnamese abusive-language repositories, trustworthy content moderation depends jointly on auditable data lineage, operational error diagnosis under shift, and shift-aware calibrated selective inference. Our six-corpus audit exposed pervasive text reuse across derived social benchmarks (85.9\% ViTHSD test and 87.2\% ViHOS test matching ViHSD train) that inflates three-class Macro-F1 by 0.078 and binary Macro-F1 by 0.095 under difference-in-differences testing, while confirming textual independence between ViHSD and ViCorpReviews. Across four matched transformer architectures on locked five-seed official test splits, transfer under identical three-class labels failed asymmetrically into missed workplace harm (75.7--80.3\% offensive misses, dominated by harsh non-profane criticism) versus social false-alarm flooding (38.0--48.0\% clean false alarms, dominated by benign out-of-domain prose, short fragments, and slang); unsupervised label-shift estimators failed bidirectionally, whereas 50 target labels recovered over 0.10 Macro-F1. In-domain, calibrated soft averaging in \texttt{PAC Soft 20} improved proper scoring rules over hard replacement and reached 0.7832 Macro-F1 at 20.2\% calls ($1.84\times$ faster than full fusion, 6.47 net rescues/100 calls, trading $5.1\times$ parameters and $2.13\times$ p95 latency against standalone PAC), yet doubled compute and degraded accuracy under shift.
+
+Three takeaways follow for curators, researchers, and engineers: derived benchmarks should distribute persistent document identifiers, directional overlap denominators, and cross-layer label agreement; cross-domain evaluations should report full confusion matrices, $(F,D,S)$ decompositions, and few-shot recovery curves rather than relying on aggregate F1 or unsupervised prior reweighting; and production cascades should enforce out-of-fold calibration, prefer soft fusion over hard replacement, and guard escalation with shift detectors. Future work includes counterbalanced dual-guide human reannotation of random cross-domain samples, data-resident evaluation of local open-weight LLMs under verifiable rubrics, class-balanced few-shot adaptation for skewed social feeds, and joint shift-detection routing paired with human queues.
+
+\backmatter
+\section*{Statements and Declarations}
+\noindent\textbf{Funding.} \textit{To be confirmed by the authors prior to submission.}\par\smallskip
+\noindent\textbf{Competing interests.} \textit{To be confirmed by the authors prior to submission.}\par\smallskip
+\noindent\textbf{Author contributions.} \textit{To be confirmed by the authors prior to submission (CRediT taxonomy to be finalized with all co-authors).}\par\smallskip
+\noindent\textbf{Ethics and consent.} Secondary analyses of existing corpora and internal error coding without recruiting external participants; all datasets follow their respective licenses with zero verbatim ViCorpReviews text reproduced.\par\smallskip
+\noindent\textbf{Data availability.} Public benchmarks are distributed via their official repositories: \href{https://huggingface.co/datasets/uitnlp/vihsd}{ViHSD} \citep{vihsd}, \href{https://huggingface.co/datasets/phusroyal/ViHOS}{ViHOS} \citep{vihos}, \href{https://huggingface.co/datasets/sonlam1102/vithsd}{ViTHSD} \citep{vithsd}, \href{https://github.com/tarudesu/ViCTSD}{ViCTSD} \citep{victsd}, and \href{https://github.com/Social-AI-Studio/SEAHateCheck}{SEAHateCheck} \citep{seahatecheck}. Access to ViCorpReviews \citep{vicorp} requires maintainer approval via \url{https://github.com/khanhlonguit/ViCorpReviews}; no verbatim review text accompanies this manuscript or Online Resource~1.\par\smallskip
+\noindent\textbf{Code availability.} The project repository is publicly available at \url{https://github.com/DOMEMON/vietnamese-hate-speech-cascade-eval}. Aggregate result tables, per-seed confusion counts, dual-coder taxonomy counts, five-seed calibrated GPU latency logs, and figure-reproduction scripts are bundled in Online Resource~1 without restricted text.
+
+\section*{Electronic supplementary material}
+\noindent\textbf{Online Resource 1.} Six-corpus overlap CSVs, cross-layer label matrices, five-fold OOF dev logs, locked five-seed official test tables (including per-seed 3$\times$3 confusion counts, in-domain flips, and 6,680-row ViHSD parity), auxiliary controls with SDs, abstention overlap metrics, five-seed calibrated RTX 5060 Ti latency logs, dual-coder error CSVs, reliability diagram (Fig.~S1), and figure scripts (ZIP; zero verbatim ViCorpReviews text).
+
+\begingroup
+\urlstyle{rm}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0pt}
+\interlinepenalty=10000
+\bibliography{references}
+\endgroup
+\end{document}

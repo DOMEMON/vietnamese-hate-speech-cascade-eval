@@ -1,0 +1,19 @@
+{
+  "policy": {
+    "profile": "nfc_lower",
+    "min_characters": 20,
+    "character_shingle_size": 5,
+    "permutations": 128,
+    "seed": 17,
+    "lsh_threshold": 0.85,
+    "verified_jaccard_threshold": 0.9,
+    "max_candidate_comparisons": 2000000,
+    "automatic_exclusion": false
+  },
+  "total_unique_nonempty_keys": 71905,
+  "eligible_keys_for_minhash": 64252,
+  "short_keys_skipped": 7653,
+  "candidate_comparisons": 5987,
+  "verified_near_duplicate_key_pairs": 132,
+  "test_labels_read": false
+}

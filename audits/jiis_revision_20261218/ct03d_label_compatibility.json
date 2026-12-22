@@ -1,0 +1,105 @@
+{
+  "scope": "TRAIN+DEV only (unique nfc_lower keys, excluding within-resource label conflicts; ZERO TEST labels read)",
+  "vihsd_train_dev_consistent_keys": 24682,
+  "vihsd_train_dev_conflict_keys_excluded": 157,
+  "vihsd_vs_vithsd": {
+    "vithsd_train_dev_consistent_keys": 7834,
+    "vithsd_train_dev_conflict_keys_excluded": 134,
+    "shared_consistent_keys": 6870,
+    "raw_identical_keys": 6870,
+    "normalization_only_keys": 0,
+    "all_zero_target_keys_total": 744,
+    "all_zero_by_vihsd_class": {
+      "CLEAN": 441,
+      "OFFENSIVE": 238,
+      "HATE": 65
+    },
+    "target_present_keys_total": 6126,
+    "binary_target_present": {
+      "confusion_rows_vihsd_cols_vithsd": [
+        [
+          2572,
+          398
+        ],
+        [
+          321,
+          2835
+        ]
+      ],
+      "raw_agreement": 0.8826,
+      "cohen_kappa": 0.7649
+    },
+    "binary_sensitivity_allzero_as_clean": {
+      "confusion_rows_vihsd_cols_vithsd": [
+        [
+          3013,
+          398
+        ],
+        [
+          624,
+          2835
+        ]
+      ],
+      "raw_agreement": 0.8512,
+      "cohen_kappa": 0.7026
+    },
+    "three_class_priority_H_gt_O_gt_C_target_present": {
+      "confusion_rows_vihsd_cols_vithsd": [
+        [
+          2572,
+          264,
+          134
+        ],
+        [
+          181,
+          485,
+          407
+        ],
+        [
+          140,
+          440,
+          1503
+        ]
+      ],
+      "raw_agreement": 0.7444,
+      "cohen_kappa": 0.5901,
+      "multi_severity_keys": 323,
+      "single_severity_subset_n": 5803,
+      "single_severity_raw_agreement": 0.7524,
+      "single_severity_kappa": 0.598
+    }
+  },
+  "vihsd_vs_vihos": {
+    "vihos_train_dev_consistent_keys": 9929,
+    "vihos_train_dev_conflict_keys_excluded": 6,
+    "shared_consistent_keys": 8871,
+    "raw_identical_keys": 8871,
+    "normalization_only_keys": 0,
+    "binary_confusion_rows_vihsd_cols_vihos_has_span": [
+      [
+        4962,
+        29
+      ],
+      [
+        88,
+        3792
+      ]
+    ],
+    "raw_agreement": 0.9868,
+    "cohen_kappa": 0.9732,
+    "vihos_span_presence_by_vihsd_3class": {
+      "CLEAN": {
+        "empty_span": 4962,
+        "has_span": 29
+      },
+      "OFFENSIVE": {
+        "empty_span": 45,
+        "has_span": 1435
+      },
+      "HATE": {
+        "empty_span": 43,
+        "has_span": 2357
+      }
+    }
+  }
+}

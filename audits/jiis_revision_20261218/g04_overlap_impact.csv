@@ -1,0 +1,5 @@
+regime,subset,n_target_present,macro_f1_3cls_mean,macro_f1_3cls_sd,binary_macro_f1_mean,binary_macro_f1_sd
+Unfiltered_ViHSD_24048,Overlap_with_RawTRAIN,916,0.6641,0.0138,0.862,0.0122
+Unfiltered_ViHSD_24048,NonOverlap_Unseen,131,0.4108,0.0078,0.4717,0.0274
+Protected_P25_17187,Overlap_with_RawTRAIN,916,0.5649,0.0142,0.7426,0.023
+Protected_P25_17187,NonOverlap_Unseen,131,0.3897,0.0084,0.4472,0.0283

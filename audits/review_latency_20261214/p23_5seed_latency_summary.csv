@@ -1,0 +1,11 @@
+system,params_M,realized_call_pct_mean,mean_ms_mean,mean_ms_sd,median_ms_mean,p95_ms_mean,p99_ms_mean,rows_per_sec_mean,stage2_called_mean_ms,no_stage2_mean_ms,online_oracle_mismatches_total
+visobert_linear,97.6,0.0,18.46,1.45,18.03,22.51,25.38,54.2,,18.46,0
+phobert_linear,135.0,0.0,18.99,1.41,18.57,23.23,26.13,52.7,,18.99,0
+phobert_pac,136.4,0.0,21.61,1.61,21.15,26.24,29.5,46.3,,21.61,0
+xlmr_large_linear,559.9,0.0,31.89,2.54,31.35,37.83,42.38,31.4,,31.89,0
+phobert_linear_10_soft,694.9,9.38,21.99,1.67,18.84,50.02,56.54,45.5,50.93,18.99,0
+phobert_linear_20_replace,694.9,18.63,24.92,1.75,19.16,52.72,58.59,40.1,50.86,19.0,0
+phobert_linear_20_soft,694.9,18.63,24.94,1.72,19.16,53.1,58.7,40.1,51.04,18.98,0
+phobert_linear_30_soft,694.9,28.75,28.12,2.02,19.73,54.27,59.71,35.6,50.73,19.0,0
+phobert_pac_20_soft,696.3,19.18,27.73,2.14,21.86,55.86,61.84,36.1,53.62,21.59,0
+full_fusion,694.9,100.0,50.97,4.1,50.25,59.14,65.18,19.6,50.97,,0

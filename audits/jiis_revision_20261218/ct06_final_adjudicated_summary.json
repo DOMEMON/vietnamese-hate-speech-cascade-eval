@@ -1,0 +1,380 @@
+{
+  "scope": "CT-06 (G09) 200-case independent dual-coder error analysis + full adjudication. Zero verbatim ViCorpReviews text exported.",
+  "directions": {
+    "work_to_social": {
+      "n_cases": 100,
+      "total_error_group_pop": 1030.0,
+      "round1_iaa": {
+        "exact_agreed_n": 63,
+        "exact_pct": 63.0,
+        "cohen_kappa": 0.5652,
+        "cohen_kappa_95ci": [
+          0.4527,
+          0.6728
+        ],
+        "gwet_ac1": 0.5916,
+        "prim_sec_overlap_pct": 78.0,
+        "macro3_exact_pct": 73.0,
+        "macro3_kappa": 0.5834,
+        "pilot15_kappa": 0.4415,
+        "main85_kappa": 0.5859
+      },
+      "adjudication_resolution": {
+        "agreed_round1": 63,
+        "resolved_to_A": 11,
+        "resolved_to_third_code": 8,
+        "resolved_to_B": 18
+      },
+      "post_adjudication_by_code": {
+        "C1_Domain_Criticism_vs_Attack": {
+          "raw_n": 2,
+          "weighted_pop_est": 25.8,
+          "weighted_pct": 2.51,
+          "secondary_n": 0,
+          "mean_seeds_wrong_of_5": 3
+        },
+        "C2_Sarcasm_Irony_Indirect": {
+          "raw_n": 10,
+          "weighted_pop_est": 82.4,
+          "weighted_pct": 8.0,
+          "secondary_n": 1,
+          "mean_seeds_wrong_of_5": 4.9
+        },
+        "C3_Colloquial_Slang_Profanity_Shift": {
+          "raw_n": 18,
+          "weighted_pop_est": 211.4,
+          "weighted_pct": 20.52,
+          "secondary_n": 15,
+          "mean_seeds_wrong_of_5": 4.89
+        },
+        "C4_Boundary_OFF_vs_HATE": {
+          "raw_n": 14,
+          "weighted_pop_est": 85.9,
+          "weighted_pct": 8.34,
+          "secondary_n": 2,
+          "mean_seeds_wrong_of_5": 4.71
+        },
+        "C5_Target_Org_vs_Individual": {
+          "raw_n": 0,
+          "weighted_pop_est": 0,
+          "weighted_pct": 0.0,
+          "secondary_n": 0,
+          "mean_seeds_wrong_of_5": 0.0
+        },
+        "C6_Context_Missing_Short_Text": {
+          "raw_n": 20,
+          "weighted_pop_est": 213.5,
+          "weighted_pct": 20.73,
+          "secondary_n": 11,
+          "mean_seeds_wrong_of_5": 4.25
+        },
+        "C7_Quotation_Counterspeech_Negation": {
+          "raw_n": 4,
+          "weighted_pop_est": 48.0,
+          "weighted_pct": 4.66,
+          "secondary_n": 3,
+          "mean_seeds_wrong_of_5": 4.5
+        },
+        "C8_Guideline_Ontology_Ambiguity": {
+          "raw_n": 4,
+          "weighted_pop_est": 51.7,
+          "weighted_pct": 5.02,
+          "secondary_n": 3,
+          "mean_seeds_wrong_of_5": 4.75
+        },
+        "C9_Possible_Gold_Noise": {
+          "raw_n": 5,
+          "weighted_pop_est": 59.0,
+          "weighted_pct": 5.73,
+          "secondary_n": 3,
+          "mean_seeds_wrong_of_5": 4.6
+        },
+        "C10_Truncation_Or_Other": {
+          "raw_n": 23,
+          "weighted_pop_est": 252.3,
+          "weighted_pct": 24.49,
+          "secondary_n": 5,
+          "mean_seeds_wrong_of_5": 4.48
+        }
+      },
+      "post_adjudication_by_macro": {
+        "M1_Domain_Ontology_Style": {
+          "raw_n": 16,
+          "weighted_pct": 15.53
+        },
+        "M2_Lexical_Slang_Severity": {
+          "raw_n": 32,
+          "weighted_pct": 28.86
+        },
+        "M3_Context_Noise_Other": {
+          "raw_n": 52,
+          "weighted_pct": 55.61
+        }
+      },
+      "post_adjudication_by_bucket": {
+        "F_false_alarm": {
+          "raw_n": 72,
+          "weighted_pop_est": 895.0,
+          "by_code": {
+            "C1_Domain_Criticism_vs_Attack": {
+              "n": 2,
+              "weighted_pct": 2.9
+            },
+            "C2_Sarcasm_Irony_Indirect": {
+              "n": 6,
+              "weighted_pct": 7.8
+            },
+            "C3_Colloquial_Slang_Profanity_Shift": {
+              "n": 16,
+              "weighted_pct": 22.3
+            },
+            "C6_Context_Missing_Short_Text": {
+              "n": 16,
+              "weighted_pct": 22.5
+            },
+            "C7_Quotation_Counterspeech_Negation": {
+              "n": 4,
+              "weighted_pct": 5.4
+            },
+            "C8_Guideline_Ontology_Ambiguity": {
+              "n": 4,
+              "weighted_pct": 5.8
+            },
+            "C9_Possible_Gold_Noise": {
+              "n": 5,
+              "weighted_pct": 6.6
+            },
+            "C10_Truncation_Or_Other": {
+              "n": 19,
+              "weighted_pct": 26.8
+            }
+          }
+        },
+        "D_missed_harm": {
+          "raw_n": 12,
+          "weighted_pop_est": 37.0,
+          "by_code": {
+            "C2_Sarcasm_Irony_Indirect": {
+              "n": 4,
+              "weighted_pct": 33.3
+            },
+            "C6_Context_Missing_Short_Text": {
+              "n": 4,
+              "weighted_pct": 33.3
+            },
+            "C10_Truncation_Or_Other": {
+              "n": 4,
+              "weighted_pct": 33.3
+            }
+          }
+        },
+        "S_severity_swap": {
+          "raw_n": 16,
+          "weighted_pop_est": 98.0,
+          "by_code": {
+            "C3_Colloquial_Slang_Profanity_Shift": {
+              "n": 2,
+              "weighted_pct": 12.3
+            },
+            "C4_Boundary_OFF_vs_HATE": {
+              "n": 14,
+              "weighted_pct": 87.7
+            }
+          }
+        }
+      }
+    },
+    "social_to_work": {
+      "n_cases": 100,
+      "total_error_group_pop": 586.0,
+      "round1_iaa": {
+        "exact_agreed_n": 67,
+        "exact_pct": 67.0,
+        "cohen_kappa": 0.574,
+        "cohen_kappa_95ci": [
+          0.464,
+          0.6811
+        ],
+        "gwet_ac1": 0.6395,
+        "prim_sec_overlap_pct": 86.0,
+        "macro3_exact_pct": 84.0,
+        "macro3_kappa": 0.6875,
+        "pilot15_kappa": 0.5536,
+        "main85_kappa": 0.5766
+      },
+      "adjudication_resolution": {
+        "agreed_round1": 67,
+        "resolved_to_B": 19,
+        "resolved_to_A": 6,
+        "resolved_to_third_code": 8
+      },
+      "post_adjudication_by_code": {
+        "C1_Domain_Criticism_vs_Attack": {
+          "raw_n": 46,
+          "weighted_pop_est": 316.1,
+          "weighted_pct": 53.94,
+          "secondary_n": 15,
+          "mean_seeds_wrong_of_5": 4.63
+        },
+        "C2_Sarcasm_Irony_Indirect": {
+          "raw_n": 10,
+          "weighted_pop_est": 64.3,
+          "weighted_pct": 10.97,
+          "secondary_n": 7,
+          "mean_seeds_wrong_of_5": 4.6
+        },
+        "C3_Colloquial_Slang_Profanity_Shift": {
+          "raw_n": 5,
+          "weighted_pop_est": 22.0,
+          "weighted_pct": 3.76,
+          "secondary_n": 10,
+          "mean_seeds_wrong_of_5": 4.6
+        },
+        "C4_Boundary_OFF_vs_HATE": {
+          "raw_n": 21,
+          "weighted_pop_est": 98.0,
+          "weighted_pct": 16.72,
+          "secondary_n": 0,
+          "mean_seeds_wrong_of_5": 4.52
+        },
+        "C5_Target_Org_vs_Individual": {
+          "raw_n": 9,
+          "weighted_pop_est": 56.1,
+          "weighted_pct": 9.57,
+          "secondary_n": 12,
+          "mean_seeds_wrong_of_5": 4.78
+        },
+        "C6_Context_Missing_Short_Text": {
+          "raw_n": 0,
+          "weighted_pop_est": 0,
+          "weighted_pct": 0.0,
+          "secondary_n": 1,
+          "mean_seeds_wrong_of_5": 0.0
+        },
+        "C7_Quotation_Counterspeech_Negation": {
+          "raw_n": 1,
+          "weighted_pop_est": 2.6,
+          "weighted_pct": 0.44,
+          "secondary_n": 5,
+          "mean_seeds_wrong_of_5": 5
+        },
+        "C8_Guideline_Ontology_Ambiguity": {
+          "raw_n": 0,
+          "weighted_pop_est": 0,
+          "weighted_pct": 0.0,
+          "secondary_n": 3,
+          "mean_seeds_wrong_of_5": 0.0
+        },
+        "C9_Possible_Gold_Noise": {
+          "raw_n": 8,
+          "weighted_pop_est": 27.0,
+          "weighted_pct": 4.6,
+          "secondary_n": 1,
+          "mean_seeds_wrong_of_5": 5
+        },
+        "C10_Truncation_Or_Other": {
+          "raw_n": 0,
+          "weighted_pop_est": 0,
+          "weighted_pct": 0.0,
+          "secondary_n": 0,
+          "mean_seeds_wrong_of_5": 0.0
+        }
+      },
+      "post_adjudication_by_macro": {
+        "M1_Domain_Ontology_Style": {
+          "raw_n": 65,
+          "weighted_pct": 74.48
+        },
+        "M2_Lexical_Slang_Severity": {
+          "raw_n": 26,
+          "weighted_pct": 20.48
+        },
+        "M3_Context_Noise_Other": {
+          "raw_n": 9,
+          "weighted_pct": 5.04
+        }
+      },
+      "post_adjudication_by_bucket": {
+        "F_false_alarm": {
+          "raw_n": 12,
+          "weighted_pop_est": 24.0,
+          "by_code": {
+            "C1_Domain_Criticism_vs_Attack": {
+              "n": 1,
+              "weighted_pct": 10.7
+            },
+            "C2_Sarcasm_Irony_Indirect": {
+              "n": 1,
+              "weighted_pct": 5.0
+            },
+            "C3_Colloquial_Slang_Profanity_Shift": {
+              "n": 2,
+              "weighted_pct": 10.0
+            },
+            "C5_Target_Org_vs_Individual": {
+              "n": 1,
+              "weighted_pct": 10.7
+            },
+            "C7_Quotation_Counterspeech_Negation": {
+              "n": 1,
+              "weighted_pct": 10.7
+            },
+            "C9_Possible_Gold_Noise": {
+              "n": 6,
+              "weighted_pct": 52.9
+            }
+          }
+        },
+        "D_missed_harm": {
+          "raw_n": 67,
+          "weighted_pop_est": 464.0,
+          "by_code": {
+            "C1_Domain_Criticism_vs_Attack": {
+              "n": 45,
+              "weighted_pct": 67.6
+            },
+            "C2_Sarcasm_Irony_Indirect": {
+              "n": 9,
+              "weighted_pct": 13.6
+            },
+            "C3_Colloquial_Slang_Profanity_Shift": {
+              "n": 3,
+              "weighted_pct": 4.2
+            },
+            "C5_Target_Org_vs_Individual": {
+              "n": 8,
+              "weighted_pct": 11.5
+            },
+            "C9_Possible_Gold_Noise": {
+              "n": 2,
+              "weighted_pct": 3.1
+            }
+          }
+        },
+        "S_severity_swap": {
+          "raw_n": 21,
+          "weighted_pop_est": 98.0,
+          "by_code": {
+            "C4_Boundary_OFF_vs_HATE": {
+              "n": 21,
+              "weighted_pct": 100.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "pooled_round1_iaa_n200": {
+    "n_cases": 200,
+    "exact_agreed_n": 130,
+    "exact_pct": 65.0,
+    "disagreements_adjudicated": 70,
+    "cohen_kappa": 0.5964,
+    "cohen_kappa_95ci": [
+      0.5198,
+      0.6685
+    ],
+    "gwet_ac1": 0.6129
+  },
+  "validation_issues": []
+}

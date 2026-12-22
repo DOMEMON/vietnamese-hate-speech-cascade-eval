@@ -94,6 +94,41 @@ class ReleaseEvidence(unittest.TestCase):
         self.assertLess(float(contrasts["phobert_pac"]["lo"]), 0.0)
         self.assertGreater(float(contrasts["phobert_pac"]["hi"]), 0.0)
 
+    def test_jiis_20261222_release_aggregates_and_governance(self):
+        import zipfile
+        jiis_aud = AUDITS / "jiis_revision_20261218"
+        jiis_dir = ROOT / "paper/JIIS_10844_20261222"
+        # 1. Verify DiD overlap inflation
+        did = json.loads((jiis_aud / "g04_overlap_impact.json").read_text(encoding="utf-8"))
+        self.assertEqual(f'{did["did_inflation"]["did_3cls_mean"]:.4f}', "0.0781")
+        self.assertEqual(f'{did["did_inflation"]["did_bin_mean"]:.4f}', "0.0948")
+        # 2. Verify locked 5-seed official Work TEST benchmark & in-domain flips
+        ta = {r["system"]: r for r in rows(jiis_aud / "official_test_locked/tableA_work_test_5seed_benchmark.csv")}
+        self.assertEqual(f'{float(ta["pac_20_soft"]["macro_f1_mean"]):.4f}', "0.7832")
+        self.assertEqual(f'{float(ta["pac_20_soft"]["ece15_mean"]):.4f}', "0.0236")
+        flips = json.loads((jiis_aud / "official_test_locked/official_work_test_indomain_flips.json").read_text(encoding="utf-8"))
+        self.assertEqual(flips["pac_20_soft"]["total_net_rescues_5seeds"], 139)
+        self.assertEqual(flips["linear_20_soft"]["total_net_rescues_5seeds"], 113)
+        # 3. Verify 200-case dual-coder IAA & zero validation issues
+        ct06 = json.loads((jiis_aud / "ct06_final_adjudicated_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(ct06["validation_issues"], [])
+        self.assertEqual(ct06["pooled_round1_iaa_n200"]["n_cases"], 200)
+        self.assertEqual(f'{ct06["pooled_round1_iaa_n200"]["cohen_kappa"]:.4f}', "0.5964")
+        # 4. Verify 5-seed P23 calibrated GPU latency parity
+        lat = json.loads((AUDITS / "review_latency_20261214/p23_5seed_latency_summary.json").read_text(encoding="utf-8"))
+        for sys_info in lat["systems"].values():
+            self.assertEqual(sys_info["online_oracle_mismatches_total"], 0)
+        self.assertLess(lat["systems"]["phobert_pac_20_soft"]["mean_ms_mean"], lat["systems"]["full_fusion"]["mean_ms_mean"])
+        # 5. Verify ESM_1.zip and JIIS_LaTeX.zip exist and contain zero private spreadsheets/docs
+        self.assertTrue((jiis_dir / "JIIS_Review.pdf").exists())
+        for zname in ("JIIS_LaTeX.zip", "ESM_1.zip"):
+            with zipfile.ZipFile(jiis_dir / zname, "r") as zf:
+                for member in zf.namelist():
+                    low = member.lower()
+                    self.assertFalse(low.endswith((".xlsx", ".docx", ".pt", ".npy")))
+                    self.assertNotIn("error_coding_kit_private", low)
+                    self.assertNotIn("prob_cache_private", low)
+
 
 if __name__ == "__main__":
     unittest.main()

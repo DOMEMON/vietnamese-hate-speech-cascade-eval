@@ -1,0 +1,349 @@
+{
+  "identity": {
+    "seed": 2024,
+    "dev_sha256": "BE67CA73E616B6E72C300F2FEF563217B92F4717C9A16162A17D6C36C60DD1D9",
+    "selection": "SHA256(row_id), first warmup then measured",
+    "report_sha256": "69904F4ED147155B6AEE630E39E4D2B376EDB82BB056AA31001205AFC184A2D5",
+    "source_sha256": "4CE69DD0C2F550A995E704DE5DBBB32C12EABD1F5DD724A5268AF01AFDA43B69",
+    "rows": 512,
+    "warmup": 16,
+    "repeats": 3,
+    "padding": 256,
+    "batch": 1,
+    "test_loaded": false
+  },
+  "systems": {
+    "visobert_linear": {
+      "mean_ms": 17.848323958333335,
+      "median_ms": 17.5438,
+      "p95_ms": 21.27815,
+      "p99_ms": 23.48817000000001,
+      "serial_rows_per_second": 56.02766973159419,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 0,
+      "max_abs_probability_drift": 0.005640049540413916,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 0.0,
+      "pass_mean_ms": [
+        17.788352929687502,
+        17.841970703125,
+        17.9146482421875
+      ],
+      "stage2_called_ms": null,
+      "no_stage2_ms": {
+        "mean_ms": 17.848323958333335,
+        "median_ms": 17.5438,
+        "p95_ms": 21.27815,
+        "p99_ms": 23.48817000000001,
+        "serial_rows_per_second": 56.02766973159419
+      },
+      "system_parameters": 97568259,
+      "peak_allocated_bytes_all_four_models_resident": 3766558208
+    },
+    "phobert_linear": {
+      "mean_ms": 18.41471009114583,
+      "median_ms": 18.1035,
+      "p95_ms": 22.204975,
+      "p99_ms": 23.914295000000003,
+      "serial_rows_per_second": 54.30441180178125,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 0,
+      "max_abs_probability_drift": 0.006558684100300138,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 0.0,
+      "pass_mean_ms": [
+        18.27422890625,
+        18.511920703125,
+        18.4579806640625
+      ],
+      "stage2_called_ms": null,
+      "no_stage2_ms": {
+        "mean_ms": 18.41471009114583,
+        "median_ms": 18.1035,
+        "p95_ms": 22.204975,
+        "p99_ms": 23.914295000000003,
+        "serial_rows_per_second": 54.30441180178125
+      },
+      "system_parameters": 135000579,
+      "peak_allocated_bytes_all_four_models_resident": 3766558208
+    },
+    "phobert_pac": {
+      "mean_ms": 20.9101232421875,
+      "median_ms": 20.5348,
+      "p95_ms": 24.6139,
+      "p99_ms": 27.45855,
+      "serial_rows_per_second": 47.8237257818948,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 0,
+      "max_abs_probability_drift": 0.010320417536882676,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 0.0,
+      "pass_mean_ms": [
+        20.7914060546875,
+        21.0567025390625,
+        20.882261132812502
+      ],
+      "stage2_called_ms": null,
+      "no_stage2_ms": {
+        "mean_ms": 20.9101232421875,
+        "median_ms": 20.5348,
+        "p95_ms": 24.6139,
+        "p99_ms": 27.45855,
+        "serial_rows_per_second": 47.8237257818948
+      },
+      "system_parameters": 136379140,
+      "peak_allocated_bytes_all_four_models_resident": 3766558208
+    },
+    "xlmr_large_linear": {
+      "mean_ms": 30.728790690104166,
+      "median_ms": 30.3173,
+      "p95_ms": 35.480375,
+      "p99_ms": 39.29523500000002,
+      "serial_rows_per_second": 32.54277104767542,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 0,
+      "max_abs_probability_drift": 0.0016326241414219567,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 0.0,
+      "pass_mean_ms": [
+        30.365244335937497,
+        31.069421875,
+        30.751705859375
+      ],
+      "stage2_called_ms": null,
+      "no_stage2_ms": {
+        "mean_ms": 30.728790690104166,
+        "median_ms": 30.3173,
+        "p95_ms": 35.480375,
+        "p99_ms": 39.29523500000002,
+        "serial_rows_per_second": 32.54277104767542
+      },
+      "system_parameters": 559893507,
+      "peak_allocated_bytes_all_four_models_resident": 3771147776
+    },
+    "phobert_linear_10_soft": {
+      "mean_ms": 21.308980338541662,
+      "median_ms": 18.186,
+      "p95_ms": 48.968575,
+      "p99_ms": 53.73665,
+      "serial_rows_per_second": 46.92857115228995,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 0,
+      "max_abs_probability_drift": 0.006012305737328472,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 0.09375,
+      "pass_mean_ms": [
+        21.104592187500003,
+        21.527181640625,
+        21.295167187500002
+      ],
+      "stage2_called_ms": {
+        "mean_ms": 49.697966666666666,
+        "median_ms": 49.22285,
+        "p95_ms": 55.61805,
+        "p99_ms": 59.806914999999975,
+        "serial_rows_per_second": 20.121547561637332
+      },
+      "no_stage2_ms": {
+        "mean_ms": 18.372188649425286,
+        "median_ms": 17.999899999999997,
+        "p95_ms": 21.940955000000002,
+        "p99_ms": 24.721758999999988,
+        "serial_rows_per_second": 54.43009643988615
+      },
+      "system_parameters": 694894086,
+      "peak_allocated_bytes_all_four_models_resident": 3771147776
+    },
+    "phobert_linear_20_soft": {
+      "mean_ms": 24.322075520833334,
+      "median_ms": 18.403100000000002,
+      "p95_ms": 50.739525,
+      "p99_ms": 55.446555000000004,
+      "serial_rows_per_second": 41.11491221805636,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 1,
+      "max_abs_probability_drift": 0.11445684491841271,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 0.1953125,
+      "pass_mean_ms": [
+        24.202048046875,
+        24.4236921875,
+        24.340486328125003
+      ],
+      "stage2_called_ms": {
+        "mean_ms": 49.09995666666667,
+        "median_ms": 48.83805,
+        "p95_ms": 55.45338,
+        "p99_ms": 58.61792099999999,
+        "serial_rows_per_second": 20.36661675261492
+      },
+      "no_stage2_ms": {
+        "mean_ms": 18.308026699029128,
+        "median_ms": 17.996650000000002,
+        "p95_ms": 21.874750000000002,
+        "p99_ms": 24.0936,
+        "serial_rows_per_second": 54.62085108566232
+      },
+      "system_parameters": 694894086,
+      "peak_allocated_bytes_all_four_models_resident": 3771147776
+    },
+    "phobert_linear_30_soft": {
+      "mean_ms": 27.34377122395834,
+      "median_ms": 19.04455,
+      "p95_ms": 51.899775,
+      "p99_ms": 56.60669000000006,
+      "serial_rows_per_second": 36.57140018505604,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 2,
+      "max_abs_probability_drift": 0.0697433546436878,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 0.29296875,
+      "pass_mean_ms": [
+        27.1048140625,
+        27.558616015625,
+        27.36788359375
+      ],
+      "stage2_called_ms": {
+        "mean_ms": 49.06615777777778,
+        "median_ms": 48.611599999999996,
+        "p95_ms": 55.23191999999999,
+        "p99_ms": 61.15963899999999,
+        "serial_rows_per_second": 20.38064615796966
+      },
+      "no_stage2_ms": {
+        "mean_ms": 18.342782320441987,
+        "median_ms": 18.029000000000003,
+        "p95_ms": 21.681175,
+        "p99_ms": 23.208805000000023,
+        "serial_rows_per_second": 54.517356338332426
+      },
+      "system_parameters": 694894086,
+      "peak_allocated_bytes_all_four_models_resident": 3771147776
+    },
+    "phobert_linear_20_replace": {
+      "mean_ms": 24.30658509114583,
+      "median_ms": 18.5976,
+      "p95_ms": 50.377725,
+      "p99_ms": 54.483430000000006,
+      "serial_rows_per_second": 41.141114486060424,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 1,
+      "max_abs_probability_drift": 0.2274809077776503,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 0.1953125,
+      "pass_mean_ms": [
+        24.27705234375,
+        24.3632787109375,
+        24.279424218750002
+      ],
+      "stage2_called_ms": {
+        "mean_ms": 48.86894733333333,
+        "median_ms": 48.513549999999995,
+        "p95_ms": 54.518455,
+        "p99_ms": 58.14512499999998,
+        "serial_rows_per_second": 20.462892175250595
+      },
+      "no_stage2_ms": {
+        "mean_ms": 18.344846682847894,
+        "median_ms": 18.01415,
+        "p95_ms": 21.890675,
+        "p99_ms": 24.057045000000002,
+        "serial_rows_per_second": 54.51122145027149
+      },
+      "system_parameters": 694894086,
+      "peak_allocated_bytes_all_four_models_resident": 3771147776
+    },
+    "phobert_pac_20_soft": {
+      "mean_ms": 26.68788984375,
+      "median_ms": 21.03745,
+      "p95_ms": 53.558499999999995,
+      "p99_ms": 58.093565,
+      "serial_rows_per_second": 37.47017864112582,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 1,
+      "max_abs_probability_drift": 0.20028147166069993,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 0.189453125,
+      "pass_mean_ms": [
+        26.6312265625,
+        26.680591015625,
+        26.751851953124998
+      ],
+      "stage2_called_ms": {
+        "mean_ms": 51.677236769759446,
+        "median_ms": 50.9661,
+        "p95_ms": 58.103750000000005,
+        "p99_ms": 60.997430000000016,
+        "serial_rows_per_second": 19.350879855580462
+      },
+      "no_stage2_ms": {
+        "mean_ms": 20.847006345381526,
+        "median_ms": 20.4682,
+        "p95_ms": 24.678039999999996,
+        "p99_ms": 27.331584,
+        "serial_rows_per_second": 47.96851804199414
+      },
+      "system_parameters": 696272647,
+      "peak_allocated_bytes_all_four_models_resident": 3771147776
+    },
+    "full_fusion": {
+      "mean_ms": 49.177234375000005,
+      "median_ms": 48.68665,
+      "p95_ms": 55.2494,
+      "p99_ms": 60.18016,
+      "serial_rows_per_second": 20.334612401635283,
+      "vs_saved_batch_decision_differences": 0,
+      "vs_saved_batch_route_differences": 0,
+      "max_abs_probability_drift": 0.003279342050150069,
+      "online_oracle_mismatches": 0,
+      "stage2_call_rate": 1.0,
+      "pass_mean_ms": [
+        48.9302173828125,
+        49.34209609375,
+        49.2593896484375
+      ],
+      "stage2_called_ms": {
+        "mean_ms": 49.177234375000005,
+        "median_ms": 48.68665,
+        "p95_ms": 55.2494,
+        "p99_ms": 60.18016,
+        "serial_rows_per_second": 20.334612401635283
+      },
+      "no_stage2_ms": null,
+      "system_parameters": 694894086,
+      "peak_allocated_bytes_all_four_models_resident": 3771147776
+    }
+  },
+  "hashes": {
+    "visobert_linear": "FB01FA44432907B022E6797BB02B3D38348C37F4FCAE1EF226C3D0605E711F52",
+    "phobert_linear": "267CED10F2F053D63B98BD0F526CD7AA9B28A0DFD27DC9B8E83FC0D24E65FABF",
+    "phobert_pac": "B32256DE2FEF7D2756F906290EA96D8CDF5B0196AA09442FF82B81972FDDCCAD",
+    "xlmr_large_linear": "697BE96115D7F55A05D581960F071FD852AE9509782C6FCF80C35635CCCC5D87"
+  },
+  "runtime": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "driver": "621.01",
+    "torch_cuda": "12.8",
+    "cudnn": 92000,
+    "attention_implementation": "eager",
+    "strict_deterministic": true,
+    "warn_only": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "float32_matmul_precision": "highest",
+    "cublas_workspace": ":4096:8",
+    "python_hash_seed": "0",
+    "cpu_threads": 4,
+    "environment": {
+      "torch": "2.12.0.dev20260408+cu128",
+      "transformers": "5.8.1",
+      "numpy": "2.4.6",
+      "tokenizers": "0.22.2",
+      "scikit-learn": "1.8.0",
+      "pyvi": "0.1.1",
+      "coral-pytorch": "1.4.0"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+direction,destination,method,macro_f1_mean,macro_f1_sd,off_f1_mean,clean_fpr_pct,off_to_clean_pct,harm_miss_pct
+social_to_work,Work_TEST_2122,1_zeroshot_unadjusted,0.5221,0.0222,0.1557,1.42,75.69,60.7
+social_to_work,Work_TEST_2122,2_oracle_target_train_prior_vecbias,0.5483,0.0171,0.213,1.87,70.03,54.74
+social_to_work,Work_TEST_2122,3_unsupervised_BBSE_fitDEV_evalTEST,0.4806,0.0097,0.0,1.18,77.25,61.05
+social_to_work,Work_TEST_2122,4_unsupervised_SaerensEM_fitDEV_evalTEST,0.4827,0.0103,0.0,1.33,75.53,59.5
+work_to_social,Social_TEST_5702,1_zeroshot_unadjusted,0.4498,0.0139,0.1815,43.64,14.3,12.61
+work_to_social,Social_TEST_5702,2_oracle_target_train_prior_vecbias,0.5307,0.0078,0.2212,12.69,47.07,40.23
+work_to_social,Social_TEST_5702,3_unsupervised_BBSE_fitDEV_evalTEST,0.4218,0.0251,0.1769,54.65,8.4,8.11
+work_to_social,Social_TEST_5702,4_unsupervised_SaerensEM_fitDEV_evalTEST,0.3534,0.0325,0.1577,70.35,3.41,3.61
